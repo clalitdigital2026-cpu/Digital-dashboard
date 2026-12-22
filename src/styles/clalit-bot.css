@@ -1,0 +1,75 @@
+/* The Clalit bot as it looks in the app. Measured on the product's own screens, which are 375 wide. */
+@font-face {
+  font-family: 'Open Sans App';
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource-variable/open-sans/files/open-sans-hebrew-wght-normal.woff2') format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Open Sans App';
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2026;
+}
+.cb { position: absolute; left: 0; top: 0; width: 375px; height: 806px; transform: scale(1.072); transform-origin: 0 0; font-family: 'Open Sans App', 'Heebo Variable', sans-serif; font-size: 14px; line-height: 20px; color: #344664; background: linear-gradient(#fdfdfe 40px, #e9ebf0 74px); }
+.cb-behind { position: absolute; top: 50px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; opacity: 0.5; }
+.cb-behind > i { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #d9dde6; display: grid; place-items: center; background: #fff; }
+.cb-behind span { display: flex; align-items: center; gap: 6px; }
+.cb-behind svg { flex: none; }
+.cb-behind span svg { width: 32px; }
+.cb-sheet { position: absolute; inset: 71px 0 0; border-radius: 30px 30px 0 0; background: #fff; display: flex; flex-direction: column; box-shadow: 0 -4px 20px rgba(60, 75, 110, 0.12); }
+.cb-x { position: absolute; left: 20px; top: 20px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #dde1e9; display: grid; place-items: center; color: #061c3f; background: #fff; }
+.cb-logo { flex: none; display: block; width: 70px; height: 70px; margin: 52px auto 0; }
+.cb-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; touch-action: pan-y; padding: 8px 35px 0 29px; }
+.cb-list h3 { margin: 0 -10px; text-align: center; font-size: 14px; line-height: 20px; font-weight: 700; color: #061c3f; }
+.cb-people { display: flex; gap: 30px; margin: 17px -44px 20px -60px; padding-right: 38px; }
+.cb-people button { flex: none; width: 50px; text-align: center; white-space: nowrap; color: #344664; opacity: 0.62; }
+.cb-people svg { display: block; width: 50px; height: 50px; padding: 3px; margin-bottom: 0; border-radius: 50%; border: 2px solid #cdeedd; }
+.cb-people .is-on svg { border: 3px solid #45bdf0; padding: 2px; }
+.cb-list > p { margin-bottom: 11px; }
+.cb-list > p b { font-weight: 700; }
+.cb-list > .cb-link { margin: -7px 0 25px; color: #1c93b8; text-decoration: underline; text-underline-offset: 2px; }
+.cb-foot { position: relative; flex: none; padding: 15px 29px 34px 30px; border-radius: 30px 30px 0 0; background: #fbfbfc; box-shadow: 0 -10px 34px rgba(60, 75, 110, 0.09); }
+.cb-field { height: 60px; padding: 0 24px 0 13px; border-radius: 30px; display: flex; align-items: center; background: #ecf0f8; }
+.cb-field p { flex: 1; min-width: 0; max-height: 40px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.cb-field .is-live { color: #909bae; }
+.cb-mic, .cb-stop, .cb-send { flex: none; position: relative; width: 33px; height: 33px; display: grid; place-items: center; border-radius: 50%; }
+/* A finger needs more room than the drawn icon. */
+.cb-mic::after, .cb-stop::after { content: ''; position: absolute; inset: -14px -10px -14px -4px; }
+.cb-send::after { content: ''; position: absolute; inset: -14px -4px -14px -10px; }
+.cb-mic { margin: 0 6px 0 4px; }
+.cb-mic svg { width: 20px; height: 26px; }
+.cb-stop { margin: 0 0 0 7px; background: #17a1ba; }
+.cb-stop i { width: 13px; height: 13px; border-radius: 2.5px; background: #fff; }
+.cb-send { background: #96d600; }
+.cb-send:disabled { background: #caccd1; }
+.cb-send svg { width: 33px; }
+.cb-terms { display: flex; justify-content: center; align-items: center; gap: 4px; height: 20px; margin-top: 7px; font-size: 12px; color: #1c93b8; }
+.cb-terms svg { width: 13px; }
+.cb-clock { flex: none; align-self: center; width: 75px; height: 22px; margin-bottom: 10px; border-radius: 11px; text-align: center; font-size: 12.5px; line-height: 22px; font-variant-numeric: tabular-nums; color: #061c3f; background: #ecf0f8; }
+.cb-list > .cb-bubble { width: 273px; margin: 12px 38px 20px 0; padding: 9px 16px 10px 62px; border-radius: 16px 0 16px 16px; background: #e7f5f7; animation: rise-in 0.3s; }
+.cb-reply { margin-right: -5px; animation: rise-in 0.4s; }
+.cb-reply p { padding-left: 24px; line-height: 22px; margin-bottom: 17px; }
+.cb-pills { display: flex; flex-wrap: wrap; gap: 14px 13px; }
+.cb-pills button { position: relative; height: 35px; padding: 0 19px; border-radius: 18px; border: 1.3px solid #17a1ba; color: #061c3f; background: #fff; box-shadow: 0 5px 12px rgba(60, 80, 130, 0.13); white-space: nowrap; }
+.cb-pills button::after { content: ''; position: absolute; inset: -7px -6px; }
+.cb-pills .is-on { background: linear-gradient(90deg, #a9d8ee, #d3ecf7); }
+.cb-thumbs { display: flex; justify-content: flex-end; gap: 0; margin: 18px 0 0 27px; color: #17a1ba; }
+.cb-thumbs button { width: 33px; height: 33px; display: grid; place-items: center; }
+.cb-thumbs .is-on svg { fill: #bde1f2; }
+.cb-dots { display: flex; gap: 6px; padding: 8px 0; }
+.cb-dots i { width: 8px; height: 8px; border-radius: 50%; background: #17a1ba; animation: typing 1.1s infinite; }
+.cb-dots i:nth-child(2) { animation-delay: 0.16s; }
+.cb-dots i:nth-child(3) { animation-delay: 0.32s; }
+.cb-over { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; border-radius: inherit; background: rgba(255, 255, 255, 0.72); animation: cb-fade 0.25s; }
+@keyframes cb-fade { from { opacity: 0; } }
+.cb-permit { position: relative; width: 308px; height: 280px; margin-top: -60px; border-radius: 30px; background: #fff; box-shadow: 0 6px 34px rgba(50, 65, 105, 0.24); }
+.cb-permit .cb-logo { width: 60px; height: 60px; margin-top: 53px; }
+.cb-permit .cb-x { left: 18px; top: 16px; font-size: 13px; }
+.cb-permit b { display: block; margin: 20px 46px 0; font-size: 15px; line-height: 22px; color: #061c3f; white-space: nowrap; }
+.cb-permit p { margin: 7px 46px 0; line-height: 15px; }
+.cb-permit div { display: flex; gap: 19px; margin: 25px 39px 0; }
+.cb-permit div button { flex: 1; height: 41px; border-radius: 21px; border: 1.3px solid #17a1ba; color: #061c3f; }
+.cb-permit .is-main { color: #fff !important; background: #17a1ba; }

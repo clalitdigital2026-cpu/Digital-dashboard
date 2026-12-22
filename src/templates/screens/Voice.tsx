@@ -1,86 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, Mic, Search, Square } from 'lucide-react';
-import { lite } from '../../hooks/device';
+import { ThumbsDown, ThumbsUp } from 'lucide-react';
 import { prefersReducedMotion } from '../../hooks/useMotion';
-import { LineIcon } from '../../icons/line';
+import { BotLogo, BotShell, Face, type Person } from './bot-shell';
 import type { ScreenProps } from './index';
 
 interface Request {
-  icon: string;
-  label: string;
   /** What the visitor "says". */
   say: string;
   answer: string;
   actions: string[];
 }
-type Phase = 'idle' | 'listen' | 'review' | 'think' | 'answer';
+type Phase = 'idle' | 'ask' | 'listen' | 'review' | 'think' | 'answer';
 
-const HEADLINES: Record<Phase, string> = {
-  idle: 'במה אפשר לעזור?',
-  listen: 'מקשיבים…',
-  review: 'זה מה ששמענו',
-  think: 'רק רגע…',
-  answer: '',
-};
-/** How long the screen waits before it goes on by itself, in seconds. */
-const WAIT = { idle: 3.4, review: 1.9, think: 1.5, answer: 7 };
-const AFTER_TOUCH = 14;
-
-const RIBBONS = [
-  { color: '#48edac', width: 5, speed: 2.1, turns: 2.2, size: 1 },
-  { color: '#4cc4ff', width: 4, speed: -1.6, turns: 3.1, size: 0.75 },
-  { color: '#ff5fcf', width: 4, speed: 2.9, turns: 1.6, size: 0.6 },
+/** Invented people, drawn instead of the photographs in the original screens. */
+const PEOPLE: Person[] = [
+  { id: 'dana', name: 'דנה', shirt: '#6bb8e8', hair: '#7d4a2d', long: true },
+  { id: 'uri', name: 'אורי', shirt: '#f0c95c', hair: '#2e3d5c', long: false },
+  { id: 'maya', name: 'מאיה', shirt: '#f291cf', hair: '#4b2f25', long: true },
+  { id: 'noam', name: 'נועם', shirt: '#62cfa8', hair: '#a8652f', long: false },
+  { id: 'gal', name: 'גל', shirt: '#9b8cf0', hair: '#59351f', long: false },
 ];
 
-/** Ribbons of light that swell with every spoken word. One canvas, so phones hold a single layer. */
-function Wave({ phase, beat }: { phase: Phase; beat: number }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const loud = useRef(0);
-  const speaking = useRef(false);
-  speaking.current = phase === 'listen';
-  useEffect(() => {
-    if (speaking.current) loud.current = 0.8 + Math.random() * 0.3;
-  }, [beat]);
+/** How long the screen waits before it goes on by itself, in seconds. */
+const WAIT = { idle: 3.6, ask: 2.4, review: 2, think: 1.4, answer: 7 };
+const AFTER_TOUCH = 14;
 
-  useEffect(() => {
-    const el = canvas.current!;
-    const ctx = el.getContext('2d')!;
-    const still = prefersReducedMotion();
-    let level = 0;
-    let last = 0;
-    let raf = 0;
-    const draw = (ms: number) => {
-      if (!still) raf = requestAnimationFrame(draw);
-      if (lite && ms - last < 30) return;
-      const dt = Math.min(0.06, (ms - last) / 1000);
-      last = ms;
-      loud.current = Math.max(speaking.current ? 0.22 : 0.05, loud.current - dt * 1.3);
-      level += (loud.current - level) * Math.min(1, dt * 9);
-      const { width: w, height: h } = el;
-      ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.lineCap = 'round';
-      for (const r of RIBBONS) {
-        ctx.strokeStyle = r.color;
-        ctx.lineWidth = r.width;
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 6) {
-          const part = x / w;
-          const fade = Math.sin(part * Math.PI) ** 2;
-          const y = h / 2 + Math.sin(part * Math.PI * 2 * r.turns + (ms / 1000) * r.speed * 2) * fade * level * r.size * h * 0.46;
-          if (x) ctx.lineTo(x, y);
-          else ctx.moveTo(x, y);
-        }
-        ctx.stroke();
-      }
-    };
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-  return <canvas ref={canvas} className="voice-wave" width={560} height={210} aria-hidden="true" />;
-}
-
-/** A spoken conversation, acted out. It never listens: the words are written in advance. */
+/** A spoken request in the bot of the Clalit app, acted out. It never listens: the words are written in advance. */
 export function Voice({ config }: ScreenProps<{ requests?: Request[] }>) {
   const requests = config.requests ?? [];
   const [at, setAt] = useState(0);
@@ -88,42 +33,66 @@ export function Voice({ config }: ScreenProps<{ requests?: Request[] }>) {
   const [heard, setHeard] = useState(0);
   const [clock, setClock] = useState(0);
   const [touched, setTouched] = useState(false);
+  const [allowed, setAllowed] = useState(false);
+  const [person, setPerson] = useState(PEOPLE[3]);
   const [opened, setOpened] = useState('');
+  const [thanks, setThanks] = useState(-1);
+  const list = useRef<HTMLDivElement>(null);
   const now = requests[at];
   const words = now?.say.split(' ') ?? [];
 
-  const speak = useCallback((i: number) => {
+  const record = useCallback((i: number) => {
     setAt(i);
     setHeard(0);
     setClock(0);
     setOpened('');
+    setThanks(-1);
     setPhase('listen');
   }, []);
+  /** As in the app, the first recording asks for permission. */
+  const begin = useCallback(
+    (i: number) => {
+      if (allowed) record(i);
+      else {
+        setAt(i);
+        setPhase('ask');
+      }
+    },
+    [allowed, record],
+  );
+  const home = () => {
+    setHeard(0);
+    setPhase('idle');
+  };
 
-  // Each phase leads to the next. A visitor who touched the screen gets more time to choose.
+  // Each phase leads to the next. A visitor who touched the screen gets more time to look.
   useEffect(() => {
     if (phase === 'listen') return;
-    const wait = touched && (phase === 'idle' || phase === 'answer') ? AFTER_TOUCH : WAIT[phase];
+    const wait = touched && phase !== 'think' ? AFTER_TOUCH : WAIT[phase];
     const t = window.setTimeout(() => {
       if (phase === 'idle') {
         setTouched(false);
-        speak(at);
+        begin(at);
+      } else if (phase === 'ask') {
+        setTouched(false);
+        setAllowed(true);
+        record(at);
       } else if (phase === 'review') setPhase('think');
       else if (phase === 'think') setPhase('answer');
       else {
         setTouched(false);
         setAt((at + 1) % requests.length);
-        setPhase('idle');
+        home();
       }
     }, wait * 1000);
     return () => window.clearTimeout(t);
-  }, [phase, touched, at, opened, requests.length, speak]);
+  }, [phase, touched, at, opened, thanks, person, requests.length, begin, record]);
 
   // Words arrive one by one, longer ones take longer, and a short silence ends the recording.
   useEffect(() => {
     if (phase !== 'listen') return;
     const done = heard >= words.length;
-    const t = window.setTimeout(() => (done ? setPhase('review') : setHeard(heard + 1)), done ? 900 : heard ? 190 + words[heard].length * 48 : 800);
+    const t = window.setTimeout(() => (done ? setPhase('review') : setHeard(heard + 1)), done ? 1000 : heard ? 190 + words[heard].length * 48 : 900);
     return () => window.clearTimeout(t);
     // `words` follows from `at`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -135,84 +104,160 @@ export function Voice({ config }: ScreenProps<{ requests?: Request[] }>) {
     return () => window.clearInterval(t);
   }, [phase]);
 
+  useEffect(() => {
+    list.current?.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [phase]);
+
   if (!now) return null;
-  const main = () => {
+  const talking = phase === 'think' || phase === 'answer';
+
+  const mic = () => {
     setTouched(true);
     if (phase === 'listen') {
       setHeard(words.length);
       setPhase('review');
-    } else if (phase === 'review') setPhase('think');
-    else if (phase === 'answer') speak((at + 1) % requests.length);
-    else if (phase === 'idle') speak(at);
+    } else if (phase === 'answer') begin((at + 1) % requests.length);
+    else if (phase !== 'think') begin(at);
   };
-  const action = { idle: 'לחצו לשיחה לדוגמה', listen: 'לחצו לסיום', review: 'שליחה', think: '', answer: 'לשיחה נוספת' }[phase];
 
   return (
-    <div className={`voice is-${phase}`}>
-      <small className="voice-note">הדמיה, המיקרופון כבוי</small>
-      {phase !== 'answer' && <h3 key={phase}>{HEADLINES[phase]}</h3>}
-
-      <div className="voice-stage">
-        {phase === 'idle' && (
-          <ul className="voice-asks">
-            {requests.map((r, i) => (
-              <li key={r.label}>
+    <BotShell
+      owner={PEOPLE[0]}
+      list={list}
+      text={phase === 'idle' || phase === 'ask' ? '' : words.slice(0, heard).join(' ')}
+      recording={phase === 'listen'}
+      clock={`00:${String(Math.floor(clock / 10)).padStart(2, '0')}.${clock % 10}`}
+      onClose={() => {
+        setTouched(true);
+        setAllowed(false);
+        setAt(0);
+        home();
+      }}
+      onMic={mic}
+      onSend={() => {
+        setTouched(true);
+        if (phase === 'review') setPhase('think');
+        else if (!talking) begin(at);
+      }}
+      overlay={
+        phase === 'ask' && (
+          <div className="cb-over">
+            <div className="cb-permit" role="dialog" aria-label="להפעיל את הגישה למיקרופון? הדמיה">
+              <button className="cb-x" onClick={home} aria-label="ביטול">
+                <span aria-hidden="true">✕</span>
+              </button>
+              <BotLogo />
+              <b>להפעיל את הגישה למיקרופון?</b>
+              <p>כדי להשתמש במיקרופון עליך להפעיל את הגישה למיקרופון.</p>
+              <div>
                 <button
                   onClick={() => {
                     setTouched(true);
-                    speak(i);
+                    home();
                   }}
                 >
-                  <LineIcon name={r.icon} size={32} />
-                  {r.label}
+                  ביטול
                 </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {(phase === 'listen' || phase === 'review' || phase === 'think') && (
-          <p className="voice-said" aria-label={now.say}>
-            {words.map((w, i) => (
-              <span key={i} className={i < heard ? 'is-heard' : ''}>
-                {w}{' '}
-              </span>
-            ))}
-          </p>
-        )}
-        {phase === 'answer' && (
-          <div className="voice-answer">
-            <p className="voice-quote">״{now.say}״</p>
-            <div>
-              <p>{now.answer}</p>
-              {now.actions.map((a, i) => (
                 <button
-                  key={a}
-                  className={a === opened ? 'is-on' : ''}
-                  style={{ animationDelay: `${0.35 + i * 0.16}s` }}
+                  className="is-main"
                   onClick={() => {
                     setTouched(true);
-                    setOpened(a);
+                    setAllowed(true);
+                    record(at);
                   }}
                 >
-                  {a}
-                  {a === opened ? <em>נפתח באפליקציה</em> : <ChevronLeft size={26} />}
+                  הפעל
                 </button>
-              ))}
+              </div>
             </div>
           </div>
-        )}
-      </div>
-
-      <Wave phase={phase} beat={heard} />
-      <time className="voice-clock" dir="ltr">
-        {`00:${String(Math.floor(clock / 10)).padStart(2, '0')}.${clock % 10}`}
-      </time>
-      <button className="voice-orb" onClick={main} disabled={phase === 'think'} aria-label={action || 'מחפשים תשובה'}>
-        <i />
-        <i />
-        {phase === 'listen' ? <Square size={44} fill="currentColor" /> : phase === 'review' || phase === 'think' ? <Search size={56} strokeWidth={2.4} /> : <Mic size={60} strokeWidth={2} />}
-      </button>
-      <b className="voice-action">{action}</b>
-    </div>
+        )
+      }
+    >
+      {!talking && (
+        <h3>
+          שלום {PEOPLE[0].name}, אני העוזר המהיר של כללית.
+          <br />
+          עבור מי השירות?
+        </h3>
+      )}
+      {(phase === 'idle' || phase === 'ask') && (
+        <>
+          <div className="cb-people">
+            {PEOPLE.map((p) => (
+              <button
+                key={p.id}
+                className={p === person ? 'is-on' : ''}
+                aria-pressed={p === person}
+                onClick={() => {
+                  setTouched(true);
+                  setPerson(p);
+                }}
+              >
+                <Face person={p} />
+                {p.name}
+              </button>
+            ))}
+          </div>
+          <p>
+            אני העוזר המהיר של כללית ואני מבוסס AI.
+            <br />
+            אני אסייע לך למצוא שירותים ומידע באפליקציית כללית.
+            <br />
+            אני עדיין חדש ומתאמן המון, אבל משתפר כל הזמן.
+          </p>
+          <p>
+            <b>לתשומת ליבך:</b> אני לא מיועד למענה בנושאים אישיים ורפואיים ולכן חשוב לא לכתוב לי פרטים מזהים (כמו תעודת זהות).
+          </p>
+          <p className="cb-link">אלו הם תנאי השימוש שלי.</p>
+          <p className="cb-how">אז איך אוכל לעזור ל{person.name}?</p>
+        </>
+      )}
+      {talking && (
+        <>
+          <p className="cb-bubble">{now.say}</p>
+          {phase === 'think' ? (
+            <div className="cb-dots" aria-label="מחפש תשובה">
+              <i />
+              <i />
+              <i />
+            </div>
+          ) : (
+            <div className="cb-reply">
+              <p>{now.answer}</p>
+              <div className="cb-pills">
+                {now.actions.map((a) => (
+                  <button
+                    key={a}
+                    className={a === opened ? 'is-on' : ''}
+                    onClick={() => {
+                      setTouched(true);
+                      setOpened(a);
+                    }}
+                  >
+                    {a}
+                  </button>
+                ))}
+              </div>
+              <div className="cb-thumbs">
+                {[ThumbsUp, ThumbsDown].map((Icon, i) => (
+                  <button
+                    key={i}
+                    className={thanks === i ? 'is-on' : ''}
+                    aria-label={i ? 'התשובה לא עזרה' : 'התשובה עזרה'}
+                    onClick={() => {
+                      setTouched(true);
+                      setThanks(i);
+                    }}
+                  >
+                    <Icon size={17} strokeWidth={1.5} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </BotShell>
   );
 }

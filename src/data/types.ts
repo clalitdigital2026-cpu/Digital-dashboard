@@ -43,6 +43,8 @@ export interface ProductSection {
   subtitle?: string;
   text?: string;
   highlights?: Highlight[];
+  /** One small line under the text, outside the screen that is shown. */
+  note?: string;
   /** Overrides product.sceneConfig for this station. */
   config?: Record<string, unknown>;
 }
