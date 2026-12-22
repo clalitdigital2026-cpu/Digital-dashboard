@@ -9,6 +9,7 @@
     "check": "node scripts/check-content.mjs",
     "build": "npm run check && tsc --noEmit && vite build",
     "build:pages": "npm run check && tsc --noEmit && vite build --mode pages",
+    "release": "npm run build:pages && npm run build:kiosk && node -e \"const f=require('fs');f.mkdirSync('download',{recursive:true});f.copyFileSync('kiosk/index.html','download/digitech27-gallery.html')\"",
     "build:kiosk": "npm run check && tsc --noEmit && vite build --mode kiosk",
     "preview": "vite preview"
   },
