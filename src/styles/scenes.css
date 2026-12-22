@@ -143,12 +143,12 @@
   width: 180px;
   height: 310px;
   margin: -300px 0 0 -90px;
-  opacity: 0.62;
+  opacity: 0.8;
   transition: opacity 0.5s;
 }
 .sc-age svg { position: absolute; inset: 0; width: 180px; height: 310px; overflow: visible; }
 .sc-age b { position: absolute; left: -30px; right: -30px; top: 322px; font-size: 32px; }
-.sc-age.is-past { opacity: 0.8; }
+.sc-age.is-past { opacity: 0.92; }
 .sc-age.is-on { opacity: 1; }
 .sc-age.is-on b { color: var(--pink-light); }
 .sc-age:not(.is-on) [class*='sc-'] { animation-play-state: paused; }
@@ -304,7 +304,7 @@
   color: #0c2a4d;
   background: linear-gradient(170deg, #fff, #d9f8e6);
   box-shadow: 0 0 54px rgba(72, 237, 172, 0.42);
-  animation: sc-land 0.7s 2.4s both cubic-bezier(0.2, 1.2, 0.4, 1);
+  animation: sc-arrive 0.7s 2.4s both cubic-bezier(0.2, 1.2, 0.4, 1);
 }
 .sc-to p { font-size: 34px; font-weight: 600; line-height: 1.32; animation: sc-in 0.5s both; }
 .sc-magic {
@@ -333,12 +333,12 @@
 /* The first arrow of the row is the right one, so the light runs to the left. */
 .sc-arrows { position: absolute; top: 146px; left: 727px; width: 103px; display: flex; justify-content: center; color: #ff8fdf; animation: sc-in 0.4s 0.9s both; }
 .sc-arrows.is-late { left: 470px; color: #6ff0bd; animation-delay: 1.9s; }
-.sc-arrows svg { flex: none; margin: 0 -17px; filter: drop-shadow(0 0 10px currentColor); animation: sc-run 1.2s infinite; }
+.sc-arrows svg { flex: none; margin: 0 -17px; filter: drop-shadow(0 0 10px currentColor); animation: sc-chase 1.2s infinite; }
 .sc-arrows svg:nth-child(2) { animation-delay: 0.18s; }
 .sc-arrows svg:nth-child(3) { animation-delay: 0.36s; }
-@keyframes sc-run { 0%, 70%, 100% { opacity: 0.4; } 25% { opacity: 1; } }
+@keyframes sc-chase { 0%, 70%, 100% { opacity: 0.4; } 25% { opacity: 1; } }
 @keyframes sc-gulp { 40% { transform: scale(1.18); } }
-@keyframes sc-land { from { opacity: 0; transform: translateX(150px) scale(0.86); } }
+@keyframes sc-arrive { from { opacity: 0; transform: translateX(150px) scale(0.86); } }
 
 /* ---------------------------------------------------------------- devices */
 .sc-back-light {
