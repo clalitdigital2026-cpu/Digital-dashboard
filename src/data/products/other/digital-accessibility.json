@@ -2,11 +2,11 @@
   "id": "digital-accessibility",
   "categoryId": "other",
   "title": "נגישות דיגיטלית",
-  "subtitle": "מתאים לכל אחד",
-  "description": "גודל טקסט, ניגודיות והקראה מתכווננים בנגיעה ונשמרים בכל השירותים.",
+  "subtitle": "אף אחד לא נשאר מאחור",
+  "description": "מנגישים את כל הנכסים הדיגיטליים של כללית, בתוך הקוד עצמו.",
   "icon": "accessibility",
   "iconAnimation": "orbiting-point",
-  "template": "phone",
+  "template": "scene",
   "sections": [
     {
       "id": "overview",
@@ -14,89 +14,105 @@
       "icon": "info"
     },
     {
-      "id": "demo",
-      "label": "הדגמה",
-      "icon": "tap",
-      "subtitle": "שנו את ההגדרות",
-      "text": "הזיזו מתג וראו איך המסך בטלפון משתנה מיד."
-    },
-    {
-      "id": "data",
-      "label": "נתונים",
-      "icon": "chart",
-      "view": "data",
-      "subtitle": "באילו התאמות משתמשים",
-      "text": "לפי סוג ההתאמה. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "id": "how",
+      "label": "התהליך",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "עלייה לאוויר: רבעון ראשון 2027",
       "config": {
-        "variant": "bars"
-      }
-    },
-    {
-      "id": "video",
-      "label": "סרטון",
-      "icon": "play",
-      "view": "media",
-      "subtitle": "המוצר בתנועה",
-      "config": {
-        "items": [
+        "variant": "arc",
+        "steps": [
           {
-            "type": "reel",
-            "caption": "כאן ישולב סרטון המוצר"
+            "icon": "book",
+            "title": "הכשרה",
+            "text": "המפתחים והבודקים לומדים להנגיש"
+          },
+          {
+            "icon": "pen",
+            "title": "פיתוח",
+            "text": "הנגישות נכתבת בקוד, בכל פיתוח חדש"
+          },
+          {
+            "icon": "accessibility",
+            "title": "בדיקה",
+            "text": "ספק הנגישות בודק עם תוכנת קורא מסך"
+          },
+          {
+            "icon": "chats",
+            "title": "משוב",
+            "text": "הצוות מקבל הערות ומתקן את הקוד"
+          },
+          {
+            "icon": "badge",
+            "title": "בדיקות QA",
+            "text": "בודקים שוב, ומה שצריך חוזר לפיתוח"
           }
         ]
       }
-    }
-  ],
-  "highlights": [
-    {
-      "icon": "contrast",
-      "label": "ניגודיות"
     },
     {
-      "icon": "languages",
-      "label": "שפות"
-    },
-    {
-      "icon": "accessibility",
-      "label": "הקראה"
+      "id": "data",
+      "label": "למה זה חשוב",
+      "icon": "care",
+      "view": "data",
+      "subtitle": "אחד מכל שישה אנשים",
+      "text": "מקור: ארגון הבריאות העולמי. התקן בישראל הוא ת״י 5568, המבוסס על WCAG 2.0 ברמה AA.",
+      "config": {
+        "variant": "ring"
+      }
     }
   ],
+  "highlights": [],
   "metrics": [
     {
-      "label": "הגדלת טקסט",
-      "value": 62,
+      "label": "מאוכלוסיית העולם חיים עם מוגבלות משמעותית",
+      "value": 16,
       "suffix": "%",
       "max": 100,
-      "isPlaceholder": true
-    },
-    {
-      "label": "ניגודיות גבוהה",
-      "value": 35,
-      "suffix": "%",
-      "max": 100,
-      "isPlaceholder": true
-    },
-    {
-      "label": "הקראה",
-      "value": 28,
-      "suffix": "%",
-      "max": 100,
-      "isPlaceholder": true
-    },
-    {
-      "label": "ניווט במקלדת",
-      "value": 17,
-      "suffix": "%",
-      "max": 100,
-      "isPlaceholder": true
+      "isPlaceholder": false
     }
   ],
   "images": [],
   "videos": [],
   "sceneConfig": {
-    "screen": "access"
+    "scene": "principles",
+    "note": "הנגישות נכתבת בתוך הקוד עצמו. הדוגמאות להמחשה",
+    "principles": [
+      {
+        "icon": "eye",
+        "title": "ניתן לתפיסה",
+        "text": "כל משתמש יכול לראות או לשמוע את התוכן",
+        "demo": "perceive"
+      },
+      {
+        "icon": "keyboard",
+        "title": "ניתן לתפעול",
+        "text": "אפשר לנווט ולהפעיל גם בלי עכבר",
+        "demo": "operate"
+      },
+      {
+        "icon": "idea",
+        "title": "מובן",
+        "text": "התוכן והפעולות ברורים ועקביים",
+        "demo": "understand"
+      },
+      {
+        "icon": "shield",
+        "title": "יציב",
+        "text": "עובד היטב עם קוראי מסך וטכנולוגיות מסייעות",
+        "demo": "robust"
+      }
+    ]
   },
-  "isPlaceholder": true,
-  "sourceSlides": [],
-  "order": 4
+  "isPlaceholder": false,
+  "sourcePresentation": "נגישות דיגיטלית מעוצב.pptx",
+  "sourceSlides": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "order": 3
 }
