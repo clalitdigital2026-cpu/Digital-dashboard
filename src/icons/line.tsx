@@ -1,8 +1,8 @@
 import {
   Accessibility, Activity, AppWindow, Baby, BadgeCheck, Bell, BookOpen, Bot, Brain, CalendarCheck, CalendarDays,
-  ChartColumn, ChartLine, CircleCheckBig, Clapperboard, ClipboardList, Clock, Contrast, Database, FileCheck,
+  ChartColumn, ChartLine, CircleCheckBig, Clapperboard, ClipboardList, Clock, Contrast, Database, Eye, FileCheck,
   FileText, FlaskConical, Fingerprint, Folder, Globe, HandHeart, Heart, HeartPulse, Hospital, House, Info,
-  Languages, Layers, Lightbulb, ListChecks, Lock, MapPin, MessageCircle, MessagesSquare, Mic, MousePointerClick,
+  Keyboard, Languages, Layers, Lightbulb, ListChecks, Lock, MapPin, MessageCircle, MessagesSquare, Mic, MousePointerClick,
   PenLine, Phone, Pill, Play, Pointer, Rocket, Route, Search, Send, Settings2, ShieldCheck, Shapes, Smartphone,
   Sparkles, Stethoscope, Syringe, Truck, User, Users, Video, Waypoints, Workflow, type LucideIcon,
 } from 'lucide-react';
@@ -18,6 +18,7 @@ export const lineIcons: Record<string, LucideIcon> = {
   idea: Lightbulb, list: ListChecks, lock: Lock, pin: MapPin, chat: MessageCircle, chats: MessagesSquare, mic: Mic,
   click: MousePointerClick, pen: PenLine, phone: Phone, pill: Pill, play: Play, tap: Pointer, rocket: Rocket,
   route: Route, search: Search, send: Send, settings: Settings2, shield: ShieldCheck, shapes: Shapes,
+  eye: Eye, keyboard: Keyboard,
   smartphone: Smartphone, sparkles: Sparkles, doctor: Stethoscope, vaccine: Syringe, delivery: Truck, user: User,
   family: Users, video: Video, network: Waypoints, flow: Workflow,
 };
