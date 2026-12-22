@@ -18,13 +18,18 @@
       "label": "במחשב",
       "icon": "app",
       "view": "media",
-      "subtitle": "כניסה ישירה לשירות",
+      "subtitle": "האזור האישי בכללית אונליין",
       "config": {
         "items": [
           {
             "type": "image",
-            "src": "assets/screenshots/engineering-login.webp",
-            "caption": "מסך הכניסה לאזור הנדסה רפואית"
+            "src": "assets/screenshots/engineering-shop.webp",
+            "caption": "קונים אביזרים לפי זכאות"
+          },
+          {
+            "type": "image",
+            "src": "assets/screenshots/engineering-payment.webp",
+            "caption": "משלמים חוב על ציוד ישר מהאתר"
           }
         ]
       }
@@ -91,6 +96,7 @@
     8,
     9,
     10,
+    11,
     14
   ],
   "order": 1
