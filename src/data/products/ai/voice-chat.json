@@ -64,19 +64,37 @@
   "images": [],
   "videos": [],
   "sceneConfig": {
-    "screen": "shots",
-    "shots": [
+    "screen": "voice",
+    "requests": [
       {
-        "src": "assets/screenshots/voice-chat-1.webp",
-        "alt": "לוחצים על המיקרופון"
+        "icon": "file",
+        "label": "סיכום ביקור",
+        "say": "אני צריך סיכום ביקור אצל רופא עיניים משנה שעברה",
+        "answer": "אפשר לחפש אותו כאן:",
+        "actions": [
+          "סיכום ביקור רופא יועץ",
+          "סיכום רופא בבית חולים"
+        ]
       },
       {
-        "src": "assets/screenshots/voice-chat-2.webp",
-        "alt": "מדברים והטקסט נכתב לבד"
+        "icon": "pill",
+        "label": "מרשם לאמא",
+        "say": "אמא שלי צריכה לחדש מרשם לתרופה קבועה",
+        "answer": "אפשר לבקש חידוש בשבילה:",
+        "actions": [
+          "חידוש מרשם קבוע",
+          "המרשמים של אמא"
+        ]
       },
       {
-        "src": "assets/screenshots/voice-chat-3.webp",
-        "alt": "מקבלים תשובה וכפתורים להמשך"
+        "icon": "pin",
+        "label": "בית מרקחת קרוב",
+        "say": "איזה בית מרקחת של כללית פתוח עכשיו לידי",
+        "answer": "אלה המסכים שיעזרו:",
+        "actions": [
+          "חיפוש בית מרקחת",
+          "בית מרקחת אונליין"
+        ]
       }
     ]
   },
