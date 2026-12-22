@@ -1,3 +1,4 @@
+import { lite } from '../hooks/device';
 import categoriesJson from './categories.json';
 import layoutsJson from './layouts.json';
 import settingsJson from './settings.json';
@@ -30,7 +31,8 @@ export function layoutFor(category: Category): Slot[] {
   const count = productsOf(category.id).length;
   const own = layouts[category.layout];
   if (own?.length === count) return own;
-  return layouts[byCount[Math.min(count, byCount.length - 1)]] ?? [];
+  const name = byCount[Math.min(count, byCount.length - 1)];
+  return layouts[`${name}-${category.id}`] ?? layouts[name] ?? [];
 }
 
 /** More products than the largest composition are not shown, so say so while developing. */
@@ -48,6 +50,7 @@ export function loadSettings(): Settings {
   const merged = { ...defaultSettings, ...saved };
   const override = Number(new URLSearchParams(location.search).get('attract'));
   if (override > 0) merged.attractSeconds = override;
+  if (lite) merged.quality = 'low';
   const quality = new URLSearchParams(location.search).get('quality');
   if (quality === 'high' || quality === 'low') merged.quality = quality;
   return merged;

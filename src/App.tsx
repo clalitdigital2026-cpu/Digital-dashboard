@@ -7,6 +7,7 @@ import { Gallery, type GalleryHandle } from './components/Gallery';
 import { ProductPage } from './components/ProductPage';
 import { SettingsPanel } from './components/SettingsPanel';
 import { SharedDefs } from './icons/categories';
+import { lite } from './hooks/device';
 import { useAttract } from './hooks/useAttract';
 import { useStage } from './hooks/useStage';
 
@@ -62,7 +63,8 @@ export default function App() {
     const handle = gallery.current;
     if (!handle?.open(id, () => setProductId(id))) return;
     const from = handle.positionOf(id);
-    if (!from || !portal.current) return;
+    // Growing a ring nine times over is a very large picture to keep in a phone's memory.
+    if (!from || !portal.current || lite) return;
     // The circle's pink ring keeps growing until the viewer has passed through it.
     gsap
       .timeline()
@@ -180,10 +182,10 @@ export default function App() {
   return (
     <>
       <SharedDefs />
-      <Backdrop warm={!!product} low={settings.quality === 'low'} />
+      <Backdrop warm={!!product} low={settings.quality === 'low'} index={categoryIndex} count={categories.length} />
       <main
         className="stage"
-        style={{ width: stage.width, height: stage.height, transform: `scale(${stage.scale})` }}
+        style={{ width: stage.width, height: stage.height, transform: Math.abs(stage.scale - 1) < 0.004 ? undefined : `scale(${stage.scale})` }}
       >
         <Gallery
           ref={gallery}

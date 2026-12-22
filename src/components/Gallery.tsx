@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Octopus } from '../animations/octopus';
 import { hash } from '../animations/curves';
 import { categories, layoutFor, productsOf } from '../data';
+import { lite } from '../hooks/device';
 import { prefersReducedMotion } from '../hooks/useMotion';
 import { CategoryIcon } from '../icons/categories';
 import { ProductIcon } from '../icons/products';
@@ -124,7 +125,7 @@ export const Gallery = forwardRef<GalleryHandle, Props>(function Gallery(
   return (
     <section
       className={`gallery${attract ? ' is-attract' : ''}`}
-      style={{ visibility: hidden ? 'hidden' : 'visible' }}
+      style={{ visibility: hidden ? 'hidden' : 'visible', display: hidden && lite ? 'none' : undefined }}
       aria-hidden={hidden}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

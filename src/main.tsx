@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import './hooks/device';
 import '@fontsource-variable/heebo';
 import './styles/base.css';
 import './styles/icons.css';
