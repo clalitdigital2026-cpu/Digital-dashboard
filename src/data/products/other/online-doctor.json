@@ -1,0 +1,94 @@
+{
+  "id": "online-doctor",
+  "categoryId": "other",
+  "title": "רופא אונליין",
+  "subtitle": "הרופא נמצא במסך",
+  "description": "שיחת וידאו עם רופא מכל מקום, כולל מרשם והפניה שנשלחים ישר לתיק.",
+  "icon": "video-doctor",
+  "iconAnimation": "signal-waves",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "ביקור בלי לצאת מהבית",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "calendar",
+            "title": "קובעים",
+            "text": "תור מקוון לאותו יום"
+          },
+          {
+            "icon": "smartphone",
+            "title": "נכנסים",
+            "text": "קישור אחד, בלי התקנה"
+          },
+          {
+            "icon": "video",
+            "title": "מדברים",
+            "text": "וידאו מאובטח עם הרופא"
+          },
+          {
+            "icon": "folder",
+            "title": "ממשיכים",
+            "text": "מרשם והפניה מחכים בתיק"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video",
+      "label": "סרטון",
+      "icon": "play",
+      "view": "media",
+      "subtitle": "המוצר בתנועה",
+      "config": {
+        "items": [
+          {
+            "type": "reel",
+            "caption": "כאן ישולב סרטון המוצר"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "video",
+      "label": "שיחת וידאו"
+    },
+    {
+      "icon": "pill",
+      "label": "מרשם דיגיטלי"
+    },
+    {
+      "icon": "file",
+      "label": "סיכום בתיק"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "call",
+    "doctor": "ד״ר ישראלי",
+    "role": "רפואת משפחה",
+    "captions": [
+      "שלום, רואים ושומעים טוב?",
+      "ספרו לי מה מפריע",
+      "שלחתי מרשם לתיק שלכם"
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 1
+}

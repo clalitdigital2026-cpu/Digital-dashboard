@@ -1,0 +1,128 @@
+{
+  "id": "smart-alerts",
+  "categoryId": "other",
+  "title": "מרכז התראות חכם",
+  "subtitle": "רק מה שחשוב, רק כשצריך",
+  "description": "כל ההודעות במקום אחד, מסודרות לפי דחיפות ולפי בן המשפחה שהן נוגעות לו.",
+  "icon": "alerts",
+  "iconAnimation": "bell-swings",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "ai",
+      "label": "המיון החכם",
+      "icon": "brain",
+      "view": "ai",
+      "subtitle": "מי מחליט מה דחוף?",
+      "text": "כל הודעה נבדקת מול ההקשר, ורק מה שחשוב עכשיו עולה למעלה.",
+      "config": {
+        "shape": "network",
+        "sources": [
+          {
+            "icon": "calendar",
+            "label": "תורים"
+          },
+          {
+            "icon": "flask",
+            "label": "תוצאות"
+          },
+          {
+            "icon": "pill",
+            "label": "מרשמים"
+          },
+          {
+            "icon": "family",
+            "label": "משפחה"
+          }
+        ]
+      }
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מהצפה לסדר",
+      "config": {
+        "variant": "arc",
+        "steps": [
+          {
+            "icon": "bell",
+            "title": "הודעה",
+            "text": "מגיעה מאחת המערכות"
+          },
+          {
+            "icon": "brain",
+            "title": "הקשר",
+            "text": "למי היא ומה הדחיפות"
+          },
+          {
+            "icon": "clock",
+            "title": "תזמון",
+            "text": "עכשיו או בסיכום יומי"
+          },
+          {
+            "icon": "click",
+            "title": "פעולה",
+            "text": "טיפול ישר מההתראה"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "bell",
+      "label": "מקום אחד"
+    },
+    {
+      "icon": "layers",
+      "label": "לפי דחיפות"
+    },
+    {
+      "icon": "settings",
+      "label": "שליטה מלאה"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "alerts",
+    "title": "התראות",
+    "items": [
+      {
+        "icon": "flask",
+        "title": "תוצאה חדשה",
+        "text": "ספירת דם, בטווח",
+        "time": "עכשיו"
+      },
+      {
+        "icon": "calendar",
+        "title": "התור הוקדם",
+        "text": "יום שני, 10:00",
+        "time": "לפני שעה"
+      },
+      {
+        "icon": "pill",
+        "title": "המרשם מוכן",
+        "text": "בית מרקחת הפארק",
+        "time": "היום"
+      },
+      {
+        "icon": "vaccine",
+        "title": "חיסון ליואב",
+        "text": "אפשר לקבוע מהשבוע הבא",
+        "time": "השבוע"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 5
+}

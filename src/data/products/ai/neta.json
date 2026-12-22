@@ -1,0 +1,140 @@
+{
+  "id": "neta",
+  "categoryId": "ai",
+  "title": "נטע, סוכנת הבריאות",
+  "subtitle": "מדברים איתה כמו עם בן אדם",
+  "description": "נטע מבינה בקשה חופשית, מחברת בין המערכות ומבצעת את הפעולה מתחילתה ועד סופה.",
+  "icon": "neta",
+  "iconAnimation": "voice-waves",
+  "template": "ai",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "layout": "wide",
+      "subtitle": "מה תרצו לבקש?"
+    },
+    {
+      "id": "talk",
+      "label": "שיחה",
+      "icon": "chat",
+      "view": "phone",
+      "subtitle": "שיחה עם נטע",
+      "text": "בחרו תשובה והמשיכו את השיחה.",
+      "config": {
+        "screen": "chat",
+        "theme": "clalit",
+        "name": "נטע",
+        "script": [
+          {
+            "from": "bot",
+            "text": "היי, אני נטע. איך אפשר לעזור היום?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "לקבוע בדיקת דם",
+              "לברר על מרשם"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "יש הפניה פעילה בתיק. מתי נוח לך?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "מחר בבוקר",
+              "סוף השבוע"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "קבעתי למחר ב־07:45 במעבדת הגן. צריך להגיע בצום."
+          },
+          {
+            "from": "bot",
+            "text": "בדיקת דם, מחר 07:45",
+            "kind": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video",
+      "label": "סרטון",
+      "icon": "play",
+      "view": "media",
+      "subtitle": "המוצר בתנועה",
+      "config": {
+        "items": [
+          {
+            "type": "reel",
+            "caption": "כאן ישולב סרטון המוצר"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "mic",
+      "label": "קול או טקסט"
+    },
+    {
+      "icon": "network",
+      "label": "מחוברת למערכות"
+    },
+    {
+      "icon": "check",
+      "label": "מבצעת עד הסוף"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "shape": "brain",
+    "sources": [
+      {
+        "icon": "folder",
+        "label": "תיק אישי"
+      },
+      {
+        "icon": "calendar",
+        "label": "יומן תורים"
+      },
+      {
+        "icon": "book",
+        "label": "מידע רפואי"
+      },
+      {
+        "icon": "shield",
+        "label": "זכויות"
+      }
+    ],
+    "queries": [
+      {
+        "q": "תקבעי לי בדיקת דם השבוע",
+        "a": "מצאתי הפניה פעילה ומועד פנוי מחר ב־07:45. לקבוע?"
+      },
+      {
+        "q": "מתי החיסון הבא של יואב?",
+        "a": "החיסון הבא מתוכנן לשבוע הבא. אפשר לקבוע אותו יחד עם הביקורת."
+      },
+      {
+        "q": "מה נשאר לי לעשות החודש?",
+        "a": "שלושה דברים: מרשם לחידוש, בדיקת דם וטופס אחד לחתימה."
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 1
+}

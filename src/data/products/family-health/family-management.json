@@ -1,0 +1,134 @@
+{
+  "id": "family-management",
+  "categoryId": "family-health",
+  "title": "ניהול בריאות המשפחה",
+  "subtitle": "כולם במקום אחד",
+  "description": "עוברים בין בני המשפחה בנגיעה ורואים לכל אחד את התורים, המרשמים והבדיקות.",
+  "icon": "family-home",
+  "iconAnimation": "family-gathers",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "subtitle": "עברו בין בני המשפחה",
+      "text": "געו בשם כדי לראות מה מחכה לו השבוע."
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "משפחה מחוברת",
+      "config": {
+        "variant": "orbit",
+        "steps": [
+          {
+            "icon": "user",
+            "title": "מוסיפים",
+            "text": "ילדים, בן זוג או הורה"
+          },
+          {
+            "icon": "lock",
+            "title": "מאשרים",
+            "text": "כל אחד בוחר מה לשתף"
+          },
+          {
+            "icon": "calendar",
+            "title": "מרכזים",
+            "text": "יומן אחד לכל המשפחה"
+          },
+          {
+            "icon": "bell",
+            "title": "מתזכרים",
+            "text": "ההודעה מגיעה למי שמטפל"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "family",
+      "label": "כל בני הבית"
+    },
+    {
+      "icon": "calendar",
+      "label": "יומן משותף"
+    },
+    {
+      "icon": "lock",
+      "label": "הרשאות"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "family",
+    "members": [
+      {
+        "name": "אמא",
+        "icon": "user",
+        "items": [
+          {
+            "icon": "calendar",
+            "name": "רופאת משפחה",
+            "note": "יום שני, 10:00"
+          },
+          {
+            "icon": "pill",
+            "name": "מרשם לחידוש",
+            "note": "נותרו 6 ימים"
+          }
+        ]
+      },
+      {
+        "name": "יואב",
+        "icon": "baby",
+        "items": [
+          {
+            "icon": "vaccine",
+            "name": "חיסון",
+            "note": "יום חמישי, 16:30"
+          },
+          {
+            "icon": "file",
+            "name": "אישור לגן",
+            "note": "מוכן להורדה"
+          }
+        ]
+      },
+      {
+        "name": "סבתא",
+        "icon": "care",
+        "items": [
+          {
+            "icon": "flask",
+            "name": "בדיקת דם",
+            "note": "מחר, 07:45"
+          },
+          {
+            "icon": "delivery",
+            "name": "משלוח תרופות",
+            "note": "בדרך"
+          },
+          {
+            "icon": "doctor",
+            "name": "ביקור בית",
+            "note": "יום רביעי"
+          }
+        ]
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 5
+}

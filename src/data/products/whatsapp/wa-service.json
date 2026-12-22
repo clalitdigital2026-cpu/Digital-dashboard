@@ -1,0 +1,156 @@
+{
+  "id": "wa-service",
+  "categoryId": "whatsapp",
+  "title": "שירות לקוחות חכם",
+  "subtitle": "תשובה מדויקת, בכל שעה",
+  "description": "הבוט פותר בקשות פשוטות מיד, ומעביר לנציג עם כל ההקשר כשצריך אדם.",
+  "icon": "service-bot",
+  "iconAnimation": "bot-types",
+  "template": "process",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "view": "phone",
+      "subtitle": "דברו עם הבוט",
+      "text": "בחרו תשובה מוצעת והשיחה תתקדם.",
+      "config": {
+        "screen": "chat",
+        "theme": "whatsapp",
+        "name": "שירות לקוחות",
+        "script": [
+          {
+            "from": "bot",
+            "text": "שלום, אני העוזר הדיגיטלי. על מה תרצו לדבר?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "כרטיס מגנטי",
+              "תשלומים",
+              "לדבר עם נציג"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "אפשר להזמין כרטיס חדש כאן. לשלוח לכתובת הרשומה?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "כן, לשלוח",
+              "לכתובת אחרת"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "הבקשה התקבלה. הכרטיס בדרך אליך."
+          },
+          {
+            "from": "bot",
+            "text": "בקשה להזמנת כרטיס",
+            "kind": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "יותר פניות נפתרות בשיחה",
+      "text": "שיעור הפתרון ללא נציג, לפי חודשים. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "trend"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "clock",
+      "label": "זמין בכל שעה"
+    },
+    {
+      "icon": "bot",
+      "label": "מענה אוטומטי"
+    },
+    {
+      "icon": "user",
+      "label": "מעבר לנציג"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "נפתרו ללא נציג",
+      "value": 67,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true,
+      "series": [
+        31,
+        38,
+        44,
+        47,
+        55,
+        61,
+        67
+      ]
+    },
+    {
+      "label": "שביעות רצון",
+      "value": 4.4,
+      "suffix": " מתוך 5",
+      "max": 5,
+      "isPlaceholder": true
+    },
+    {
+      "label": "זמן מענה ראשון",
+      "value": 3,
+      "suffix": " שניות",
+      "max": 20,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "variant": "wave",
+    "steps": [
+      {
+        "icon": "chat",
+        "title": "פנייה",
+        "text": "הלקוח כותב בשפה חופשית"
+      },
+      {
+        "icon": "brain",
+        "title": "הבנה",
+        "text": "המערכת מזהה את הכוונה"
+      },
+      {
+        "icon": "database",
+        "title": "שליפה",
+        "text": "הנתונים מגיעים ממערכות השירות"
+      },
+      {
+        "icon": "check",
+        "title": "פתרון",
+        "text": "הבקשה מטופלת בתוך השיחה"
+      },
+      {
+        "icon": "user",
+        "title": "או נציג",
+        "text": "עם סיכום מלא של השיחה"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 2
+}

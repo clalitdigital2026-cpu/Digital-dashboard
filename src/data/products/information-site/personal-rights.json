@@ -1,0 +1,140 @@
+{
+  "id": "personal-rights",
+  "categoryId": "information-site",
+  "title": "זכויות בהתאמה אישית",
+  "subtitle": "לדעת מה מגיע לכם",
+  "description": "כמה שאלות קצרות, ומקבלים רשימה ברורה של הזכויות וההטבות שמתאימות למצבכם.",
+  "icon": "rights",
+  "iconAnimation": "shield-check",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "משאלה לזכות",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "user",
+            "title": "מזדהים",
+            "text": "כניסה מאובטחת"
+          },
+          {
+            "icon": "list",
+            "title": "עונים",
+            "text": "שלוש שאלות על המצב האישי"
+          },
+          {
+            "icon": "shield",
+            "title": "מתאימים",
+            "text": "הצלבה מול מאגר הזכויות"
+          },
+          {
+            "icon": "file-check",
+            "title": "מממשים",
+            "text": "טופס מוכן לשליחה"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "יותר מימוש, פחות טפסים",
+      "text": "לפני ואחרי ההתאמה האישית. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "compare"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "list",
+      "label": "שאלון קצר"
+    },
+    {
+      "icon": "shield",
+      "label": "זכויות מותאמות"
+    },
+    {
+      "icon": "file-check",
+      "label": "מימוש דיגיטלי"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "זכויות שמומשו",
+      "value": 71,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true,
+      "before": 39
+    },
+    {
+      "label": "טפסים למילוי",
+      "value": 2,
+      "suffix": "",
+      "max": 10,
+      "isPlaceholder": true,
+      "before": 7
+    },
+    {
+      "label": "דקות עד תשובה",
+      "value": 3,
+      "suffix": "",
+      "max": 20,
+      "isPlaceholder": true,
+      "before": 16
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "quiz",
+    "title": "הזכויות שלי",
+    "questions": [
+      {
+        "q": "למי הבדיקה?",
+        "options": [
+          "לי",
+          "לילד שלי",
+          "להורה שלי"
+        ]
+      },
+      {
+        "q": "באיזה תחום?",
+        "options": [
+          "היריון ולידה",
+          "טיפולים",
+          "ציוד רפואי"
+        ]
+      },
+      {
+        "q": "יש לכם ביטוח משלים?",
+        "options": [
+          "כן",
+          "לא",
+          "לא בטוחים"
+        ]
+      }
+    ],
+    "results": [
+      "החזר על טיפולים",
+      "סדנה ללא עלות",
+      "הנחה על ציוד"
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 5
+}

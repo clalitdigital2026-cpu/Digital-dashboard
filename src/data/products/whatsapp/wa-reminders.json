@@ -1,0 +1,133 @@
+{
+  "id": "wa-reminders",
+  "categoryId": "whatsapp",
+  "title": "תזכורות רפואיות",
+  "subtitle": "ההודעה הנכונה, בזמן הנכון",
+  "description": "תזכורות לתורים, להכנה לבדיקות ולחידוש מרשמים, עם אפשרות להגיב בלחיצה אחת.",
+  "icon": "reminder",
+  "iconAnimation": "bell-rings",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מחזור התזכורת",
+      "config": {
+        "variant": "orbit",
+        "steps": [
+          {
+            "icon": "calendar",
+            "title": "אירוע",
+            "text": "תור, בדיקה או מרשם"
+          },
+          {
+            "icon": "clock",
+            "title": "תזמון",
+            "text": "נבחר הזמן המתאים לשליחה"
+          },
+          {
+            "icon": "send",
+            "title": "שליחה",
+            "text": "הודעה קצרה וברורה"
+          },
+          {
+            "icon": "click",
+            "title": "תגובה",
+            "text": "אישור, ביטול או שינוי"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "פחות תורים שמתפספסים",
+      "text": "כמה מהמטופלים מגיבים לתזכורת. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "ring"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "bell",
+      "label": "תזכורת בזמן"
+    },
+    {
+      "icon": "click",
+      "label": "תגובה בלחיצה"
+    },
+    {
+      "icon": "calendar",
+      "label": "שינוי מועד"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "מגיבים לתזכורת",
+      "value": 79,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "משנים מועד בזמן",
+      "value": 22,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "ממליצים על השירות",
+      "value": 88,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "alerts",
+    "theme": "whatsapp",
+    "title": "תזכורות",
+    "items": [
+      {
+        "icon": "calendar",
+        "title": "תור מחר ב־09:20",
+        "text": "רופא משפחה, מרפאת הדרים",
+        "time": "עכשיו"
+      },
+      {
+        "icon": "flask",
+        "title": "הכנה לבדיקת דם",
+        "text": "מגיעים בצום. מים מותר",
+        "time": "לפני שעה"
+      },
+      {
+        "icon": "pill",
+        "title": "הגיע הזמן לחדש מרשם",
+        "text": "נותרו 5 ימים",
+        "time": "היום"
+      },
+      {
+        "icon": "vaccine",
+        "title": "חיסון שפעת",
+        "text": "אפשר לקבוע תור במרפאה",
+        "time": "אתמול"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 3
+}

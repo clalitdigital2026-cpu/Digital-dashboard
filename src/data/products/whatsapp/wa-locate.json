@@ -1,0 +1,126 @@
+{
+  "id": "wa-locate",
+  "categoryId": "whatsapp",
+  "title": "איתור שירותים",
+  "subtitle": "שולחים מיקום, מקבלים כתובת",
+  "description": "משתפים מיקום בשיחה ומקבלים את השירות הקרוב, שעות הפתיחה והדרך אליו.",
+  "icon": "wa-locate",
+  "iconAnimation": "pin-sonar",
+  "template": "city",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "layout": "wide",
+      "subtitle": "מה תרצו למצוא?"
+    },
+    {
+      "id": "chat",
+      "label": "השיחה",
+      "icon": "chat",
+      "view": "phone",
+      "subtitle": "כך זה נראה בוואטסאפ",
+      "text": "שתפו מיקום לדוגמה ובחרו שירות.",
+      "config": {
+        "screen": "chat",
+        "theme": "whatsapp",
+        "name": "כללית",
+        "script": [
+          {
+            "from": "bot",
+            "text": "מה תרצו למצוא?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "בית מרקחת פתוח",
+              "מרפאה קרובה"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "אפשר לשתף מיקום ונחפש בסביבה."
+          },
+          {
+            "from": "user",
+            "options": [
+              "שיתוף מיקום"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "בית מרקחת הפארק, 280 מ׳",
+            "kind": "map"
+          },
+          {
+            "from": "bot",
+            "text": "פתוח עד 21:00. לשלוח לכם ניווט?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "כן, תודה"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "pin",
+      "label": "שיתוף מיקום"
+    },
+    {
+      "icon": "clinic",
+      "label": "השירות הקרוב"
+    },
+    {
+      "icon": "route",
+      "label": "ניווט"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "places": [
+      {
+        "id": "pharmacy",
+        "service": "בית מרקחת",
+        "icon": "pill",
+        "style": "pharmacy",
+        "name": "בית מרקחת הפארק",
+        "distance": 280,
+        "info": "פתוח עד 21:00"
+      },
+      {
+        "id": "clinic",
+        "service": "מרפאה",
+        "icon": "clinic",
+        "style": "clinic",
+        "name": "מרפאת הדרים",
+        "distance": 450,
+        "info": "פתוח עד 19:00"
+      },
+      {
+        "id": "lab",
+        "service": "מעבדה",
+        "icon": "flask",
+        "style": "lab",
+        "name": "מעבדת הגן",
+        "distance": 610,
+        "info": "פתוח עד 13:00"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 4
+}

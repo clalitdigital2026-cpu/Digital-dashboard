@@ -1,0 +1,115 @@
+{
+  "id": "natural-search",
+  "categoryId": "ai",
+  "title": "חיפוש בשפה טבעית",
+  "subtitle": "לכתוב כמו שמדברים",
+  "description": "במקום מילות מפתח, שואלים שאלה שלמה. המערכת מבינה את הכוונה ומחזירה תשובה עם מקור.",
+  "icon": "voice-search",
+  "iconAnimation": "sound-to-search",
+  "template": "ai",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "layout": "wide",
+      "subtitle": "בחרו שאלה"
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "מוצאים מהר יותר",
+      "text": "חיפוש רגיל מול חיפוש בשפה טבעית. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "compare"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "mic",
+      "label": "שאלה חופשית"
+    },
+    {
+      "icon": "brain",
+      "label": "הבנת כוונה"
+    },
+    {
+      "icon": "file-check",
+      "label": "תשובה עם מקור"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "ניסיונות עד תשובה",
+      "value": 1.3,
+      "suffix": "",
+      "max": 5,
+      "isPlaceholder": true,
+      "before": 3.6
+    },
+    {
+      "label": "שניות עד תוצאה",
+      "value": 6,
+      "suffix": "",
+      "max": 60,
+      "isPlaceholder": true,
+      "before": 41
+    },
+    {
+      "label": "נטישה",
+      "value": 9,
+      "suffix": "%",
+      "max": 60,
+      "isPlaceholder": true,
+      "before": 34
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "shape": "sphere",
+    "sources": [
+      {
+        "icon": "globe",
+        "label": "אתר המידע"
+      },
+      {
+        "icon": "book",
+        "label": "מאמרים"
+      },
+      {
+        "icon": "file",
+        "label": "טפסים"
+      },
+      {
+        "icon": "clinic",
+        "label": "שירותים"
+      }
+    ],
+    "queries": [
+      {
+        "q": "הילד עם חום, לאן פונים בערב?",
+        "a": "מצאתי את המוקדים הפתוחים הערב באזור שלך ואת מספר מוקד האחיות."
+      },
+      {
+        "q": "איך מקבלים החזר על משקפיים?",
+        "a": "יש טופס מקוון אחד. צריך לצרף קבלה ומרשם."
+      },
+      {
+        "q": "אפשר להעביר תור של מחר?",
+        "a": "כן. אלה שלושת המועדים הקרובים אצל אותו רופא."
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 2
+}

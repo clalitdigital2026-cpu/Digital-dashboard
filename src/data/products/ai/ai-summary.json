@@ -1,0 +1,121 @@
+{
+  "id": "ai-summary",
+  "categoryId": "ai",
+  "title": "סיכום מידע רפואי",
+  "subtitle": "מעשרות מסמכים לתמונה אחת",
+  "description": "המערכת קוראת ביקורים, בדיקות ותרופות ומכינה לרופא תמצית מסודרת לפני הפגישה.",
+  "icon": "ai-summary",
+  "iconAnimation": "lines-flow-in",
+  "template": "process",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "engine",
+      "label": "המנוע",
+      "icon": "brain",
+      "view": "ai",
+      "subtitle": "מידע מתחבר לתמונה",
+      "text": "כל מקור מוסיף פרט. התמצית נבנית מכולם יחד.",
+      "config": {
+        "shape": "helix",
+        "sources": [
+          {
+            "icon": "folder",
+            "label": "תיק אישי"
+          },
+          {
+            "icon": "calendar",
+            "label": "יומן תורים"
+          },
+          {
+            "icon": "book",
+            "label": "מידע רפואי"
+          },
+          {
+            "icon": "shield",
+            "label": "זכויות"
+          }
+        ]
+      }
+    },
+    {
+      "id": "result",
+      "label": "התוצאה",
+      "icon": "file",
+      "view": "phone",
+      "subtitle": "תמצית של דקה",
+      "text": "כל שורה נפתחת למסמך המקורי שממנו הגיעה.",
+      "config": {
+        "screen": "document",
+        "title": "תמצית לקראת ביקור",
+        "lines": [
+          {
+            "h": "רקע",
+            "t": "ביקור מעקב, שלושה ביקורים בשנה"
+          },
+          {
+            "h": "מה השתנה",
+            "t": "תוצאה אחת לבדיקה חוזרת"
+          },
+          {
+            "h": "תרופות",
+            "t": "שתי תרופות קבועות"
+          },
+          {
+            "h": "לשאול היום",
+            "t": "איך עבר החודש האחרון?"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "layers",
+      "label": "איסוף"
+    },
+    {
+      "icon": "sparkles",
+      "label": "תמצות"
+    },
+    {
+      "icon": "doctor",
+      "label": "אישור רופא"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "variant": "wave",
+    "steps": [
+      {
+        "icon": "folder",
+        "title": "איסוף",
+        "text": "ביקורים, בדיקות, תרופות"
+      },
+      {
+        "icon": "search",
+        "title": "זיהוי",
+        "text": "מה חדש ומה חשוב"
+      },
+      {
+        "icon": "sparkles",
+        "title": "ניסוח",
+        "text": "תמצית קצרה עם קישור למקור"
+      },
+      {
+        "icon": "doctor",
+        "title": "אישור",
+        "text": "הרופא קורא, מתקן ומאשר"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 3
+}

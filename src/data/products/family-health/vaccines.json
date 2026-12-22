@@ -1,0 +1,128 @@
+{
+  "id": "vaccines",
+  "categoryId": "family-health",
+  "title": "מעקב חיסונים",
+  "subtitle": "תמיד יודעים מה הבא בתור",
+  "description": "לוח חיסונים לכל בני המשפחה, עם תזכורת לפני המועד ואישור שנשמר בתיק.",
+  "icon": "vaccine",
+  "iconAnimation": "syringe-fills",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "הלוח של המשפחה",
+      "text": "כמה מהחיסונים הושלמו עד היום. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "ring"
+      }
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "לוח שמתעדכן לבד",
+      "config": {
+        "variant": "orbit",
+        "steps": [
+          {
+            "icon": "calendar",
+            "title": "לוח",
+            "text": "נבנה לפי גיל"
+          },
+          {
+            "icon": "bell",
+            "title": "תזכורת",
+            "text": "שבועיים לפני המועד"
+          },
+          {
+            "icon": "vaccine",
+            "title": "חיסון",
+            "text": "במרפאה או בטיפת חלב"
+          },
+          {
+            "icon": "shield",
+            "title": "אישור",
+            "text": "נשמר לתמיד בתיק"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "list",
+      "label": "לוח אישי"
+    },
+    {
+      "icon": "bell",
+      "label": "תזכורת"
+    },
+    {
+      "icon": "file-check",
+      "label": "אישור דיגיטלי"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "חיסונים שהושלמו",
+      "value": 86,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "נקבעו מתוך תזכורת",
+      "value": 62,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "אישורים שהורדו",
+      "value": 29,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "timeline",
+    "title": "חיסונים",
+    "items": [
+      {
+        "name": "חיסון ראשון בסדרה",
+        "note": "הושלם",
+        "done": true
+      },
+      {
+        "name": "חיסון שני בסדרה",
+        "note": "הושלם",
+        "done": true
+      },
+      {
+        "name": "מנת חיזוק",
+        "note": "בעוד חודש",
+        "done": false
+      },
+      {
+        "name": "חיסון שפעת",
+        "note": "עונתי",
+        "done": false
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 3
+}

@@ -1,0 +1,126 @@
+{
+  "id": "medical-search",
+  "categoryId": "information-site",
+  "title": "מנוע חיפוש רפואי",
+  "subtitle": "שואלים בשפה שלכם",
+  "description": "מנוע חיפוש שמבין שאלות יומיומיות ומוביל למאמר, לשירות או לטופס הנכון.",
+  "icon": "search-doc",
+  "iconAnimation": "magnifier-scans",
+  "template": "ai",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "layout": "wide",
+      "subtitle": "בחרו שאלה לדוגמה"
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "מה מחפשים אנשים",
+      "text": "חלוקת החיפושים לפי נושא. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "bars"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "search",
+      "label": "חיפוש חופשי"
+    },
+    {
+      "icon": "book",
+      "label": "תוכן מקצועי"
+    },
+    {
+      "icon": "click",
+      "label": "מעבר לשירות"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "זימון תורים",
+      "value": 38,
+      "suffix": "%",
+      "max": 50,
+      "isPlaceholder": true
+    },
+    {
+      "label": "בדיקות",
+      "value": 27,
+      "suffix": "%",
+      "max": 50,
+      "isPlaceholder": true
+    },
+    {
+      "label": "זכויות",
+      "value": 18,
+      "suffix": "%",
+      "max": 50,
+      "isPlaceholder": true
+    },
+    {
+      "label": "תרופות",
+      "value": 11,
+      "suffix": "%",
+      "max": 50,
+      "isPlaceholder": true
+    },
+    {
+      "label": "אחר",
+      "value": 6,
+      "suffix": "%",
+      "max": 50,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "shape": "lens",
+    "sources": [
+      {
+        "icon": "book",
+        "label": "מאמרים"
+      },
+      {
+        "icon": "clinic",
+        "label": "שירותים"
+      },
+      {
+        "icon": "file",
+        "label": "טפסים"
+      },
+      {
+        "icon": "info",
+        "label": "שאלות נפוצות"
+      }
+    ],
+    "queries": [
+      {
+        "q": "איך מתכוננים לבדיקת דם?",
+        "a": "מצאנו דף הכנה לבדיקות דם, רשימת מעבדות לפי אזור וקישור לזימון תור."
+      },
+      {
+        "q": "איפה מחדשים מרשם?",
+        "a": "אפשר לחדש בתיק הרפואי האישי. מצאנו גם מדריך קצר שמסביר את השלבים."
+      },
+      {
+        "q": "מה כולל ביטוח משלים?",
+        "a": "מצאנו עמוד השוואה בין התוכניות וקישור לבדיקת הזכויות שלכם."
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 2
+}

@@ -1,0 +1,113 @@
+{
+  "id": "smart-appointments",
+  "categoryId": "personal-record",
+  "title": "זימון תורים חכם",
+  "subtitle": "התור שמתאים לכם",
+  "description": "בוחרים רופא, משווים בין מועדים פנויים וקובעים תור ישירות מהתיק הרפואי האישי.",
+  "icon": "calendar",
+  "iconAnimation": "pages-and-check",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "subtitle": "נסו לקבוע תור",
+      "text": "בוחרים יום בלוח, בוחרים שעה ולוחצים על אישור התור. הטלפון כאן פעיל לגמרי.",
+      "highlights": [
+        {
+          "icon": "calendar",
+          "label": "בחרו יום"
+        },
+        {
+          "icon": "clock",
+          "label": "בחרו שעה"
+        },
+        {
+          "icon": "check",
+          "label": "אשרו"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מחיפוש ועד תזכורת",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "search",
+            "title": "מחפשים",
+            "text": "לפי שם, תחום או עיר"
+          },
+          {
+            "icon": "calendar",
+            "title": "משווים",
+            "text": "כל המועדים הפנויים בתצוגה אחת"
+          },
+          {
+            "icon": "calendar-check",
+            "title": "קובעים",
+            "text": "התור נשמר מיד ביומן"
+          },
+          {
+            "icon": "bell",
+            "title": "מקבלים תזכורת",
+            "text": "הודעה לפני התור, עם אפשרות לשנות"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video",
+      "label": "סרטון",
+      "icon": "play",
+      "view": "media",
+      "subtitle": "המוצר בתנועה",
+      "config": {
+        "items": [
+          {
+            "type": "reel",
+            "caption": "כאן ישולב סרטון המוצר"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "search",
+      "label": "חיפוש רופא"
+    },
+    {
+      "icon": "calendar",
+      "label": "בחירת מועד"
+    },
+    {
+      "icon": "check",
+      "label": "אישור התור"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "booking",
+    "times": [
+      "08:30",
+      "10:00",
+      "11:30"
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 1
+}
