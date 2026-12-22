@@ -456,6 +456,11 @@
 .media-frame .is-shot {
   background: #fff;
 }
+.long-shot { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; background: #f3f9fd; }
+.long-shot.is-held { cursor: grabbing; }
+.media-frame .long-shot img { position: static; height: auto; object-fit: fill; will-change: transform; user-select: none; }
+.long-shot-bar { position: absolute; left: 10px; top: 69px; bottom: 69px; width: 8px; border-radius: 9px; background: rgba(10, 60, 120, 0.14); pointer-events: none; }
+.long-shot-bar i { position: absolute; left: 0; width: 8px; height: 90px; margin-top: -45px; border-radius: 9px; background: #ff28b8; }
 .media-missing {
   position: absolute;
   inset: 0;

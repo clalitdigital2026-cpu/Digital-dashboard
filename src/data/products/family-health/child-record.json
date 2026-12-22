@@ -23,13 +23,11 @@
         "items": [
           {
             "type": "image",
-            "src": "assets/screenshots/tipat-halav-ages.webp",
-            "caption": "בוחרים גיל ורואים מה מומלץ"
-          },
-          {
-            "type": "image",
-            "src": "assets/screenshots/tipat-halav-plan.webp",
-            "caption": "חיסונים ובדיקות לפי שלב, עם קביעת תור"
+            "src": "assets/screenshots/tipat-halav-track.webp",
+            "caption": "מה מומלץ בכל גיל. אפשר לגרור",
+            "scroll": [
+              0.396
+            ]
           },
           {
             "type": "image",
