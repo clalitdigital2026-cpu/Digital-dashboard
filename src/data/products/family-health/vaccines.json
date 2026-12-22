@@ -31,7 +31,7 @@
       "view": "process",
       "subtitle": "לוח שמתעדכן לבד",
       "config": {
-        "variant": "orbit",
+        "variant": "arc",
         "steps": [
           {
             "icon": "calendar",

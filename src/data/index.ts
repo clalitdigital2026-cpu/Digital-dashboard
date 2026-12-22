@@ -11,6 +11,7 @@ export const categories: Category[] = [...categoriesJson].sort((a, b) => a.order
 export const defaultSettings = settingsJson as Settings;
 
 export const products: Product[] = Object.values(files)
+  .filter((p) => !p.hidden)
   .filter((p) => defaultSettings.showPlaceholders || !p.isPlaceholder)
   .sort((a, b) => a.order - b.order);
 
@@ -24,7 +25,7 @@ export const findProduct = (id: string | undefined): Product | undefined =>
   products.find((p) => p.id === id);
 
 const layouts = layoutsJson as unknown as Record<string, Slot[]>;
-const byCount = ['', 'one', 'two', 'three', 'four', 'five-a', 'six', 'seven', 'eight'];
+const byCount = ['', 'one', 'two', 'three', 'four', 'five-a', 'six', 'seven', 'eight', 'nine'];
 
 /** The category's own composition when it fits the number of products, otherwise the one for that count. */
 export function layoutFor(category: Category): Slot[] {

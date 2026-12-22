@@ -20,7 +20,7 @@
       "view": "process",
       "subtitle": "הכול בתוך השיחה",
       "config": {
-        "variant": "orbit",
+        "variant": "arc",
         "steps": [
           {
             "icon": "calendar",

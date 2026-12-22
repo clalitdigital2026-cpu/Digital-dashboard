@@ -64,6 +64,8 @@ export interface Product {
   videos: string[];
   sceneConfig: Record<string, unknown>;
   isPlaceholder: boolean;
+  /** Taken out of the gallery, kept on file. */
+  hidden?: boolean;
   sourcePresentation?: string;
   sourceSlides?: number[];
   order: number;

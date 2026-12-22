@@ -63,6 +63,7 @@
 | `images`, `videos` | נתיבים תחת `public`, למשל `assets/videos/demo.mp4` |
 | `sceneConfig` | הגדרות התבנית: מסך הטלפון, מקומות במפה, שלבי תהליך |
 | `isPlaceholder` | `true` מציג על המסך "תוכן דמה" |
+| `hidden` | לא חובה. `true` מוריד את המוצר מהגלריה בלי למחוק אותו |
 | `sourcePresentation`, `sourceSlides` | שם המצגת ומספרי השקפים שמהם נלקח המידע |
 | `order` | הסדר בתוך הקטגוריה |
 

@@ -172,8 +172,9 @@
   color: #ff8fdf;
 }
 .copy--wide {
-  left: 480px;
-  right: 440px;
+  /* Clear of the light stream on the left; a long name shrinks to fit. */
+  left: 570px;
+  right: 530px;
   top: 58px;
   text-align: center;
 }
@@ -181,7 +182,7 @@
   /* Under the back link, clear of maps and media frames. */
   position: absolute;
   top: 54px;
-  right: -370px;
+  right: -460px;
   font-size: 0;
 }
 .copy--wide .copy-category .icon {

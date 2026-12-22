@@ -9,7 +9,7 @@ type Variant = 'figures' | 'ring' | 'bars' | 'compare' | 'trend';
 /** Counts up once when it appears. */
 function CountUp({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const digits = Number.isInteger(value) ? 0 : 1;
+  const digits = Number.isInteger(value) ? 0 : Number.isInteger(Math.round(value * 1000) / 100) ? 1 : 2;
   useLayoutEffect(() => {
     const o = { v: 0 };
     const show = () => {

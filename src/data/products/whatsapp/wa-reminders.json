@@ -20,7 +20,7 @@
       "view": "process",
       "subtitle": "מחזור התזכורת",
       "config": {
-        "variant": "orbit",
+        "variant": "arc",
         "steps": [
           {
             "icon": "calendar",

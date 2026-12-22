@@ -27,7 +27,7 @@
       "view": "process",
       "subtitle": "משפחה מחוברת",
       "config": {
-        "variant": "orbit",
+        "variant": "arc",
         "steps": [
           {
             "icon": "user",
