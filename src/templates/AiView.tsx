@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import { prefersReducedMotion } from '../hooks/useMotion';
+import { askDemo } from '../hooks/demo';
 import { LineIcon } from '../icons/line';
 import { AiScene, type AiShape } from '../scenes/AiScene';
 import type { TemplateProps } from './index';
@@ -12,6 +13,11 @@ interface Query {
 interface Source {
   icon: string;
   label: string;
+  /** A letter to show instead of the icon. */
+  letter?: string;
+  /** The station this opens, and what it should start with. */
+  opens?: string;
+  value?: string;
 }
 type Phase = 'ask' | 'think' | 'answer';
 
@@ -46,9 +52,9 @@ function Typed({ text, speed, onDone }: { text: string; speed: number; onDone?: 
 }
 
 /** Template E. A living point cloud with its sources, and in the demo a question that gets answered. */
-export default function AiView({ config, layout, quality }: TemplateProps) {
+export default function AiView({ config, layout, quality, onStation }: TemplateProps) {
   const shape = (config.shape as AiShape) ?? 'brain';
-  const sources = ((config.sources as Source[]) ?? []).slice(0, 4);
+  const sources = ((config.sources as Source[]) ?? []).slice(0, 5);
   const queries = (config.queries as Query[]) ?? [];
   const demo = layout === 'wide' && queries.length > 0;
 
@@ -98,9 +104,20 @@ export default function AiView({ config, layout, quality }: TemplateProps) {
       {failed && <p className="city-failed">הדפדפן הזה אינו תומך בתצוגה תלת־ממדית. פתחו את המערכת בכרום מעודכן.</p>}
       <ul className="sources">
         {sources.map((s, i) => (
-          <li key={s.label} style={{ animationDelay: `${0.5 + i * 0.18}s` }}>
-            <LineIcon name={s.icon} size={36} />
-            {s.label}
+          <li key={s.label} className={s.letter ? 'is-letter' : ''} style={{ animationDelay: `${0.5 + i * 0.18}s` }}>
+            {s.letter ? <i aria-hidden="true">{s.letter}</i> : <LineIcon name={s.icon} size={36} />}
+            {s.opens ? (
+              <button
+                onClick={() => {
+                  askDemo(s.value ?? '');
+                  onStation(s.opens!);
+                }}
+              >
+                {s.label}
+              </button>
+            ) : (
+              s.label
+            )}
           </li>
         ))}
       </ul>

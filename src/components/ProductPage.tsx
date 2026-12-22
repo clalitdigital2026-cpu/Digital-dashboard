@@ -94,7 +94,11 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
   }, [product, shown]);
 
   useLayoutEffect(() => {
-    const t = gsap.fromTo(visual.current, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out', clearProps: 'transform' });
+    const t = gsap.fromTo(
+      visual.current,
+      { opacity: 0, scale: 0.94 },
+      { opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out', clearProps: 'transform' },
+    );
     return () => void t.kill();
   }, [visualKey]);
 
@@ -105,7 +109,10 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
   const highlights = section.highlights ?? (shown === 0 ? product.highlights : []);
 
   return (
-    <article className={`product is-${layout}${section.demo ? ' has-demo' : ''}${demo === 'fly' || demo === 'run' ? ' is-demo' : ''}`} aria-label={product.title}>
+    <article
+      className={`product is-${layout}${section.demo ? ' has-demo' : ''}${demo === 'fly' || demo === 'run' ? ' is-demo' : ''}`}
+      aria-label={product.title}
+    >
       <div className="frame">
         <Rail
           key={product.id}
@@ -124,7 +131,17 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
             }
           >
             <Suspense fallback={null}>
-              <Template product={product} section={section} config={config} layout={layout} quality={quality} />
+              <Template
+                product={product}
+                section={section}
+                config={config}
+                layout={layout}
+                quality={quality}
+                onStation={(id) => {
+                  const i = product.sections.findIndex((s) => s.id === id);
+                  if (i >= 0) setCurrent((c) => ({ ...c, target: i }));
+                }}
+              />
             </Suspense>
           </Safe>
         </div>

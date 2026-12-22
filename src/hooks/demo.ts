@@ -16,6 +16,15 @@ export const setDemo = (next: Demo): void => {
   listeners.forEach((l) => l());
 };
 
+/** What the visitor chose on another station, for the demonstration that is about to open. */
+let asked = '';
+export const askDemo = (value: string): void => void (asked = value);
+export const takeAsked = (): string => {
+  const value = asked;
+  asked = '';
+  return value;
+};
+
 const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => void listeners.delete(l);

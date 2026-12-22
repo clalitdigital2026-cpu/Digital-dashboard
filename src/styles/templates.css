@@ -926,3 +926,15 @@ button:hover > .play {
   color: #cfdbf5;
   text-align: center;
 }
+/* A language shows a letter of its own script, and opens the demonstration in that language. */
+.sources .is-letter { gap: 16px; height: 78px; padding-inline: 10px 28px; font-size: 31px; transition: border-color 0.3s, background 0.3s; }
+.sources .is-letter i { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; font-style: normal; font-size: 32px; line-height: 1; font-weight: 800; color: #071342; background: #6ff1ff; }
+.sources .is-letter button::after { content: ''; position: absolute; inset: -8px; }
+.sources .is-letter:hover { border-color: #ff8fdf; background: rgba(60, 14, 96, 0.92); }
+.sources li:nth-child(5) { left: 690px; top: 128px; }
+.phone-wide .sources .is-letter { height: 92px; font-size: 38px; }
+.phone-wide .sources .is-letter i { width: 72px; height: 72px; font-size: 40px; }
+.sources .is-letter { pointer-events: auto; }
+.sources .is-letter:nth-child(1), .sources .is-letter:nth-child(3) { top: 226px; }
+.sources .is-letter:nth-child(3) { left: 456px; }
+.sources .is-letter:nth-child(5) { top: 116px; }

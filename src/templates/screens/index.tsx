@@ -4,6 +4,7 @@ import { Assistant } from './Assistant';
 import { Booking } from './Booking';
 import { Chat } from './Chat';
 import { Access, Call, Consent, CustomMedia } from './Special';
+import { Languages } from './Languages';
 import { Shots } from './Shots';
 import { Voice } from './Voice';
 import { Alerts, Document, Family, Quiz, Results, Select, Timeline } from './Lists';
@@ -32,6 +33,7 @@ const screens: Record<string, ComponentType<ScreenProps<any>>> = {
   access: Access,
   media: CustomMedia,
   shots: Shots,
+  languages: Languages,
   voice: Voice,
 };
 

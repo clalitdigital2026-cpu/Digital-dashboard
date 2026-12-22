@@ -27,7 +27,7 @@ export function DemoLight() {
     const el = svg.current;
     const frame = el?.parentElement;
     const from = frame?.querySelector('.demo-button')?.getBoundingClientRect();
-    const to = frame?.querySelector('.cb-mic')?.getBoundingClientRect();
+    const to = frame?.querySelector('.cb-lang, .cb-mic, .cb-stop')?.getBoundingClientRect();
     if (!el || !frame || !from || !to || prefersReducedMotion()) {
       const t = window.setTimeout(() => setDemo('run'), 60);
       return () => window.clearTimeout(t);
