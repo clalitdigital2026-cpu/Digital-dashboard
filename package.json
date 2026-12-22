@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check-content.mjs",
     "build": "npm run check && tsc --noEmit && vite build",
+    "build:pages": "npm run check && tsc --noEmit && vite build --mode pages",
     "build:kiosk": "npm run check && tsc --noEmit && vite build --mode kiosk",
     "preview": "vite preview"
   },

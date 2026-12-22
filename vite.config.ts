@@ -24,6 +24,7 @@ const inlinePictures = (): Plugin => ({
 });
 
 // `vite build`               -> dist/   static site, relative paths (works on GitHub Pages)
+// `vite build --mode pages`  -> docs/   the same site, committed: GitHub Pages serves this folder from main
 // `vite build --mode kiosk`  -> kiosk/  one index.html that opens with a double click, no server
 export default defineConfig(({ mode }) => {
   const kiosk = mode === 'kiosk';
@@ -31,7 +32,7 @@ export default defineConfig(({ mode }) => {
     base: './',
     plugins: [react(), ...(kiosk ? [inlinePictures(), viteSingleFile()] : [])],
     build: {
-      outDir: kiosk ? 'kiosk' : 'dist',
+      outDir: kiosk ? 'kiosk' : mode === 'pages' ? 'docs' : 'dist',
       emptyOutDir: true,
       chunkSizeWarningLimit: 900,
     },
