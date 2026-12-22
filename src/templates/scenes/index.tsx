@@ -6,6 +6,7 @@ import { Devices } from './Devices';
 import { Growth } from './Growth';
 import { Principles } from './Principles';
 import { Router } from './Router';
+import { Sharing } from './Sharing';
 import { Workshops } from './Workshops';
 
 export interface SceneProps {
@@ -20,6 +21,7 @@ const scenes: Record<string, ComponentType<SceneProps>> = {
   assist: Assist,
   devices: Devices,
   principles: Principles,
+  sharing: Sharing,
 };
 
 /** Template G. Moving pictures drawn for one product, or for one kind of story. */

@@ -331,7 +331,8 @@ html.lite {
 .phone-wide .page-back { top: 20px; }
 .phone-wide .page-footer { bottom: 12px; }
 .phone-wide .station-label { font-size: 44px; max-width: 280px; }
-.phone-wide .copy--split { right: -170px; top: 128px; width: 980px; }
+/* The page is as wide as the phone, and the text keeps its distance from that edge, not from the frame's. */
+.phone-wide .copy--split { right: clamp(-150px, calc((1920px - 100vw) / 2 + 60px), 60px); top: 128px; width: min(980px, calc(870px + (100vw - 1920px) / 2)); }
 .phone-wide .copy--split h2 { font-size: 62px; }
 .phone-wide .copy--split .copy-text { font-size: 47px; line-height: 1.42; }
 .phone-wide .copy-category { font-size: 46px; }
