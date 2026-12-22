@@ -1,0 +1,107 @@
+{
+  "id": "wa-neta",
+  "categoryId": "whatsapp",
+  "title": "נטע בוואטסאפ",
+  "subtitle": "כותבים במילים שלכם",
+  "description": "סוכנת AI במספר ‎2700*. מבינה שפה חופשית ועונה בכל שעה, מתוך מידע רשמי של כללית.",
+  "icon": "service-bot",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מהשאלה ועד הפתרון",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "chat",
+            "title": "פנייה",
+            "text": "כותבים בוואטסאפ, בלי תפריטים"
+          },
+          {
+            "icon": "shield",
+            "title": "הגנה",
+            "text": "פרטים מזהים מסוננים"
+          },
+          {
+            "icon": "brain",
+            "title": "הבנה",
+            "text": "נטע מזהה מה מבקשים"
+          },
+          {
+            "icon": "book",
+            "title": "מענה",
+            "text": "תשובה מתוך תוכן מאושר"
+          },
+          {
+            "icon": "user",
+            "title": "נציג",
+            "text": "במידת הצורך, עם סיכום השיחה"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "clock",
+      "label": "24/7"
+    },
+    {
+      "icon": "chats",
+      "label": "שפה טבעית"
+    },
+    {
+      "icon": "badge",
+      "label": "מידע רשמי"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "chat",
+    "theme": "whatsapp",
+    "name": "מוקד כללית",
+    "script": [
+      {
+        "from": "user",
+        "options": [
+          "הבן שלי לא מרגיש טוב, צריך לגשת לרופא?"
+        ]
+      },
+      {
+        "from": "bot",
+        "text": "אני מבינה את הדאגה. אפשר להתייעץ עם רופאת או רופא ילדים אונליין, ואני שולחת קישור."
+      },
+      {
+        "from": "user",
+        "options": [
+          "ואם נגיע למרפאה בלי כרטיס?"
+        ]
+      },
+      {
+        "from": "bot",
+        "text": "אפשר לקבל שירות גם בלי כרטיס. הנה המידע, וגם איך מנפיקים כרטיס חדש."
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "ITAwards 2026 AI 1.pptx",
+  "sourceSlides": [
+    3,
+    4,
+    8,
+    11
+  ],
+  "order": 1
+}

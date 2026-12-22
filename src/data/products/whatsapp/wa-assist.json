@@ -1,0 +1,83 @@
+{
+  "id": "wa-assist",
+  "categoryId": "whatsapp",
+  "title": "AI לצד הנציג",
+  "subtitle": "הנציג מתמקד במטופל",
+  "description": "עוזר לנציג לנסח, למצוא תשובה ולסכם.",
+  "icon": "recommend",
+  "iconAnimation": "loop",
+  "template": "scene",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "pen",
+      "label": "ניסוח"
+    },
+    {
+      "icon": "book",
+      "label": "מאגר ידע"
+    },
+    {
+      "icon": "list",
+      "label": "סיכום"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "scene": "assist",
+    "note": "פחות זמן חיפוש וניסוח, יותר זמן לטיפול. השיחות להמחשה",
+    "skills": [
+      {
+        "icon": "pen",
+        "title": "משפר ניסוח",
+        "from": [
+          "מחר ב־8"
+        ],
+        "to": [
+          "שלום, התור נקבע למחר בשעה 08:00.",
+          "אם צריך מועד אחר, אפשר לכתוב לנו כאן."
+        ]
+      },
+      {
+        "icon": "book",
+        "title": "מוצא תשובה",
+        "from": [
+          "איבדתי את הכרטיס המגנטי. מה עושים?"
+        ],
+        "to": [
+          "הצעה מתוך מאגר הידע:",
+          "אפשר לקבל שירות גם בלי כרטיס, ולהזמין כרטיס חדש."
+        ]
+      },
+      {
+        "icon": "list",
+        "title": "מסכם שיחה",
+        "from": [
+          "אפשר להחליף את התור?",
+          "כן, נמצא מועד חדש",
+          "תודה רבה!"
+        ],
+        "to": [
+          "סיבת הפנייה: החלפת תור",
+          "מה נעשה: נקבע מועד חדש",
+          "המשך טיפול: לא נדרש"
+        ]
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "ITAwards 2026 AI 1.pptx",
+  "sourceSlides": [
+    9,
+    11
+  ],
+  "order": 3
+}

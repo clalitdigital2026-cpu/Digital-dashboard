@@ -1,6 +1,6 @@
 {
   "id": "medical-engineering",
-  "categoryId": "information-site",
+  "categoryId": "personal-record",
   "title": "הנדסה רפואית",
   "subtitle": "קנייה, תקלות ומעקב במקום אחד",
   "description": "קונים, מזמינים טכנאי, פותחים תקלה ועוקבים, ישר מכללית אונליין.",
@@ -93,5 +93,5 @@
     10,
     14
   ],
-  "order": 2
+  "order": 8
 }

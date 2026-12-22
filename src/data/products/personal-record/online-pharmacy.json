@@ -1,6 +1,6 @@
 {
   "id": "online-pharmacy",
-  "categoryId": "whatsapp",
+  "categoryId": "personal-record",
   "title": "בית מרקחת אונליין",
   "subtitle": "גם אחרי ההזמנה, כללית כאן",
   "description": "שאלה על ההזמנה? פותחים וואטסאפ ומקבלים סטטוס, שינוי או ייעוץ.",
@@ -139,5 +139,5 @@
     8,
     14
   ],
-  "order": 1
+  "order": 5
 }

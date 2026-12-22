@@ -4,6 +4,7 @@ import { DataView } from './DataView';
 import { MediaView } from './MediaView';
 import { PhoneView } from './PhoneView';
 import { ProcessView } from './ProcessView';
+import { SceneView } from './scenes';
 
 export interface TemplateProps {
   product: Product;
@@ -22,11 +23,12 @@ export const templates: Record<TemplateId, ComponentType<TemplateProps>> = {
   process: ProcessView,
   data: DataView,
   media: MediaView,
+  scene: SceneView,
   city: lazy(loadCity),
   ai: lazy(loadAi),
 };
 
-export const wideByDefault = new Set<TemplateId>(['process', 'media']);
+export const wideByDefault = new Set<TemplateId>(['process', 'media', 'scene']);
 
 /** 3D code is fetched once the first product page is open, before anyone asks for it. */
 export const preloadTemplates = (): void => {

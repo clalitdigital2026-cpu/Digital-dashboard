@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { hash } from '../animations/curves';
 import { Floaters } from '../animations/floaters';
-import { lite } from '../hooks/device';
+import { lite, pageSize, watchSize } from '../hooks/device';
 import { prefersReducedMotion } from '../hooks/useMotion';
 
 const COLORS = ['255,79,198', '0,232,255', '130,190,255', '255,121,220'];
@@ -45,9 +45,12 @@ export function Backdrop({ warm, low, index, count }: Props) {
     let h = 0;
     let k = 1;
     const resize = () => {
-      const size = lite ? Math.min(1, 1000 / Math.max(window.innerWidth, window.innerHeight)) : 1;
-      w = el.width = Math.round(window.innerWidth * size);
-      h = el.height = Math.round(window.innerHeight * size);
+      const page = pageSize();
+      const size = lite ? Math.min(1, 1000 / Math.max(page.w, page.h)) : 1;
+      const [nw, nh] = [Math.round(page.w * size), Math.round(page.h * size)];
+      if (nw === w && nh === h) return;
+      w = el.width = nw;
+      h = el.height = nh;
       k = Math.min(w / 1920, h / 1080);
     };
     resize();
@@ -79,14 +82,14 @@ export function Backdrop({ warm, low, index, count }: Props) {
         ctx.fill();
       }
     };
-    window.addEventListener('resize', resize);
+    const unwatch = watchSize(resize);
     if (still) {
       draw(0, 0);
       draw(0, 0);
     } else gsap.ticker.add(draw);
     return () => {
       gsap.ticker.remove(draw);
-      window.removeEventListener('resize', resize);
+      unwatch();
     };
   }, [low]);
 

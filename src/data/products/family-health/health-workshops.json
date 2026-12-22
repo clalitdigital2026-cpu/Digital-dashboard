@@ -6,12 +6,39 @@
   "description": "סדנאות בריאות מהבית, במפגש וירטואלי מאובטח. גם כשאי אפשר להיפגש פנים אל פנים.",
   "icon": "workshops",
   "iconAnimation": "loop",
-  "template": "process",
+  "template": "scene",
   "sections": [
     {
       "id": "overview",
       "label": "סקירה",
       "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "שלושה צעדים, הכול מקוון",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "search",
+            "title": "חיפוש",
+            "text": "מוצאים סדנה לפי נושא"
+          },
+          {
+            "icon": "pen",
+            "title": "הרשמה",
+            "text": "נרשמים באתר"
+          },
+          {
+            "icon": "video",
+            "title": "מפגש",
+            "text": "משתתפים בווידאו מאובטח"
+          }
+        ]
+      }
     },
     {
       "id": "desktop",
@@ -48,22 +75,24 @@
   "images": [],
   "videos": [],
   "sceneConfig": {
-    "variant": "wave",
-    "steps": [
+    "scene": "workshops",
+    "note": "מפגש וירטואלי מאובטח, מהבית",
+    "topics": [
       {
-        "icon": "search",
-        "title": "חיפוש",
-        "text": "מוצאים סדנה לפי נושא"
+        "art": "smoke",
+        "title": "גמילה מעישון"
       },
       {
-        "icon": "pen",
-        "title": "הרשמה",
-        "text": "נרשמים באתר"
+        "art": "plate",
+        "title": "הרגלי אכילה"
       },
       {
-        "icon": "video",
-        "title": "מפגש",
-        "text": "משתתפים בווידאו מאובטח"
+        "art": "sugar",
+        "title": "חיים עם סוכרת"
+      },
+      {
+        "art": "senior",
+        "title": "אורח חיים בריא 65+"
       }
     ]
   },

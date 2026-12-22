@@ -6,7 +6,7 @@
   "description": "תיק אחד מהלידה ועד גיל שש: מה כבר קרה, מה מומלץ עכשיו ומה הצעד הבא.",
   "icon": "baby",
   "iconAnimation": "loop",
-  "template": "process",
+  "template": "scene",
   "sections": [
     {
       "id": "overview",
@@ -82,8 +82,8 @@
   "images": [],
   "videos": [],
   "sceneConfig": {
-    "variant": "arc",
-    "steps": [
+    "scene": "growth",
+    "pillars": [
       {
         "icon": "info",
         "title": "לדעת",

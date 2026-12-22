@@ -57,7 +57,7 @@
 | `title` | שם המוצר, עד 28 תווים |
 | `subtitle`, `description` | כותרת משנה ותיאור קצר |
 | `icon` | שם אייקון מתוך `src/icons/products.tsx` |
-| `template` | `phone`, `city`, `process`, `data`, `ai` או `media` |
+| `template` | `phone`, `city`, `process`, `data`, `ai`, `media` או `scene` (סצנה מצוירת, ראו `src/templates/scenes`) |
 | `sections` | תחנות המידע, 1 עד 5. לכל אחת `label`, `icon`, ואפשר `view`, `subtitle`, `text`, `highlights`, `config` |
 | `metrics` | נתונים. לכל נתון `isPlaceholder`: אמת לנתון דמה, שקר לנתון מאומת |
 | `images`, `videos` | נתיבים תחת `public`, למשל `assets/videos/demo.mp4` |

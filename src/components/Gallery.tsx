@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Octopus } from '../animations/octopus';
 import { hash } from '../animations/curves';
 import { categories, layoutFor, productsOf } from '../data';
+import type { Slot } from '../data/types';
 import { lite } from '../hooks/device';
 import { prefersReducedMotion } from '../hooks/useMotion';
 import { CategoryIcon } from '../icons/categories';
@@ -20,14 +21,19 @@ export interface GalleryHandle {
 interface Props {
   initialIndex: number;
   hidden: boolean;
+  /** How far the circles move apart sideways, 1 on the 16:9 frame. */
+  spread: number;
   attract: boolean;
   onIndex: (index: number) => void;
   onOpen: (id: string) => void;
   onSettings: () => void;
 }
 
+const spreadSlots = (slots: Slot[], k: number): Slot[] =>
+  k === 1 ? slots : slots.map((s) => ({ x: 960 + (s.x - 960) * k, y: s.y, r: Math.round(s.r * 1.14), via: [960 + (s.via[0] - 960) * k, s.via[1]] }));
+
 export const Gallery = forwardRef<GalleryHandle, Props>(function Gallery(
-  { initialIndex, hidden, attract, onIndex, onOpen, onSettings },
+  { initialIndex, hidden, spread, attract, onIndex, onOpen, onSettings },
   ref,
 ) {
   const frame = useRef<HTMLDivElement>(null);
@@ -43,11 +49,11 @@ export const Gallery = forwardRef<GalleryHandle, Props>(function Gallery(
 
   const shownCategory = categories[shown];
   const products = productsOf(shownCategory.id);
-  const slots = layoutFor(shownCategory);
+  const slots = spreadSlots(layoutFor(shownCategory), spread);
 
   const mount = (index: number) => {
     const c = categories[index];
-    engine.current?.mount(productsOf(c.id), layoutFor(c), bubbles.current);
+    engine.current?.mount(productsOf(c.id), spreadSlots(layoutFor(c), spread), bubbles.current);
   };
 
   useLayoutEffect(() => {

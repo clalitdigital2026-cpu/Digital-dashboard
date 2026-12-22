@@ -1,0 +1,116 @@
+{
+  "id": "mushlam-site",
+  "categoryId": "information-site",
+  "title": "אתר מושלם חדש",
+  "subtitle": "רואים מה מגיע לי, ומממשים",
+  "description": "בית משלו למושלם, על אותה פלטפורמה של כללית.",
+  "icon": "site-mushlam",
+  "iconAnimation": "loop",
+  "template": "scene",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "entitled",
+      "label": "מה מגיע לי",
+      "icon": "badge",
+      "view": "process",
+      "subtitle": "מהזכאות ועד המימוש",
+      "config": {
+        "variant": "arc",
+        "steps": [
+          {
+            "icon": "search",
+            "title": "מחפשים",
+            "text": "שירות או תחום, בשפה חופשית"
+          },
+          {
+            "icon": "layers",
+            "title": "משווים",
+            "text": "מה כלול בסל הבסיסי, בזהב ובפלטינום"
+          },
+          {
+            "icon": "doctor",
+            "title": "בוחרים",
+            "text": "עוברים ישירות לנותן השירות"
+          },
+          {
+            "icon": "file-check",
+            "title": "מקבלים החזר",
+            "text": "ממשיכים לבקשת החזר"
+          }
+        ]
+      }
+    },
+    {
+      "id": "screens",
+      "label": "במסך",
+      "icon": "smartphone",
+      "view": "phone",
+      "subtitle": "זכאויות ומחשבונים",
+      "text": "מחפשים לפי תחום, ומחשבים כמה אפשר לחסוך.",
+      "config": {
+        "screen": "shots",
+        "shots": [
+          {
+            "src": "assets/screenshots/entitled-lobby.webp",
+            "alt": "מה מגיע לי, חיפוש לפי תחומים"
+          },
+          {
+            "src": "assets/screenshots/calc-savings.webp",
+            "alt": "מחשבון החיסכון של כללית מושלם"
+          },
+          {
+            "src": "assets/screenshots/calc-pregnancy.webp",
+            "alt": "מחשבון שבועות היריון"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "badge",
+      "label": "זכאויות"
+    },
+    {
+      "icon": "layers",
+      "label": "זהב ופלטינום"
+    },
+    {
+      "icon": "chart",
+      "label": "מחשבונים"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "scene": "devices",
+    "tone": "mushlam",
+    "cards": true,
+    "desktop": "assets/screenshots/site-mushlam.webp",
+    "mobile": "assets/screenshots/site-mushlam-phone.webp",
+    "chips": [
+      {
+        "icon": "badge",
+        "label": "מה מגיע לי"
+      },
+      {
+        "icon": "chart",
+        "label": "מחשבונים"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "ClalitOne_Business_Clients.pptx, ClalitOne_IT_AWARDS_2026.pptx",
+  "sourceSlides": [
+    4,
+    6,
+    13
+  ],
+  "order": 2
+}
