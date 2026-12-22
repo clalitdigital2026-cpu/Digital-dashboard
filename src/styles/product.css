@@ -148,6 +148,8 @@
   line-height: 1.5;
   text-wrap: pretty;
 }
+.copy-note { margin-top: 44px; font-size: 25px; color: #b9cdf8; }
+.phone-wide .copy-note { margin-top: 30px; font-size: 34px; }
 .highlights {
   display: flex;
   margin-top: 56px;

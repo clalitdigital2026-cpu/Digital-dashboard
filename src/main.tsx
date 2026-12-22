@@ -7,6 +7,7 @@ import './styles/home.css';
 import './styles/product.css';
 import './styles/templates.css';
 import './styles/phone.css';
+import './styles/clalit-bot.css';
 import './styles/scenes.css';
 import App from './App';
 import { Safe } from './components/Safe';

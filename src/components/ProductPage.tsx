@@ -151,6 +151,11 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
               ))}
             </ul>
           )}
+          {section.note && (
+            <p className="copy-note" data-in>
+              {section.note}
+            </p>
+          )}
         </div>
       </div>
 
