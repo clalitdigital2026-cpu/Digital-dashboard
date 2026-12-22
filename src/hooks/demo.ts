@@ -1,0 +1,24 @@
+import { useSyncExternalStore } from 'react';
+
+/**
+ * A guided demonstration in the phone, shared by the button that starts it, the light that leads to the phone
+ * and the screen that plays it.
+ * off: no such screen is open. wait: ready. fly: the light is on its way. run: playing. done: ended, may start again.
+ */
+export type Demo = 'off' | 'wait' | 'fly' | 'run' | 'done';
+
+let state: Demo = 'off';
+const listeners = new Set<() => void>();
+
+export const setDemo = (next: Demo): void => {
+  if (next === state) return;
+  state = next;
+  listeners.forEach((l) => l());
+};
+
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => void listeners.delete(l);
+};
+
+export const useDemo = (): Demo => useSyncExternalStore(subscribe, () => state);

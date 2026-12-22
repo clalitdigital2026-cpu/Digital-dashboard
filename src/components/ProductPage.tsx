@@ -3,11 +3,13 @@ import gsap from 'gsap';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { productsOf } from '../data';
 import type { Category, Product, Settings } from '../data/types';
+import { useDemo } from '../hooks/demo';
 import { lite } from '../hooks/device';
 import { LineIcon } from '../icons/line';
 import { ProductIcon } from '../icons/products';
 import { preloadTemplates, templates, wideByDefault } from '../templates';
 import { Logo } from './Brand';
+import { DemoButton, DemoLight } from './Demo';
 import { Rail } from './Rail';
 import { Safe } from './Safe';
 
@@ -48,6 +50,7 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
   const nextConfig = { ...(nextSection.view && nextSection.view !== product.template ? {} : product.sceneConfig), ...nextSection.config };
   const nextKey = `${product.id}:${nextView}:${String(nextConfig.screen ?? nextConfig.scene ?? nextConfig.variant ?? '')}`;
 
+  const demo = useDemo();
   const heading = useRef<HTMLHeadingElement>(null);
   /* Long titles shrink to one line instead of running into the picture. */
   useLayoutEffect(() => {
@@ -102,7 +105,7 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
   const highlights = section.highlights ?? (shown === 0 ? product.highlights : []);
 
   return (
-    <article className={`product is-${layout}`} aria-label={product.title}>
+    <article className={`product is-${layout}${section.demo ? ' has-demo' : ''}${demo === 'fly' || demo === 'run' ? ' is-demo' : ''}`} aria-label={product.title}>
       <div className="frame">
         <Rail
           key={product.id}
@@ -151,12 +154,14 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
               ))}
             </ul>
           )}
+          {section.demo && <DemoButton label={section.demo} />}
           {section.note && (
             <p className="copy-note" data-in>
               {section.note}
             </p>
           )}
         </div>
+        {section.demo && <DemoLight />}
       </div>
 
       <Logo small />
