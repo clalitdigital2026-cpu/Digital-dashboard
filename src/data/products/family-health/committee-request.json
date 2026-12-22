@@ -1,6 +1,6 @@
 {
   "id": "committee-request",
-  "categoryId": "other",
+  "categoryId": "family-health",
   "title": "בקשה להפסקת היריון",
   "subtitle": "ברגישות ובדיסקרטיות",
   "description": "פנייה מקוונת לוועדה, בלי להגיע לבית החולים בשלב הראשון. המידע נשמר בסודיות.",
@@ -82,5 +82,5 @@
     8,
     9
   ],
-  "order": 2
+  "order": 3
 }

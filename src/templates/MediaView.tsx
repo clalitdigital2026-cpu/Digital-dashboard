@@ -103,7 +103,7 @@ function Video({ item }: { item: MediaItem }) {
         src={asset(item.src!)}
         poster={item.poster && asset(item.poster)}
         playsInline
-        preload="metadata"
+        preload={item.poster ? 'none' : 'metadata'}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}

@@ -439,6 +439,17 @@ export const productIcons: Record<string, ReactNode> = {
       <path className="ms k-glow" d="M26 58c-3 5-4 10-4 15M33 62c-2 4-3 7-3 11" />
     </>
   ),
+  landing: (
+    <g className="k-swing">
+      <path className="m" d="M10 40C10 4 90 4 90 40c-8-7-18-7-26.7 0-8-7-18.6-7-26.6 0C28 33 18 33 10 40Z" />
+      <path className="w" d="M10 40l27 24M36.7 40 43 62M63.3 40 57 62M90 40 63 64" />
+      <rect className="w" x="32" y="62" width="36" height="32" rx="5" />
+      <path className="w" d="M32 78h36" />
+      <path className="ms k-glow" d="M40 70h9M40 86h9" />
+      <circle className="m k-beat" cx="60" cy="70" r="2.6" />
+      <circle className="m k-beat" cx="60" cy="86" r="2.6" />
+    </g>
+  ),
   equipment: (
     <>
       <circle className="w" cx="40" cy="66" r="24" />
