@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { productsOf } from '../data';
 import type { Category, Product, Settings } from '../data/types';
+import { lite } from '../hooks/device';
 import { LineIcon } from '../icons/line';
 import { ProductIcon } from '../icons/products';
 import { preloadTemplates, templates, wideByDefault } from '../templates';
@@ -66,7 +67,9 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
     void document.fonts.ready.then(fit);
   }, [product, layout]);
 
-  useEffect(preloadTemplates, []);
+  useEffect(() => {
+    if (!lite) preloadTemplates();
+  }, []);
 
   useEffect(() => {
     if (target === shown) return;

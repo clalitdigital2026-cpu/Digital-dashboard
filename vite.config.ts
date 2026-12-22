@@ -20,7 +20,9 @@ const inlinePictures = (): Plugin => ({
     return code.replace(/(["'])(assets\/[\w/-]+\.(?:webp|png|jpe?g))\1/g, (_, quote: string, path: string) => quote + dataUri(path) + quote);
   },
   transformIndexHtml: (html) =>
-    html.replace(/\s*<link rel="preload" as="image"[^>]*>/, '').replace(/\.\/(assets\/logos\/[\w-]+\.webp)/g, (_, path: string) => dataUri(path)),
+    html
+      .replace(/\s*<link rel="(preload|manifest|apple-touch-icon)"[^>]*>|\s*<link rel="icon"[^>]*192x192[^>]*>/g, '')
+      .replace(/\.\/(assets\/icons\/[\w-]+\.png)/g, (_, path: string) => dataUri(path)),
 });
 
 // `vite build`               -> dist/   static site, relative paths (works on GitHub Pages)

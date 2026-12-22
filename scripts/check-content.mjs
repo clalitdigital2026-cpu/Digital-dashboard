@@ -109,7 +109,7 @@ const real = Object.fromEntries(
     const names = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))).filter(shown).sort((a, b) => a.order - b.order);
     // Same choice as layoutFor() in src/data/index.ts
     const byCount = ['', 'one', 'two', 'three', 'four', 'five-a', 'six', 'seven'][names.length];
-    const layout = layouts[c.layout]?.length === names.length ? c.layout : byCount;
+    const layout = layouts[c.layout]?.length === names.length ? c.layout : layouts[`${byCount}-${c.id}`] ? `${byCount}-${c.id}` : byCount;
     return [`${c.id} (${layout})`, (layouts[layout] ?? []).slice(0, names.length).map((s, i) => ({ ...s, name: names[i].title }))];
   }),
 );

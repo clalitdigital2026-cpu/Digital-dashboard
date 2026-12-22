@@ -268,3 +268,52 @@ h1, h2, h3, p, ul, ol {
   font-size: 28px;
   background: var(--navy);
 }
+
+/* ---------------------------------------------------------------- phones and tablets, see hooks/device.ts */
+/* Anything with a 3D transform, will-change or a running transform animation becomes a layer of its own,
+   and pulls everything above it into more layers. Here nearly everything is painted into one. */
+html.lite {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+/* Fixed boxes are layers too, and nothing here scrolls. */
+.lite .backdrop,
+.lite .stage {
+  position: absolute;
+}
+.lite .light {
+  animation: none;
+  will-change: auto;
+}
+.lite .light,
+.lite .grain {
+  display: none;
+}
+.lite .backdrop {
+  background:
+    radial-gradient(60% 45% at 50% 100%, rgba(0, 98, 224, 0.34), transparent),
+    radial-gradient(120% 95% at 50% 42%, #052050 0%, #031539 48%, var(--navy) 100%);
+}
+.lite .backdrop.is-warm {
+  background:
+    radial-gradient(55% 80% at 30% 45%, rgba(140, 30, 170, 0.5), transparent),
+    radial-gradient(120% 95% at 50% 42%, #052050 0%, #031539 48%, var(--navy) 100%);
+}
+.lite .bubble > .icon {
+  filter: none;
+}
+.lite .phone-stage {
+  perspective: none;
+}
+.lite .phone {
+  transform: rotate(-3deg);
+  transform-style: flat;
+  border-radius: 70px;
+  box-shadow: 0 0 60px 8px rgba(255, 40, 184, 0.55), 0 0 0 4px #7a74a6;
+}
+.lite .phone-face {
+  transform: none;
+}
+.lite .shots-view {
+  overflow: hidden;
+}

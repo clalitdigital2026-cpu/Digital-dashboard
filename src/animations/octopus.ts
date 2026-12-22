@@ -6,6 +6,30 @@ import { setIconRate } from './icons';
 const NS = 'http://www.w3.org/2000/svg';
 const TAU = Math.PI * 2;
 
+/** Half the width of a name under its circle, as in scripts/check-content.mjs */
+const nameHalf = (title: string) => Math.min(290, title.length * 17.2) / 2;
+
+/**
+ * How far each circle may wander on its own: up to `most`, or half the free space next to its
+ * nearest neighbour, so that a crowded category stays readable and a sparse one really moves.
+ */
+export function roam(products: Product[], slots: Slot[], most = 56, least = 9): number[] {
+  const boxes = products.map((p, i) => {
+    const s = slots[i];
+    const half = Math.max(s.r, nameHalf(p.title));
+    return { l: s.x - half, r: s.x + half, t: s.y - s.r, b: s.y + s.r + (p.title.length * 17.2 > 290 ? 94 : 58) };
+  });
+  return boxes.map((a, i) => {
+    let room = Math.min(a.l - 40, 1880 - a.r, 1000 - a.b + 8);
+    boxes.forEach((b, j) => {
+      if (i !== j) room = Math.min(room, Math.hypot(Math.max(0, b.l - a.r, a.l - b.r), Math.max(0, b.t - a.b, a.t - b.b)) / 2 - 8);
+    });
+    return Math.max(least, Math.min(most, room - SWELL));
+  });
+}
+/** The whole group also rides one slow swell, which never changes the distances inside it. */
+const SWELL = 10;
+
 const svg = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>) => {
   const el = document.createElementNS(NS, tag);
   for (const k in attrs) el.setAttribute(k, String(attrs[k]));
@@ -133,7 +157,9 @@ export class Octopus {
   mount(products: Product[], slots: Slot[], elements: Map<string, HTMLElement>): void {
     this.clearNodes();
     this.hoverId = null;
-    products.slice(0, slots.length).forEach((product, i) => {
+    const shown = products.slice(0, slots.length);
+    const room = roam(shown, slots);
+    shown.forEach((product, i) => {
       const el = elements.get(product.id);
       if (!el) return;
       const slot = slots[i];
@@ -165,10 +191,10 @@ export class Octopus {
         beam: { t: -1, speed: 0.55 + h(1) * 0.3, wait: 0.6 + h(2) * 4 },
         sampler: new Sampler(),
         motion: {
-          ax: (5 + h(3) * 6) * calm,
-          ay: (9 + h(4) * 8) * calm,
-          px: 5.4 + h(5) * 2.6,
-          py: 4 + h(6) * 3.4,
+          ax: room[i] * (0.82 + h(3) * 0.18) * calm,
+          ay: room[i] * (0.8 + h(4) * 0.2) * calm,
+          px: 7.5 + h(5) * 3.5,
+          py: 5.6 + h(6) * 3,
           phx: h(7) * TAU,
           phy: h(8) * TAU,
           ph2: h(10) * TAU,
@@ -433,9 +459,10 @@ export class Octopus {
     const w = TAU * t;
     const fx = (Math.sin(w / m.px + m.phx) * 0.75 + Math.sin(w / (m.px * 1.73) + m.ph2) * 0.25) * m.ax;
     const fy = (Math.sin(w / m.py + m.phy) * 0.78 + Math.sin(w / (m.py * 1.61) + m.ph2) * 0.22) * m.ay;
-    const x = slot.x + fx * n.float;
-    const y = slot.y + fy * n.float;
-    const breathe = 1 + Math.sin(w / (m.py * 1.3) + m.phx) * 0.012 * n.float;
+    const swell = this.calm ? 0 : SWELL;
+    const x = slot.x + (fx + Math.sin(w / 13) * swell) * n.float;
+    const y = slot.y + (fy + Math.sin(w / 9.4 + 1) * swell * 0.7) * n.float;
+    const breathe = 1 + Math.sin(w / (m.py * 1.3) + m.phx) * (this.calm ? 0.004 : 0.032) * n.float;
     const scale = breathe * (1 + n.hover * 0.08) * Math.max(0, n.appear) * (1 - Math.min(1, n.dim) * 0.02);
     n.pos = { x, y };
 

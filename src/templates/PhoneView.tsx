@@ -1,17 +1,19 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { lite } from '../hooks/device';
 import { prefersReducedMotion } from '../hooks/useMotion';
 import { PhoneScreen } from './screens';
 import type { TemplateProps } from './index';
 
-const LAYERS = 14;
+/** A phone in the visitor's hand shows a flat device: each slice of the 3D one is a full layer in memory. */
+const LAYERS = lite ? 0 : 14;
 
 /** Template A. A CSS 3D device: Hebrew stays sharp and the screen inside is real, tappable UI. */
 export function PhoneView({ product, section, config }: TemplateProps) {
   const device = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (lite || prefersReducedMotion()) return;
     const el = device.current!;
     const aim = { x: 0, y: 0 };
     const now = { x: 0, y: 0 };
@@ -46,9 +48,13 @@ export function PhoneView({ product, section, config }: TemplateProps) {
         {Array.from({ length: LAYERS }, (_, i) => (
           <i key={i} className="phone-slab" style={{ transform: `translateZ(${-i * 3}px)` }} />
         ))}
-        <span className="phone-key" style={{ top: 178, height: 46 }} />
-        <span className="phone-key" style={{ top: 254, height: 82 }} />
-        <span className="phone-key" style={{ top: 352, height: 82 }} />
+        {!lite && (
+          <>
+            <span className="phone-key" style={{ top: 178, height: 46 }} />
+            <span className="phone-key" style={{ top: 254, height: 82 }} />
+            <span className="phone-key" style={{ top: 352, height: 82 }} />
+          </>
+        )}
         <div className="phone-face">
           <div className="phone-screen">
             <PhoneScreen config={config} product={product} interactive={section.id !== 'overview'} />

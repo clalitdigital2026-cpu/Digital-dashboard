@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import * as THREE from 'three';
 import type { Settings } from '../data/types';
+import { lite } from '../hooks/device';
 
 /**
  * What every 3D scene needs: a transparent renderer sized to real screen pixels, resolution that
@@ -24,7 +25,7 @@ export class Stage3D {
     private onFrame: (dt: number, time: number) => void,
     private onResize?: (width: number, height: number) => void,
   ) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !lite, powerPreference: 'high-performance' });
     this.renderer.setClearColor(0, 0);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.camera = new THREE.PerspectiveCamera(fov, 16 / 9, 1, 600);
@@ -45,7 +46,7 @@ export class Stage3D {
     let w = box.width * window.devicePixelRatio;
     // A 4K wall does not need 8 million shaded pixels per frame for a soft night scene.
     if (this.quality !== 'high') w = Math.min(w, 2200);
-    w = Math.round(w * this.ratio);
+    w = lite ? Math.min(w, 1100) : Math.round(w * this.ratio);
     const h = Math.round((w * this.canvas.offsetHeight) / this.canvas.offsetWidth);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
