@@ -14,24 +14,16 @@
       "icon": "info"
     },
     {
-      "id": "screens",
-      "label": "במסך",
-      "icon": "smartphone",
+      "id": "demo",
+      "label": "הדמיה",
+      "icon": "click",
       "view": "phone",
       "subtitle": "אותה שאלה, בכל שפה",
-      "text": "הצ׳אט מאתר סיכום ביקור ומבין את ההקשר, בעברית ובאנגלית.",
+      "text": "בוחרים שפה בתחתית הצ׳אט, שואלים בה, והוא עונה באותה שפה.",
+      "demo": "התחילו הדגמה",
+      "note": "הדמיה להמחשה. הפרטים בדויים. אפשר גם לבחור שפה לבד",
       "config": {
-        "screen": "shots",
-        "shots": [
-          {
-            "src": "assets/screenshots/languages-he.webp",
-            "alt": "שיחה בעברית"
-          },
-          {
-            "src": "assets/screenshots/languages-en.webp",
-            "alt": "שיחה באנגלית"
-          }
-        ]
+        "screen": "languages"
       }
     }
   ],
@@ -57,19 +49,38 @@
     "sources": [
       {
         "icon": "languages",
-        "label": "العربية"
+        "letter": "ع",
+        "label": "العربية",
+        "opens": "demo",
+        "value": "ar"
       },
       {
         "icon": "languages",
-        "label": "Русский"
+        "letter": "Я",
+        "label": "Русский",
+        "opens": "demo",
+        "value": "ru"
       },
       {
         "icon": "languages",
-        "label": "Français"
+        "letter": "Fr",
+        "label": "Français",
+        "opens": "demo",
+        "value": "fr"
       },
       {
         "icon": "languages",
-        "label": "English"
+        "letter": "En",
+        "label": "English",
+        "opens": "demo",
+        "value": "en"
+      },
+      {
+        "icon": "languages",
+        "letter": "א",
+        "label": "עברית",
+        "opens": "demo",
+        "value": "he"
       }
     ]
   },

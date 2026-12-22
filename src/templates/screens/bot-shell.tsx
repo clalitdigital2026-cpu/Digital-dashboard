@@ -124,9 +124,13 @@ interface ShellProps {
   /** The visitor tapped the empty field. */
   onField?: () => void;
   onSend: () => void;
+  /** Languages written from the left turn the conversation and the field around. */
+  dir?: 'rtl' | 'ltr';
+  /** With it the language under the field is a link that opens a menu. */
+  language?: { name: string; terms: string; open: boolean; onOpen: () => void };
 }
 
-export function BotShell({ owner, children, list, text, recording = false, clock, overlay, onClose, onMic, onField, onSend }: ShellProps) {
+export function BotShell({ owner, children, list, text, recording = false, clock, overlay, onClose, onMic, onField, onSend, dir, language }: ShellProps) {
   return (
     <div className="cb">
       <div className="cb-behind" aria-hidden="true">
@@ -146,7 +150,7 @@ export function BotShell({ owner, children, list, text, recording = false, clock
           <X size={16} strokeWidth={2.2} />
         </button>
         <BotLogo />
-        <div className="cb-list" ref={list}>
+        <div className="cb-list" ref={list} dir={dir}>
           {children}
         </div>
         {recording && (
@@ -154,7 +158,7 @@ export function BotShell({ owner, children, list, text, recording = false, clock
             {clock}
           </time>
         )}
-        <div className="cb-foot">
+        <div className={`cb-foot${language?.open ? ' is-under' : ''}`} dir={dir}>
           <div className="cb-field">
             <p className={recording ? 'is-live' : ''} onClick={onField}>
               <span>{text}</span>
@@ -169,7 +173,18 @@ export function BotShell({ owner, children, list, text, recording = false, clock
             </button>
           </div>
           <p className="cb-terms">
-            <Globe /> עברית | תנאי שימוש
+            {language ? (
+              <>
+                <button className="cb-lang" onClick={language.onOpen} aria-label="בחירת שפה">
+                  <Globe /> {language.name}
+                </button>{' '}
+                | {language.terms}
+              </>
+            ) : (
+              <>
+                <Globe /> עברית | תנאי שימוש
+              </>
+            )}
           </p>
         </div>
         {overlay}

@@ -12,6 +12,8 @@ export interface TemplateProps {
   config: Record<string, unknown>;
   layout: 'split' | 'wide';
   quality: Settings['quality'];
+  /** Opens another station of the same product. */
+  onStation: (id: string) => void;
 }
 
 const loadCity = () => import('./CityView');
