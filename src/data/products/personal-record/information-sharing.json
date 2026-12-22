@@ -1,6 +1,6 @@
 {
   "id": "information-sharing",
-  "categoryId": "other",
+  "categoryId": "personal-record",
   "title": "שיתוף מידע רפואי",
   "subtitle": "אתם מחליטים מי רואה",
   "description": "כל האישורים שנתתם במקום אחד: למי, על מה, ואפשרות לסיים כל אחד בנפרד.",
@@ -64,5 +64,5 @@
     11,
     12
   ],
-  "order": 1
+  "order": 7
 }

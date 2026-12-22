@@ -4,7 +4,6 @@ import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { cubicsToPath, hash, Sampler, spline, type Pt } from '../animations/curves';
 import { prefersReducedMotion } from '../hooks/useMotion';
 import { LineIcon } from '../icons/line';
-import { ProductIcon } from '../icons/products';
 import type { TemplateProps } from './index';
 
 interface Step {
@@ -12,23 +11,22 @@ interface Step {
   title: string;
   text: string;
 }
-type Variant = 'wave' | 'arc' | 'orbit';
+type Variant = 'wave' | 'arc';
 
-/** Right to left, like the text. The orbit starts at the top right and runs counter-clockwise. */
+const CARD = 760;
+const CARD_TOP = 632;
+
+/** Right to left, like the text, and high: the open card takes the space below. */
 function layout(variant: Variant, n: number): Pt[] {
   return Array.from({ length: n }, (_, i) => {
     const k = n === 1 ? 0.5 : i / (n - 1);
-    if (variant === 'orbit') {
-      const a = -Math.PI / 2 + Math.PI / n - (i / n) * Math.PI * 2;
-      return { x: 1130 + Math.cos(a) * 470, y: 546 + Math.sin(a) * 206 };
-    }
-    if (variant === 'arc') return { x: 1660 - k * 1060, y: 720 - Math.sin(Math.PI * (0.1 + k * 0.8)) * 270 };
-    return { x: 1660 - k * 1060, y: 560 + (i % 2 ? 105 : -85) };
+    if (variant === 'arc') return { x: 1660 - k * 1060, y: 520 - Math.sin(Math.PI * (0.1 + k * 0.8)) * 160 };
+    return { x: 1660 - k * 1060, y: 408 + (i % 2 ? 52 : -52) };
   });
 }
 
 /** Template C. The path is built one step at a time and can be replayed or walked by hand. */
-export function ProcessView({ product, config }: TemplateProps) {
+export function ProcessView({ config }: TemplateProps) {
   const steps = useMemo(() => (config.steps as Step[]) ?? [], [config.steps]);
   const variant = (config.variant as Variant) ?? 'wave';
   const points = useMemo(() => layout(variant, steps.length), [variant, steps.length]);
@@ -37,10 +35,12 @@ export function ProcessView({ product, config }: TemplateProps) {
   const path = useRef<SVGGElement>(null);
   const rest = useRef<SVGPathElement>(null);
   const spark = useRef<SVGGElement>(null);
+  const link = useRef<SVGPathElement>(null);
+  const card = useRef<HTMLDivElement>(null);
   const nodes = useRef<(HTMLButtonElement | null)[]>([]);
-  const state = useRef({ grow: 0, spark: 0 });
-  const closed = variant === 'orbit';
+  const state = useRef({ grow: 0, spark: 0, at: -1 });
 
+  state.current.at = at;
   useLayoutEffect(() => {
     const sampler = new Sampler(16);
     const calm = prefersReducedMotion() ? 0 : 1;
@@ -56,7 +56,14 @@ export function ProcessView({ product, config }: TemplateProps) {
         const el = nodes.current[i];
         if (el) el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
       });
-      const cubics = spline(closed ? [...live, live[0]] : live);
+      // The open card hangs from its circle, and the stem follows both.
+      const on = live[state.current.at];
+      if (on && card.current) {
+        const x = Math.max(520 + CARD / 2, Math.min(1780 - CARD / 2, on.x));
+        card.current.style.transform = `translate(${(x - CARD / 2).toFixed(1)}px, ${CARD_TOP}px)`;
+        link.current?.setAttribute('d', `M${on.x.toFixed(1)} ${on.y.toFixed(1)}V${CARD_TOP + 6}`);
+      }
+      const cubics = spline(live);
       if (!cubics.length) return;
       sampler.update(cubics);
       const d = cubicsToPath(cubics);
@@ -78,14 +85,13 @@ export function ProcessView({ product, config }: TemplateProps) {
     tick(0, 0);
     gsap.ticker.add(tick);
     return () => gsap.ticker.remove(tick);
-  }, [points, closed]);
+  }, [points]);
 
   useEffect(() => {
-    const last = steps.length - 1;
-    const target = at < 0 ? 0 : closed && at === last ? steps.length : at;
+    const target = Math.max(0, at);
     const t = gsap.to(state.current, { grow: target, duration: at < 0 ? 0.3 : 0.8, ease: 'power2.inOut' });
     return () => void t.kill();
-  }, [at, closed, steps.length]);
+  }, [at]);
 
   useEffect(() => {
     if (!auto || at >= steps.length - 1) return;
@@ -101,7 +107,7 @@ export function ProcessView({ product, config }: TemplateProps) {
     setAt(-1);
     setAuto(true);
   };
-  const step = steps[Math.max(0, at)];
+  const step = steps[at];
 
   return (
     <div className="process">
@@ -114,14 +120,19 @@ export function ProcessView({ product, config }: TemplateProps) {
           <path className="s-line" pathLength={1} />
           <path className="s-core" pathLength={1} />
         </g>
+        {step && <path key={at} ref={link} className="process-link" />}
         <g ref={spark}>
           <circle r="20" fill="url(#dot-glow)" />
           <circle r="6" fill="#fff" />
         </g>
       </svg>
-      {closed && (
-        <div className="process-core">
-          <ProductIcon name={product.icon} />
+      {step && (
+        <div className="process-card" ref={card} aria-live="polite">
+          <div key={at}>
+            <i>{at + 1}</i>
+            <b>{step.title}</b>
+            <p>{step.text}</p>
+          </div>
         </div>
       )}
       {steps.map((s, i) => (
@@ -140,26 +151,19 @@ export function ProcessView({ product, config }: TemplateProps) {
           <b>{s.title}</b>
         </button>
       ))}
-      <div className="process-panel">
-        <button className="round-button" onClick={() => go(Math.max(0, at - 1))} disabled={at <= 0} aria-label="השלב הקודם">
+      <div className="process-nav">
+        <button onClick={() => go(at - 1)} disabled={at <= 0}>
           <ChevronRight size={34} />
+          הקודם
         </button>
-        <p key={at}>
-          {at >= 0 && (
-            <>
-              <b>
-                {at + 1}. {step.title}
-              </b>
-              {step.text}
-            </>
-          )}
-        </p>
         {at >= steps.length - 1 ? (
-          <button className="round-button" onClick={replay} aria-label="הפעלה מחדש">
-            <RotateCcw size={30} />
+          <button onClick={replay}>
+            מההתחלה
+            <RotateCcw size={28} />
           </button>
         ) : (
-          <button className="round-button" onClick={() => go(at + 1)} aria-label="השלב הבא">
+          <button onClick={() => go(at + 1)}>
+            הבא
             <ChevronLeft size={34} />
           </button>
         )}

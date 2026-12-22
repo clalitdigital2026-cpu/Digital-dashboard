@@ -108,7 +108,7 @@
   "images": [],
   "videos": [],
   "sceneConfig": {
-    "variant": "orbit",
+    "variant": "arc",
     "steps": [
       {
         "icon": "idea",

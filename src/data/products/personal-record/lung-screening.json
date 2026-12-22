@@ -1,0 +1,133 @@
+{
+  "id": "lung-screening",
+  "categoryId": "personal-record",
+  "title": "גילוי מוקדם של סרטן ריאות",
+  "subtitle": "המלצה רפואית אישית, בזמן",
+  "description": "מעשנים מקבלים המלצה מותאמת: בדיקת סקר לגילוי מוקדם, או סדנה לגמילה מעישון.",
+  "icon": "lungs",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "המסלול",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מהנתונים ועד הבדיקה",
+      "config": {
+        "variant": "arc",
+        "steps": [
+          {
+            "icon": "database",
+            "title": "איתור",
+            "text": "לפי מידע מהקהילה ומבתי החולים של כללית"
+          },
+          {
+            "icon": "bell",
+            "title": "המלצה",
+            "text": "המלצה רפואית אישית מופיעה באפליקציה"
+          },
+          {
+            "icon": "doctor",
+            "title": "רופא/ת המשפחה",
+            "text": "פגישה לבחינת ההתאמה ולקבלת הפניה"
+          },
+          {
+            "icon": "search",
+            "title": "בדיקת סקר",
+            "text": "בדיקת CT לגילוי מוקדם של סרטן ריאות"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit",
+      "label": "גמילה מעישון",
+      "icon": "care",
+      "view": "phone",
+      "subtitle": "גם מניעה, לא רק גילוי",
+      "text": "המלצה נוספת מנתבת מעשנים לסדנה וירטואלית לגמילה מעישון.",
+      "config": {
+        "screen": "shots",
+        "shots": [
+          {
+            "src": "assets/screenshots/lung-workshop.webp",
+            "alt": "המלצה לסדנת גמילה מעישון"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "תוצאות המהלך",
+      "text": "נתוני 50 ימי ניטור, 1.9 עד 21.10.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "user",
+      "label": "התאמה אישית"
+    },
+    {
+      "icon": "bell",
+      "label": "פנייה יזומה"
+    },
+    {
+      "icon": "care",
+      "label": "גם גמילה מעישון"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "עומדים בקריטריונים לבדיקת סקר",
+      "value": 30766,
+      "suffix": "",
+      "isPlaceholder": false
+    },
+    {
+      "label": "לחצו על ההמלצה לקביעת פגישה עם רופא/ת המשפחה",
+      "value": 2312,
+      "suffix": "",
+      "isPlaceholder": false
+    },
+    {
+      "label": "שיעור היענות",
+      "value": 7.51,
+      "suffix": "%",
+      "isPlaceholder": false
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/lung-screening.webp",
+        "alt": "המלצה באפליקציה: בדיקת סקר לאיתור מוקדם של סרטן ריאות"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "גילוי מוקדם של סרטן ריאות (IT Awards 2026).pptx",
+  "sourceSlides": [
+    2,
+    4,
+    7,
+    9,
+    10,
+    11
+  ],
+  "order": 9
+}

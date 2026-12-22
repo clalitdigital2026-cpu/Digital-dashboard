@@ -27,7 +27,7 @@
       "view": "process",
       "subtitle": "מעגל שחוזר מדי חודש",
       "config": {
-        "variant": "orbit",
+        "variant": "arc",
         "steps": [
           {
             "icon": "list",

@@ -430,6 +430,15 @@ export const productIcons: Record<string, ReactNode> = {
       ))}
     </>
   ),
+  lungs: (
+    <>
+      <path className="ms k-draw" pathLength={1} d="M50 8v30M50 38c0 7-6 10-14 14M50 38c0 7 6 10 14 14" />
+      <path className="w" d="M42 24c-3-6-10-5-15 3C17 42 10 60 10 76c0 13 9 15 18 11 9-4 14-7 14-17Z" />
+      <path className="w" d="M58 24c3-6 10-5 15 3 10 15 17 33 17 49 0 13-9 15-18 11-9-4-14-7-14-17Z" />
+      <circle className="m k-beat" cx="73" cy="64" r="7" />
+      <path className="ms k-glow" d="M26 58c-3 5-4 10-4 15M33 62c-2 4-3 7-3 11" />
+    </>
+  ),
   equipment: (
     <>
       <circle className="w" cx="40" cy="66" r="24" />

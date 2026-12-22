@@ -18,22 +18,18 @@
       "label": "במסך",
       "icon": "smartphone",
       "view": "phone",
-      "subtitle": "גם כשאין חיבור לכללית",
-      "text": "וואטסאפ, שירותים קרובים ופעולות נוספות נשארים זמינים.",
+      "subtitle": "התיק השמור, גם בלי אינטרנט",
+      "text": "בוחרים בן משפחה ורואים סוג דם, רגישויות ותרופות קבועות.",
       "config": {
         "screen": "shots",
         "shots": [
           {
-            "src": "assets/screenshots/offline-start.webp",
-            "alt": "מסך הכניסה והשירותים הזמינים"
+            "src": "assets/screenshots/offline-record.webp",
+            "alt": "בחירת התיק של בן המשפחה, ללא חיבור לאינטרנט"
           },
           {
-            "src": "assets/screenshots/offline-2.webp",
-            "alt": "מעבר לשירות בוואטסאפ"
-          },
-          {
-            "src": "assets/screenshots/offline-3.webp",
-            "alt": "איתור שירותי כללית לפי מיקום"
+            "src": "assets/screenshots/offline-profile.webp",
+            "alt": "הפרופיל הרפואי השמור"
           }
         ]
       }
@@ -128,6 +124,7 @@
   "sourceSlides": [
     5,
     8,
+    10,
     11,
     12,
     13

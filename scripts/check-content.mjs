@@ -11,7 +11,7 @@ const fail = (where, what) => problems.push(`${where}: ${what}`);
 const categories = read('src/data/categories.json');
 const layouts = read('src/data/layouts.json');
 const { showPlaceholders } = read('src/data/settings.json');
-const shown = (p) => showPlaceholders || !p.isPlaceholder;
+const shown = (p) => !p.hidden && (showPlaceholders || !p.isPlaceholder);
 const keysOf = (file, pattern) => new Set([...readFileSync(join(root, file), 'utf8').matchAll(pattern)].map((m) => m[1]));
 const productIcons = keysOf('src/icons/products.tsx', /^ {2}'?([\w-]+)'?: \($/gm);
 const categoryIcons = keysOf('src/icons/categories.tsx', /^ {2}'?([\w-]+)'?: \($/gm);
@@ -112,7 +112,7 @@ const real = Object.fromEntries(
     const dir = join(root, 'src/data/products', c.id);
     const names = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))).filter(shown).sort((a, b) => a.order - b.order);
     // Same choice as layoutFor() in src/data/index.ts
-    const byCount = ['', 'one', 'two', 'three', 'four', 'five-a', 'six', 'seven', 'eight'][names.length];
+    const byCount = ['', 'one', 'two', 'three', 'four', 'five-a', 'six', 'seven', 'eight', 'nine'][names.length];
     const layout = layouts[c.layout]?.length === names.length ? c.layout : layouts[`${byCount}-${c.id}`] ? `${byCount}-${c.id}` : byCount;
     return [`${c.id} (${layout})`, (layouts[layout] ?? []).slice(0, names.length).map((s, i) => ({ ...s, name: names[i].title }))];
   }),

@@ -261,52 +261,66 @@
   transition: 0.35s;
 }
 .sc-tabs .is-on { color: #fff; border-color: #ffd6f3; background: linear-gradient(180deg, #ff5fcf, #d3139a); box-shadow: 0 0 36px rgba(255, 40, 184, 0.55); }
-.sc-desk { position: absolute; left: 480px; top: 440px; width: 1300px; height: 420px; }
+.sc-desk { position: absolute; left: 480px; top: 500px; width: 1300px; height: 360px; }
 .sc-from,
 .sc-to {
   position: absolute;
   top: 0;
-  width: 520px;
-  height: 420px;
+  width: 470px;
+  height: 360px;
+  padding: 28px 34px;
+  border-radius: 36px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 16px;
 }
-.sc-from { right: 0; }
+.sc-from { right: 0; border: 2.5px dashed rgba(170, 195, 245, 0.6); background: rgba(10, 34, 92, 0.72); }
 .sc-to { left: 0; }
+.sc-from h3,
+.sc-to h3 {
+  position: absolute;
+  top: -68px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sc-from h3 { color: #b9cdf8; }
+.sc-to h3 { color: #6ff0bd; }
 .sc-from p {
   align-self: center;
-  padding: 18px 28px;
+  padding: 16px 28px;
   border-radius: 28px 28px 28px 8px;
-  font-size: 32px;
-  line-height: 1.3;
-  color: #dbe6fb;
-  border: 2px solid rgba(150, 180, 240, 0.45);
-  background: rgba(14, 44, 110, 0.85);
+  font-size: 40px;
+  line-height: 1.25;
+  color: #fff;
+  background: rgba(60, 100, 190, 0.5);
   animation: sc-in 0.5s both;
 }
 .sc-to {
-  padding: 32px 36px;
-  border-radius: 36px;
   color: #0c2a4d;
   background: linear-gradient(170deg, #fff, #d9f8e6);
   box-shadow: 0 0 54px rgba(72, 237, 172, 0.42);
-  animation: sc-in 0.6s 1.2s both;
+  animation: sc-land 0.7s 2.4s both cubic-bezier(0.2, 1.2, 0.4, 1);
 }
-.sc-to p { font-size: 33px; font-weight: 600; line-height: 1.32; animation: sc-in 0.5s both; }
+.sc-to p { font-size: 34px; font-weight: 600; line-height: 1.32; animation: sc-in 0.5s both; }
 .sc-magic {
   position: absolute;
-  left: 560px;
-  top: 120px;
-  width: 180px;
-  height: 180px;
+  left: 573px;
+  top: 100px;
+  width: 154px;
+  height: 154px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: radial-gradient(circle at 40% 25%, #b58bff, #6a22d6 50%, #2a0c74);
   box-shadow: 0 0 60px rgba(146, 58, 255, 0.75);
+  animation: sc-gulp 0.7s 1.7s;
 }
+.sc-magic b { position: absolute; top: 172px; left: -60px; right: -60px; text-align: center; font-size: 32px; white-space: nowrap; }
 .sc-magic svg { animation: sc-wave 2s ease-in-out infinite; transform-origin: center; }
 .sc-magic i {
   position: absolute;
@@ -316,6 +330,15 @@
   animation: sc-ring 3s infinite linear;
 }
 .sc-magic i:nth-child(2) { animation-delay: -1.5s; }
+/* The first arrow of the row is the right one, so the light runs to the left. */
+.sc-arrows { position: absolute; top: 146px; left: 727px; width: 103px; display: flex; justify-content: center; color: #ff8fdf; animation: sc-in 0.4s 0.9s both; }
+.sc-arrows.is-late { left: 470px; color: #6ff0bd; animation-delay: 1.9s; }
+.sc-arrows svg { flex: none; margin: 0 -17px; filter: drop-shadow(0 0 10px currentColor); animation: sc-run 1.2s infinite; }
+.sc-arrows svg:nth-child(2) { animation-delay: 0.18s; }
+.sc-arrows svg:nth-child(3) { animation-delay: 0.36s; }
+@keyframes sc-run { 0%, 70%, 100% { opacity: 0.4; } 25% { opacity: 1; } }
+@keyframes sc-gulp { 40% { transform: scale(1.18); } }
+@keyframes sc-land { from { opacity: 0; transform: translateX(150px) scale(0.86); } }
 
 /* ---------------------------------------------------------------- devices */
 .sc-back-light {
@@ -403,6 +426,7 @@
 .lite .sc-cards i,
 .lite .sc-hub i,
 .lite .sc-magic i { animation: none; }
+.lite .sc-arrows svg { filter: none; }
 @media (prefers-reduced-motion: reduce) {
   .sc [class*='sc-'] { animation-duration: 0.01s; animation-delay: 0s; animation-iteration-count: 1; }
 }

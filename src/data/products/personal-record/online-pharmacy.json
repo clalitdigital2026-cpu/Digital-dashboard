@@ -20,7 +20,7 @@
       "view": "process",
       "subtitle": "מה אפשר לעשות בוואטסאפ",
       "config": {
-        "variant": "orbit",
+        "variant": "arc",
         "steps": [
           {
             "icon": "search",
