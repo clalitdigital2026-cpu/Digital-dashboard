@@ -14,6 +14,8 @@ export const Logo = ({ small = false }: { small?: boolean }) => (
 );
 
 export function FullscreenButton() {
+  // An iPhone has no full screen for web pages.
+  const supported = !!document.documentElement.requestFullscreen;
   const [full, setFull] = useState(!!document.fullscreenElement);
   useEffect(() => {
     const sync = () => setFull(!!document.fullscreenElement);
@@ -26,6 +28,7 @@ export function FullscreenButton() {
       /* blocked by the browser; F11 still works */
     });
   };
+  if (!supported) return null;
   return (
     <button className="fullscreen" onClick={toggle} aria-label={full ? 'יציאה ממסך מלא' : 'מסך מלא'}>
       {full ? <Minimize size={36} strokeWidth={2} /> : <Maximize size={36} strokeWidth={2} />}
