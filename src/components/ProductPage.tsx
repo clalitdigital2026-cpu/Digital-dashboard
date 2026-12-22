@@ -8,6 +8,7 @@ import { ProductIcon } from '../icons/products';
 import { preloadTemplates, templates, wideByDefault } from '../templates';
 import { Logo } from './Brand';
 import { Rail } from './Rail';
+import { Safe } from './Safe';
 
 interface Props {
   product: Product;
@@ -109,9 +110,17 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
         />
 
         <div className="visual" ref={visual} key={visualKey}>
-          <Suspense fallback={null}>
-            <Template product={product} section={section} config={config} layout={layout} quality={quality} />
-          </Suspense>
+          <Safe
+            fallback={
+              <div className="visual-fallback">
+                <ProductIcon name={product.icon} />
+              </div>
+            }
+          >
+            <Suspense fallback={null}>
+              <Template product={product} section={section} config={config} layout={layout} quality={quality} />
+            </Suspense>
+          </Safe>
         </div>
 
         <div className={`copy copy--${layout}`} ref={copy}>

@@ -30,6 +30,7 @@ export const wideByDefault = new Set<TemplateId>(['process', 'media']);
 
 /** 3D code is fetched once the first product page is open, before anyone asks for it. */
 export const preloadTemplates = (): void => {
-  void loadCity();
-  void loadAi();
+  // A failure here is not an error yet: the page that needs the file asks again.
+  loadCity().catch(() => undefined);
+  loadAi().catch(() => undefined);
 };

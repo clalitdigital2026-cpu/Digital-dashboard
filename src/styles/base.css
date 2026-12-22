@@ -261,3 +261,10 @@ h1, h2, h3, p, ul, ol {
     animation: none;
   }
 }
+.recover {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  font-size: 28px;
+  background: var(--navy);
+}

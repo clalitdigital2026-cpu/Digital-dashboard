@@ -18,9 +18,17 @@ const readHash = () => {
   return { index: Math.max(0, index), productId: product?.categoryId === categoryId ? product.id : null };
 };
 
-const writeHash = (path: string) => {
+/**
+ * A back swipe must stay inside the gallery, also on a phone. An open product is its own history entry, so
+ * back closes it, and the gallery keeps a spare entry under the visitor's feet for the same reason.
+ */
+type Entry = { at: 'product' | 'gallery' } | null;
+const entry = (): Entry => history.state as Entry;
+
+const writeHash = (path: string, push?: Entry) => {
   try {
-    history.replaceState(null, '', `#/${path}`);
+    if (push) history.pushState(push, '', `#/${path}`);
+    else history.replaceState(history.state, '', `#/${path}`);
   } catch {
     /* some file:// contexts refuse; deep links are a convenience only */
   }
@@ -38,12 +46,16 @@ export default function App() {
   const page = useRef<HTMLDivElement>(null);
   const portal = useRef<HTMLDivElement>(null);
   const leaving = useRef(false);
+  const goingBack = useRef(false);
+  const wasOpen = useRef(!!initial.productId);
 
   const product = findProduct(productId ?? undefined);
   const category = categories[categoryIndex];
 
   useEffect(() => {
-    writeHash(product ? `${category.id}/${product.id}` : category.id);
+    const opened = !!product && !wasOpen.current;
+    wasOpen.current = !!product;
+    writeHash(product ? `${category.id}/${product.id}` : category.id, opened ? { at: 'product' } : undefined);
   }, [category, product]);
 
   const openProduct = useCallback((id: string) => {
@@ -60,7 +72,7 @@ export default function App() {
       .to(portal.current, { opacity: 0, duration: 0.3 }, 0.95);
   }, []);
 
-  const closeProduct = useCallback(() => {
+  const leaveProduct = useCallback(() => {
     if (leaving.current || !page.current) return;
     leaving.current = true;
     const id = productId;
@@ -76,6 +88,43 @@ export default function App() {
       },
     });
   }, [productId]);
+
+  /** The button does what the back gesture does, so the history never fills up with closed products. */
+  const closeProduct = useCallback(() => {
+    if (leaving.current || goingBack.current) return;
+    if (entry()?.at !== 'product') {
+      leaveProduct();
+      return;
+    }
+    goingBack.current = true;
+    history.back();
+  }, [leaveProduct]);
+
+  useEffect(() => {
+    const arm = () => {
+      if (!entry()) writeHash(product ? `${category.id}/${product.id}` : category.id, { at: 'gallery' });
+    };
+    const onPop = () => {
+      goingBack.current = false;
+      if (productId && entry()?.at !== 'product') {
+        leaveProduct();
+        return;
+      }
+      const next = readHash();
+      // Forward, into a product of the category on screen.
+      if (!productId && next.productId && categories[next.index] === category) {
+        wasOpen.current = true;
+        setProductId(next.productId);
+      } else writeHash(product ? `${category.id}/${product.id}` : category.id);
+      if (!productId) arm();
+    };
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('pointerup', arm);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('pointerup', arm);
+    };
+  }, [productId, product, category, leaveProduct]);
 
   const moveProduct = useCallback(
     (direction: 1 | -1) => {
