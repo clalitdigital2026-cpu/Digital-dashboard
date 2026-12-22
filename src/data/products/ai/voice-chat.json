@@ -1,0 +1,91 @@
+{
+  "id": "voice-chat",
+  "categoryId": "ai",
+  "title": "צ׳אט קולי",
+  "subtitle": "פשוט לדבר",
+  "description": "מדברים, הצ׳אט מתמלל בזמן אמת ועונה. מתאים גם למי שקשה לו להקליד או לקרוא.",
+  "icon": "voice-search",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מהקול לתשובה",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "mic",
+            "title": "מדברים",
+            "text": "בלי מקלדת"
+          },
+          {
+            "icon": "pulse",
+            "title": "תמלול",
+            "text": "המילים נכתבות בזמן אמת"
+          },
+          {
+            "icon": "brain",
+            "title": "הבנה",
+            "text": "הצ׳אט מזהה את הבקשה"
+          },
+          {
+            "icon": "check",
+            "title": "תשובה",
+            "text": "עם כפתורים להמשך"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "mic",
+      "label": "דיבור חופשי"
+    },
+    {
+      "icon": "clock",
+      "label": "זמן אמת"
+    },
+    {
+      "icon": "accessibility",
+      "label": "נגיש לכולם"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/voice-chat-1.webp",
+        "alt": "לוחצים על המיקרופון"
+      },
+      {
+        "src": "assets/screenshots/voice-chat-2.webp",
+        "alt": "מדברים והטקסט נכתב לבד"
+      },
+      {
+        "src": "assets/screenshots/voice-chat-3.webp",
+        "alt": "מקבלים תשובה וכפתורים להמשך"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "proposal_STTCHAT_ITAWARDS.pptx",
+  "sourceSlides": [
+    4,
+    8,
+    9
+  ],
+  "order": 3
+}

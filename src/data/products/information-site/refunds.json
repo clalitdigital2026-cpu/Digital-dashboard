@@ -1,0 +1,112 @@
+{
+  "id": "refunds",
+  "categoryId": "information-site",
+  "title": "החזרים וזיכויים",
+  "subtitle": "פשוט. כסף שחוזר אליך",
+  "description": "מצלמים קבלה, בוחרים אמצעי תשלום ושולחים. המערכת קוראת את הנתונים מהקובץ.",
+  "icon": "refund",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מהקבלה ועד הכסף",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "file",
+            "title": "קבלה",
+            "text": "מעלים צילום ופרטי החזר"
+          },
+          {
+            "icon": "search",
+            "title": "קריאה",
+            "text": "המערכת מזהה את הנתונים בקובץ"
+          },
+          {
+            "icon": "user",
+            "title": "בדיקה",
+            "text": "נציג ממשיך את הטיפול"
+          },
+          {
+            "icon": "check",
+            "title": "סטטוס",
+            "text": "ההחלטה מוצגת באתר ובאפליקציה"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desktop",
+      "label": "זיכויים",
+      "icon": "app",
+      "view": "media",
+      "subtitle": "השלב הבא: זיכוי דיגיטלי",
+      "config": {
+        "items": [
+          {
+            "type": "image",
+            "src": "assets/screenshots/credits-list.webp",
+            "caption": "רשימת הזיכויים שמחכים ללקוח"
+          },
+          {
+            "type": "image",
+            "src": "assets/screenshots/credits-done.webp",
+            "caption": "אישור קבלת הבקשה"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "file",
+      "label": "צילום קבלה"
+    },
+    {
+      "icon": "search",
+      "label": "קריאה אוטומטית"
+    },
+    {
+      "icon": "clock",
+      "label": "מעקב"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/refund-form.webp",
+        "alt": "טופס בקשה להחזר"
+      },
+      {
+        "src": "assets/screenshots/refund-appeal.webp",
+        "alt": "פנייה לוועדת הבירורים"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "זיכויים והחזרים OCR בענן_IT_Awards_2026.pdf",
+  "sourceSlides": [
+    4,
+    6,
+    8,
+    9,
+    11,
+    12,
+    13
+  ],
+  "order": 1
+}

@@ -1,0 +1,121 @@
+{
+  "id": "digital-consent",
+  "categoryId": "other",
+  "title": "הסכמה דיגיטלית",
+  "subtitle": "קוראים, מבינים וחותמים",
+  "description": "טופס ההסכמה מוסבר בשפה פשוטה ונחתם באצבע, לפני הטיפול ובזמן שנוח.",
+  "icon": "consent",
+  "iconAnimation": "pen-signs",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "subtitle": "נסו לחתום",
+      "text": "ציירו חתימה על המסך של הטלפון ואשרו."
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "הסכמה מדעת, בלי נייר",
+      "config": {
+        "variant": "arc",
+        "steps": [
+          {
+            "icon": "send",
+            "title": "שליחה",
+            "text": "הטופס מגיע לפני הטיפול"
+          },
+          {
+            "icon": "book",
+            "title": "הסבר",
+            "text": "סרטון קצר וטקסט ברור"
+          },
+          {
+            "icon": "pen",
+            "title": "חתימה",
+            "text": "באצבע, מכל מכשיר"
+          },
+          {
+            "icon": "shield",
+            "title": "תיעוד",
+            "text": "נשמר בתיק עם חותמת זמן"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "פחות נייר, יותר הבנה",
+      "text": "לפני ואחרי המעבר לדיגיטל. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "compare"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "book",
+      "label": "הסבר פשוט"
+    },
+    {
+      "icon": "pen",
+      "label": "חתימה באצבע"
+    },
+    {
+      "icon": "shield",
+      "label": "שמירה מאובטחת"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "דפים מודפסים",
+      "value": 0,
+      "suffix": "",
+      "max": 12,
+      "isPlaceholder": true,
+      "before": 9
+    },
+    {
+      "label": "דקות בקבלה",
+      "value": 3,
+      "suffix": "",
+      "max": 20,
+      "isPlaceholder": true,
+      "before": 14
+    },
+    {
+      "label": "הבינו את הטופס",
+      "value": 89,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true,
+      "before": 61
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "consent",
+    "title": "הסכמה לטיפול",
+    "points": [
+      "קראתי את ההסבר",
+      "שאלותיי נענו",
+      "אפשר לחזור בי בכל עת"
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 2
+}

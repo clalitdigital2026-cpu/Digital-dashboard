@@ -1,0 +1,134 @@
+{
+  "id": "pregnancy",
+  "categoryId": "family-health",
+  "title": "מעקב היריון",
+  "subtitle": "תשעה חודשים, מסלול אחד",
+  "description": "הבדיקות, הפגישות והמידע לכל שבוע מסתדרים על ציר זמן אישי.",
+  "icon": "pregnancy",
+  "iconAnimation": "heart-inside",
+  "template": "process",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "app",
+      "label": "באפליקציה",
+      "icon": "smartphone",
+      "view": "phone",
+      "subtitle": "מה מחכה השבוע",
+      "text": "סמנו משימה שהושלמה והציר יתקדם.",
+      "config": {
+        "screen": "timeline",
+        "title": "שבוע 24",
+        "items": [
+          {
+            "name": "סקירת מערכות",
+            "note": "הושלם",
+            "done": true
+          },
+          {
+            "name": "העמסת סוכר",
+            "note": "עד שבוע 28",
+            "done": false
+          },
+          {
+            "name": "פגישה עם אחות",
+            "note": "בעוד שבועיים",
+            "done": false
+          },
+          {
+            "name": "קורס הכנה ללידה",
+            "note": "ההרשמה פתוחה",
+            "done": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "מוכנות לפני כל שלב",
+      "text": "כמה מהבדיקות נקבעות בזמן. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "ring"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "calendar",
+      "label": "לפי שבוע"
+    },
+    {
+      "icon": "list",
+      "label": "בדיקות"
+    },
+    {
+      "icon": "heart",
+      "label": "ליווי אישי"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "בדיקות שנקבעו בזמן",
+      "value": 91,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "נרשמו לקורס הכנה",
+      "value": 46,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "נעזרו בייעוץ מרחוק",
+      "value": 34,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "variant": "arc",
+    "steps": [
+      {
+        "icon": "heart",
+        "title": "שליש ראשון",
+        "text": "פתיחת מעקב ובדיקות ראשונות"
+      },
+      {
+        "icon": "activity",
+        "title": "סקירות",
+        "text": "זימון ותזכורת לכל סקירה"
+      },
+      {
+        "icon": "care",
+        "title": "שליש שני",
+        "text": "מידע שבועי וייעוץ אחות"
+      },
+      {
+        "icon": "book",
+        "title": "הכנה ללידה",
+        "text": "קורס, רשימות וסיור"
+      },
+      {
+        "icon": "baby",
+        "title": "הביתה",
+        "text": "המעבר לטיפת חלב כבר מוכן"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 2
+}

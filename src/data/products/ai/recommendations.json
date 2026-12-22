@@ -1,0 +1,129 @@
+{
+  "id": "recommendations",
+  "categoryId": "ai",
+  "title": "המלצות מותאמות אישית",
+  "subtitle": "הצעד הבא, בדיוק בשבילכם",
+  "description": "לפי גיל, היסטוריה והעדפות, המערכת מציעה בדיקה, סדנה או שירות שכדאי להכיר.",
+  "icon": "recommend",
+  "iconAnimation": "sliders-tune",
+  "template": "ai",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "feed",
+      "label": "באפליקציה",
+      "icon": "smartphone",
+      "view": "phone",
+      "subtitle": "ההמלצות שלי",
+      "text": "געו בהמלצה כדי לפתוח אותה.",
+      "config": {
+        "screen": "alerts",
+        "title": "מומלץ בשבילך",
+        "items": [
+          {
+            "icon": "heart",
+            "title": "בדיקת לחץ דם",
+            "text": "עברה שנה מהבדיקה האחרונה",
+            "time": "חדש"
+          },
+          {
+            "icon": "activity",
+            "title": "סדנת הליכה",
+            "text": "מתחילה בשבוע הבא",
+            "time": "חדש"
+          },
+          {
+            "icon": "care",
+            "title": "ייעוץ תזונה",
+            "text": "פגישה ראשונה מקוונת",
+            "time": "השבוע"
+          },
+          {
+            "icon": "book",
+            "title": "מדריך שינה",
+            "text": "שבעה ימים, חמש דקות ביום",
+            "time": "השבוע"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "המלצות שהופכות לפעולה",
+      "text": "כמה מההמלצות נפתחות ונקבעות. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "ring"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "user",
+      "label": "לפי פרופיל"
+    },
+    {
+      "icon": "sparkles",
+      "label": "הצעה אחת ברורה"
+    },
+    {
+      "icon": "settings",
+      "label": "בשליטה שלכם"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "המלצות שנפתחו",
+      "value": 72,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "הפכו לתור",
+      "value": 38,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "סומנו כמועילות",
+      "value": 84,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "shape": "sphere",
+    "sources": [
+      {
+        "icon": "user",
+        "label": "פרופיל"
+      },
+      {
+        "icon": "activity",
+        "label": "היסטוריה"
+      },
+      {
+        "icon": "settings",
+        "label": "העדפות"
+      },
+      {
+        "icon": "calendar",
+        "label": "עונה"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 5
+}

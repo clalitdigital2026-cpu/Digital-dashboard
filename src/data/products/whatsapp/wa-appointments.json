@@ -1,0 +1,144 @@
+{
+  "id": "wa-appointments",
+  "categoryId": "whatsapp",
+  "title": "זימון תורים בוואטסאפ",
+  "subtitle": "קובעים תור בתוך השיחה",
+  "description": "כותבים מה צריך, מקבלים מועדים פנויים ובוחרים. בלי אפליקציה נוספת ובלי סיסמה.",
+  "icon": "wa-booking",
+  "iconAnimation": "message-sent-ticks",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "ארבע הודעות ויש תור",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "chat",
+            "title": "כותבים",
+            "text": "״אני צריך תור לרופא משפחה״"
+          },
+          {
+            "icon": "bot",
+            "title": "מבינים",
+            "text": "זיהוי הבקשה והפרטים החסרים"
+          },
+          {
+            "icon": "calendar",
+            "title": "מציעים",
+            "text": "שלושה מועדים קרובים"
+          },
+          {
+            "icon": "calendar-check",
+            "title": "מאשרים",
+            "text": "התור נקבע ונשלח ליומן"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "קצר יותר מכל ערוץ אחר",
+      "text": "השוואה לשיחה טלפונית. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "compare"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "chat",
+      "label": "שיחה רגילה"
+    },
+    {
+      "icon": "calendar",
+      "label": "מועדים פנויים"
+    },
+    {
+      "icon": "check",
+      "label": "אישור מיידי"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "דקות עד קביעת תור",
+      "value": 2,
+      "suffix": "",
+      "max": 15,
+      "isPlaceholder": true,
+      "before": 11
+    },
+    {
+      "label": "הודעות בשיחה",
+      "value": 4,
+      "suffix": "",
+      "max": 12,
+      "isPlaceholder": true,
+      "before": 9
+    },
+    {
+      "label": "נטישה באמצע",
+      "value": 8,
+      "suffix": "%",
+      "max": 50,
+      "isPlaceholder": true,
+      "before": 27
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "chat",
+    "theme": "whatsapp",
+    "name": "כללית",
+    "script": [
+      {
+        "from": "bot",
+        "text": "שלום, במה אפשר לעזור?"
+      },
+      {
+        "from": "user",
+        "options": [
+          "תור לרופא משפחה",
+          "תור לרופא ילדים"
+        ]
+      },
+      {
+        "from": "bot",
+        "text": "הנה המועדים הקרובים. מה מתאים לך?"
+      },
+      {
+        "from": "user",
+        "options": [
+          "מחר, 09:20",
+          "מחר, 16:40",
+          "יום ראשון, 08:00"
+        ]
+      },
+      {
+        "from": "bot",
+        "text": "נקבע. נשלח תזכורת יום לפני התור."
+      },
+      {
+        "from": "bot",
+        "text": "התור נוסף ליומן",
+        "kind": "card"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 1
+}

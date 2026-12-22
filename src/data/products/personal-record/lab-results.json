@@ -1,0 +1,100 @@
+{
+  "id": "lab-results",
+  "categoryId": "personal-record",
+  "title": "תוצאות מעבדה",
+  "subtitle": "להבין, לא רק לראות",
+  "description": "צבע וסרגל מראים מיד מה בטווח ומה חורג, ואפשר לשאול על התוצאות בשפה פשוטה.",
+  "icon": "tubes",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "desktop",
+      "label": "במחשב",
+      "icon": "app",
+      "view": "media",
+      "subtitle": "כל הבדיקות במקום אחד",
+      "config": {
+        "items": [
+          {
+            "type": "image",
+            "src": "assets/screenshots/lab-desktop.webp",
+            "caption": "תצוגה לפי תחומים, תובנות והסבר. הנתונים במסך להמחשה בלבד"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "המידע הרפואי הנצרך ביותר",
+      "text": "תוצאות המעבדה הן נקודת המפגש המרכזית עם המידע הרפואי האישי.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "contrast",
+      "label": "חריגות בצבע"
+    },
+    {
+      "icon": "trend",
+      "label": "השוואה לאורך זמן"
+    },
+    {
+      "icon": "sparkles",
+      "label": "הסבר עם AI"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "בדיקות מעבדה בשנה",
+      "value": 18,
+      "suffix": " מיליון",
+      "isPlaceholder": false
+    },
+    {
+      "label": "מבוטחים",
+      "value": 5,
+      "suffix": " מיליון",
+      "isPlaceholder": false
+    },
+    {
+      "label": "משתמשים רשומים",
+      "value": 3,
+      "suffix": " מיליון",
+      "isPlaceholder": false
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/lab-phone.webp",
+        "alt": "תוצאות המעבדה באפליקציה, עם סימון צבע וטווח ייחוס"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "מעבדות החדש - IT AWARD מצגת 2026.pptx",
+  "sourceSlides": [
+    6,
+    7,
+    8,
+    11,
+    12,
+    13
+  ],
+  "order": 1
+}

@@ -1,0 +1,122 @@
+{
+  "id": "wa-documents",
+  "categoryId": "whatsapp",
+  "title": "קבלת מסמכים",
+  "subtitle": "המסמך מגיע לשיחה",
+  "description": "מבקשים אישור, הפניה או סיכום ביקור ומקבלים קובץ מאובטח ישירות בוואטסאפ.",
+  "icon": "receive-doc",
+  "iconAnimation": "document-drops",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מבקשה לקובץ",
+      "config": {
+        "variant": "arc",
+        "steps": [
+          {
+            "icon": "chat",
+            "title": "מבקשים",
+            "text": "בוחרים איזה מסמך צריך"
+          },
+          {
+            "icon": "fingerprint",
+            "title": "מזדהים",
+            "text": "אימות קצר וחד־פעמי"
+          },
+          {
+            "icon": "file-check",
+            "title": "מפיקים",
+            "text": "המסמך נוצר מהתיק האישי"
+          },
+          {
+            "icon": "send",
+            "title": "שולחים",
+            "text": "קישור מאובטח לזמן מוגבל"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video",
+      "label": "סרטון",
+      "icon": "play",
+      "view": "media",
+      "subtitle": "המוצר בתנועה",
+      "config": {
+        "items": [
+          {
+            "type": "reel",
+            "caption": "כאן ישולב סרטון המוצר"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "file",
+      "label": "בחירת מסמך"
+    },
+    {
+      "icon": "lock",
+      "label": "זיהוי מאובטח"
+    },
+    {
+      "icon": "send",
+      "label": "קבלה מיידית"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "chat",
+    "theme": "whatsapp",
+    "name": "כללית",
+    "script": [
+      {
+        "from": "bot",
+        "text": "איזה מסמך צריך?"
+      },
+      {
+        "from": "user",
+        "options": [
+          "סיכום ביקור",
+          "אישור מחלה",
+          "הפניה"
+        ]
+      },
+      {
+        "from": "bot",
+        "text": "שלחנו קוד אימות. אפשר להקליד אותו כאן."
+      },
+      {
+        "from": "user",
+        "options": [
+          "482 915"
+        ]
+      },
+      {
+        "from": "bot",
+        "text": "תודה, הזיהוי הושלם. הנה המסמך:"
+      },
+      {
+        "from": "bot",
+        "text": "סיכום ביקור.pdf",
+        "kind": "doc"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 5
+}

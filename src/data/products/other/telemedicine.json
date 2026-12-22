@@ -1,0 +1,122 @@
+{
+  "id": "telemedicine",
+  "categoryId": "other",
+  "title": "שירותי רפואה מרחוק",
+  "subtitle": "המרפאה מגיעה הביתה",
+  "description": "מדידות מהבית, שיחה עם הצוות ומעקב רציף מתחברים לשירות אחד.",
+  "icon": "telemedicine",
+  "iconAnimation": "monitor-pulse",
+  "template": "process",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "call",
+      "label": "שיחה",
+      "icon": "video",
+      "view": "phone",
+      "subtitle": "הצוות על המסך",
+      "text": "כך נראית שיחת מעקב מהבית.",
+      "config": {
+        "screen": "call",
+        "doctor": "אחות מלווה",
+        "role": "מעקב מרחוק",
+        "captions": [
+          "ראיתי את המדידות מהבוקר",
+          "איך ההרגשה היום?",
+          "נדבר שוב ביום חמישי"
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "מדידות לאורך זמן",
+      "text": "ערך לדוגמה ממכשיר ביתי, לפי ימים. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "trend"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "house",
+      "label": "מדידה בבית"
+    },
+    {
+      "icon": "pulse",
+      "label": "מעקב רציף"
+    },
+    {
+      "icon": "doctor",
+      "label": "צוות זמין"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "מדידה אחרונה",
+      "value": 122,
+      "suffix": "",
+      "max": 160,
+      "isPlaceholder": true,
+      "series": [
+        138,
+        135,
+        131,
+        133,
+        127,
+        125,
+        122
+      ]
+    },
+    {
+      "label": "ימים ברצף",
+      "value": 12,
+      "suffix": "",
+      "max": 30,
+      "isPlaceholder": true
+    },
+    {
+      "label": "מדידות שהתקבלו",
+      "value": 96,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "variant": "orbit",
+    "steps": [
+      {
+        "icon": "activity",
+        "title": "מודדים",
+        "text": "מכשיר ביתי פשוט"
+      },
+      {
+        "icon": "network",
+        "title": "משדרים",
+        "text": "הנתון עובר מוצפן"
+      },
+      {
+        "icon": "brain",
+        "title": "מזהים",
+        "text": "חריגה מסומנת לצוות"
+      },
+      {
+        "icon": "doctor",
+        "title": "מגיבים",
+        "text": "שיחה או עדכון טיפול"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 3
+}

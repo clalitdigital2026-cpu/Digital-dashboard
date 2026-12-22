@@ -1,0 +1,8 @@
+[
+  { "id": "personal-record", "title": "תיק רפואי אישי", "icon": "folder", "order": 1, "layout": "five-a" },
+  { "id": "information-site", "title": "אתר המידע", "icon": "globe", "order": 2, "layout": "five-b" },
+  { "id": "whatsapp", "title": "וואטסאפ", "icon": "chat", "order": 3, "layout": "five-c" },
+  { "id": "family-health", "title": "בריאות המשפחה", "icon": "family", "order": 4, "layout": "five-d" },
+  { "id": "ai", "title": "AI", "icon": "brain", "order": 5, "layout": "five-e" },
+  { "id": "other", "title": "נוספים", "icon": "shapes", "order": 6, "layout": "five-f" }
+]

@@ -1,0 +1,116 @@
+{
+  "id": "child-record",
+  "categoryId": "family-health",
+  "title": "תיק טיפת חלב",
+  "subtitle": "לארגן את השירות סביב הילד",
+  "description": "תיק אחד מהלידה ועד גיל שש: מה כבר קרה, מה מומלץ עכשיו ומה הצעד הבא.",
+  "icon": "baby",
+  "iconAnimation": "loop",
+  "template": "process",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "desktop",
+      "label": "במסך",
+      "icon": "app",
+      "view": "media",
+      "subtitle": "שלושה טאבים, תיק אחד",
+      "config": {
+        "items": [
+          {
+            "type": "image",
+            "src": "assets/screenshots/tipat-halav-ages.webp",
+            "caption": "בוחרים גיל ורואים מה מומלץ"
+          },
+          {
+            "type": "image",
+            "src": "assets/screenshots/tipat-halav-plan.webp",
+            "caption": "חיסונים ובדיקות לפי שלב, עם קביעת תור"
+          },
+          {
+            "type": "image",
+            "src": "assets/screenshots/tipat-halav-measures.webp",
+            "caption": "משקל, גובה והיקף ראש לאורך זמן"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "הורים כבר משתמשים",
+      "text": "נתוני השימוש בתיק.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "vaccine",
+      "label": "חיסונים"
+    },
+    {
+      "icon": "trend",
+      "label": "מדידות"
+    },
+    {
+      "icon": "calendar",
+      "label": "תורים"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "משתמשים ייחודיים",
+      "value": 32000,
+      "suffix": "",
+      "isPlaceholder": false
+    },
+    {
+      "label": "כניסות לתיק",
+      "value": 76000,
+      "suffix": "",
+      "isPlaceholder": false
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "variant": "arc",
+    "steps": [
+      {
+        "icon": "info",
+        "title": "לדעת",
+        "text": "תורים, ביקורים ומדידות אחרונות"
+      },
+      {
+        "icon": "vaccine",
+        "title": "להבין",
+        "text": "חיסונים ובדיקות מומלצים לפי גיל"
+      },
+      {
+        "icon": "calendar-check",
+        "title": "לפעול",
+        "text": "קביעת תור, ייעוצים וסדנאות"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "Tipat_Halav_Clalit_Awards_2026.pdf",
+  "sourceSlides": [
+    5,
+    6,
+    10,
+    13,
+    14,
+    15,
+    16
+  ],
+  "order": 1
+}

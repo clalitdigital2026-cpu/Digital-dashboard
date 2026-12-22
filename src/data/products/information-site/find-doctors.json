@@ -1,0 +1,112 @@
+{
+  "id": "find-doctors",
+  "categoryId": "information-site",
+  "title": "איתור רופאים",
+  "subtitle": "הרופא הנכון, קרוב לבית",
+  "description": "מסננים לפי תחום, שפה וזמינות, ורואים על המפה מי פנוי ומתי.",
+  "icon": "find-doctor",
+  "iconAnimation": "magnifier-over-doctor",
+  "template": "city",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "layout": "wide",
+      "subtitle": "איזה רופא אתם מחפשים?"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מחיפוש לתור",
+      "config": {
+        "variant": "arc",
+        "steps": [
+          {
+            "icon": "search",
+            "title": "מגדירים",
+            "text": "תחום, אזור ושפה"
+          },
+          {
+            "icon": "layers",
+            "title": "מצליבים",
+            "text": "יומנים, מיקומים והתמחויות"
+          },
+          {
+            "icon": "pin",
+            "title": "מציגים",
+            "text": "הרופאים הקרובים עם מועד פנוי"
+          },
+          {
+            "icon": "calendar-check",
+            "title": "קובעים",
+            "text": "מעבר ישיר לזימון התור"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "doctor",
+      "label": "לפי תחום"
+    },
+    {
+      "icon": "languages",
+      "label": "לפי שפה"
+    },
+    {
+      "icon": "calendar",
+      "label": "לפי זמינות"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "places": [
+      {
+        "id": "family",
+        "service": "רפואת משפחה",
+        "icon": "doctor",
+        "style": "clinic",
+        "name": "מרפאת הגפן",
+        "distance": 320,
+        "info": "תור פנוי היום"
+      },
+      {
+        "id": "kids",
+        "service": "רפואת ילדים",
+        "icon": "baby",
+        "style": "clinic",
+        "name": "מרכז בריאות הילד",
+        "distance": 540,
+        "info": "תור פנוי מחר"
+      },
+      {
+        "id": "eyes",
+        "service": "רפואת עיניים",
+        "icon": "search",
+        "style": "lab",
+        "name": "מכון עיניים",
+        "distance": 700,
+        "info": "תור פנוי השבוע"
+      }
+    ],
+    "labels": [
+      "clinic",
+      "lab",
+      "pharmacy"
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 4
+}

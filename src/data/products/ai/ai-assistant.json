@@ -1,0 +1,132 @@
+{
+  "id": "ai-assistant",
+  "categoryId": "ai",
+  "title": "עוזר שירות חכם",
+  "subtitle": "הנציג מתמקד באדם",
+  "description": "בזמן השיחה המערכת מציעה תשובה, ממלאת טפסים ומסכמת, והנציג נשאר קשוב ללקוח.",
+  "icon": "neurons",
+  "iconAnimation": "signals-travel",
+  "template": "ai",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "לצד הנציג, בזמן אמת",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "phone",
+            "title": "שיחה",
+            "text": "הלקוח מסביר מה צריך"
+          },
+          {
+            "icon": "brain",
+            "title": "הקשבה",
+            "text": "המערכת מזהה את הנושא"
+          },
+          {
+            "icon": "idea",
+            "title": "הצעה",
+            "text": "תשובה מנוסחת מול הנציג"
+          },
+          {
+            "icon": "file-check",
+            "title": "סיכום",
+            "text": "נכתב לבד בסוף השיחה"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "זמן הטיפול יורד",
+      "text": "דקות טיפול ממוצעות לפנייה. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "trend"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "chats",
+      "label": "הצעת תשובה"
+    },
+    {
+      "icon": "pen",
+      "label": "מילוי אוטומטי"
+    },
+    {
+      "icon": "file",
+      "label": "סיכום שיחה"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "דקות לפנייה",
+      "value": 4.1,
+      "suffix": "",
+      "max": 10,
+      "isPlaceholder": true,
+      "series": [
+        8.2,
+        7.6,
+        7.1,
+        6.2,
+        5.4,
+        4.7,
+        4.1
+      ]
+    },
+    {
+      "label": "הצעות שהתקבלו",
+      "value": 73,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "סיכומים אוטומטיים",
+      "value": 95,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "shape": "network",
+    "sources": [
+      {
+        "icon": "phone",
+        "label": "שיחה חיה"
+      },
+      {
+        "icon": "database",
+        "label": "מערכות שירות"
+      },
+      {
+        "icon": "book",
+        "label": "נהלים"
+      },
+      {
+        "icon": "user",
+        "label": "היסטוריה"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 4
+}

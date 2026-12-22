@@ -1,0 +1,97 @@
+{
+  "id": "medical-engineering",
+  "categoryId": "information-site",
+  "title": "הנדסה רפואית",
+  "subtitle": "קנייה, תקלות ומעקב במקום אחד",
+  "description": "קונים, מזמינים טכנאי, פותחים תקלה ועוקבים, ישר מכללית אונליין.",
+  "icon": "equipment",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "desktop",
+      "label": "במחשב",
+      "icon": "app",
+      "view": "media",
+      "subtitle": "כניסה ישירה לשירות",
+      "config": {
+        "items": [
+          {
+            "type": "image",
+            "src": "assets/screenshots/engineering-login.webp",
+            "caption": "מסך הכניסה לאזור הנדסה רפואית"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "מי משתמש",
+      "text": "שיעור השימוש נמדד בינואר עד אוקטובר 2026.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "badge",
+      "label": "קנייה לפי זכאות"
+    },
+    {
+      "icon": "settings",
+      "label": "תקלה או החזרה"
+    },
+    {
+      "icon": "sparkles",
+      "label": "חיפוש עם AI"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "לקוחות הנדסה רפואית",
+      "value": 70000,
+      "suffix": "",
+      "isPlaceholder": false
+    },
+    {
+      "label": "מהלקוחות הקיימים משתמשים בשירות אחד לפחות",
+      "value": 75,
+      "suffix": "%",
+      "isPlaceholder": false
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/engineering-products.webp",
+        "alt": "קטלוג אביזרי שמיעה לפי זכאות"
+      },
+      {
+        "src": "assets/screenshots/engineering-ai.webp",
+        "alt": "חיפוש אביזרי שמע בעזרת AI"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "ItAwardsהנדסה רפואית2026.pptx",
+  "sourceSlides": [
+    4,
+    8,
+    9,
+    10,
+    14
+  ],
+  "order": 2
+}

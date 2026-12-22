@@ -1,0 +1,120 @@
+{
+  "id": "medical-summary",
+  "categoryId": "personal-record",
+  "title": "סיכום רפואי דיגיטלי",
+  "subtitle": "כל הביקור בעמוד אחד",
+  "description": "הסיכום מחולק לארבע שאלות פשוטות: למה הגעתם, מה נמצא, מה הלאה ומה לוקחים.",
+  "icon": "summary",
+  "iconAnimation": "lines-write-themselves",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "ai",
+      "label": "AI",
+      "icon": "sparkles",
+      "view": "ai",
+      "subtitle": "מסיכום ארוך לתמצית ברורה",
+      "text": "המערכת מחברת את חלקי הביקור ומנסחת מהם תמצית קצרה.",
+      "config": {
+        "shape": "helix",
+        "sources": [
+          {
+            "icon": "doctor",
+            "label": "סיכום רופא"
+          },
+          {
+            "icon": "flask",
+            "label": "מעבדה"
+          },
+          {
+            "icon": "pill",
+            "label": "תרופות"
+          },
+          {
+            "icon": "calendar",
+            "label": "המשך טיפול"
+          }
+        ]
+      }
+    },
+    {
+      "id": "behind",
+      "label": "מאחורי הקלעים",
+      "icon": "layers",
+      "view": "process",
+      "subtitle": "מה קורה עד שהסיכום מגיע",
+      "config": {
+        "variant": "arc",
+        "steps": [
+          {
+            "icon": "pen",
+            "title": "תיעוד",
+            "text": "הרופא מסכם את הביקור"
+          },
+          {
+            "icon": "layers",
+            "title": "מבנה",
+            "text": "הטקסט מתחלק לארבע שאלות"
+          },
+          {
+            "icon": "shield",
+            "title": "בקרה",
+            "text": "הרופא מאשר את הנוסח"
+          },
+          {
+            "icon": "folder",
+            "title": "שמירה",
+            "text": "הסיכום נכנס לתיק האישי"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "file",
+      "label": "מבנה קבוע"
+    },
+    {
+      "icon": "languages",
+      "label": "שפה פשוטה"
+    },
+    {
+      "icon": "send",
+      "label": "שיתוף מאובטח"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "document",
+    "title": "סיכום ביקור",
+    "lines": [
+      {
+        "h": "סיבת הביקור",
+        "t": "ביקורת שנתית"
+      },
+      {
+        "h": "מה נמצא",
+        "t": "ממצאים תקינים"
+      },
+      {
+        "h": "מה הלאה",
+        "t": "בדיקת דם בעוד חצי שנה"
+      },
+      {
+        "h": "תרופות",
+        "t": "ללא שינוי"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 5
+}

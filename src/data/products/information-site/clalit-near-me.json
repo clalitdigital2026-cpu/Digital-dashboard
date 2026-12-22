@@ -1,0 +1,121 @@
+{
+  "id": "clalit-near-me",
+  "categoryId": "information-site",
+  "title": "כללית קרובה אליי",
+  "subtitle": "איזה שירות תרצו למצוא בסביבה?",
+  "description": "כל המרפאות, בתי המרקחת והמעבדות על מפה אחת, עם הדרך הקצרה מהמקום שבו אתם נמצאים.",
+  "icon": "near-me",
+  "iconAnimation": "sonar-rings",
+  "template": "city",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "layout": "wide"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מהמיקום אל הדלת",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "pin",
+            "title": "מאתרים",
+            "text": "המיקום מזוהה באישור המשתמש"
+          },
+          {
+            "icon": "layers",
+            "title": "מסננים",
+            "text": "מרפאה, בית מרקחת או מעבדה"
+          },
+          {
+            "icon": "clock",
+            "title": "בודקים",
+            "text": "מה פתוח עכשיו ועד מתי"
+          },
+          {
+            "icon": "route",
+            "title": "יוצאים לדרך",
+            "text": "מסלול הליכה או נסיעה"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video",
+      "label": "סרטון",
+      "icon": "play",
+      "view": "media",
+      "subtitle": "המוצר בתנועה",
+      "config": {
+        "items": [
+          {
+            "type": "reel",
+            "caption": "כאן ישולב סרטון המוצר"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "pin",
+      "label": "לפי המיקום שלכם"
+    },
+    {
+      "icon": "clock",
+      "label": "שעות פתיחה"
+    },
+    {
+      "icon": "route",
+      "label": "מסלול הגעה"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "places": [
+      {
+        "id": "clinic",
+        "service": "מרפאות",
+        "icon": "clinic",
+        "style": "clinic",
+        "name": "מרפאת הדרים",
+        "distance": 450,
+        "info": "פתוח עד 19:00"
+      },
+      {
+        "id": "pharmacy",
+        "service": "בתי מרקחת",
+        "icon": "pill",
+        "style": "pharmacy",
+        "name": "בית מרקחת הפארק",
+        "distance": 280,
+        "info": "פתוח עד 21:00"
+      },
+      {
+        "id": "lab",
+        "service": "מעבדות",
+        "icon": "flask",
+        "style": "lab",
+        "name": "מעבדת הגן",
+        "distance": 610,
+        "info": "פתוח עד 13:00"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 1
+}

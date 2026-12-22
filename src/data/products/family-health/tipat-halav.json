@@ -1,0 +1,157 @@
+{
+  "id": "tipat-halav",
+  "categoryId": "family-health",
+  "title": "טיפת חלב",
+  "subtitle": "ללוות כל צעד קטן",
+  "description": "ביקורים, חיסונים ומדידות של התינוק במקום אחד, עם מה שצריך לדעת לפני כל ביקור.",
+  "icon": "baby",
+  "iconAnimation": "heart-beats",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "עקומת גדילה",
+      "text": "המדידות מכל ביקור מתחברות לקו אחד. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "trend"
+      }
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מביקור לביקור",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "calendar",
+            "title": "לפני הביקור",
+            "text": "תזכורת ומה להביא"
+          },
+          {
+            "icon": "baby",
+            "title": "בביקור",
+            "text": "מדידות ושאלות להורים"
+          },
+          {
+            "icon": "trend",
+            "title": "אחרי הביקור",
+            "text": "העקומה מתעדכנת"
+          },
+          {
+            "icon": "care",
+            "title": "בין הביקורים",
+            "text": "טיפים לפי גיל"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video",
+      "label": "סרטון",
+      "icon": "play",
+      "view": "media",
+      "subtitle": "המוצר בתנועה",
+      "config": {
+        "items": [
+          {
+            "type": "reel",
+            "caption": "כאן ישולב סרטון המוצר"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "baby",
+      "label": "ביקורים"
+    },
+    {
+      "icon": "vaccine",
+      "label": "חיסונים"
+    },
+    {
+      "icon": "trend",
+      "label": "עקומת גדילה"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "משקל בביקור האחרון",
+      "value": 7.2,
+      "suffix": " ק״ג",
+      "max": 10,
+      "isPlaceholder": true,
+      "series": [
+        3.3,
+        4.4,
+        5.3,
+        6,
+        6.5,
+        6.9,
+        7.2
+      ]
+    },
+    {
+      "label": "ביקורים שהושלמו",
+      "value": 5,
+      "suffix": " מתוך 8",
+      "max": 8,
+      "isPlaceholder": true
+    },
+    {
+      "label": "חיסונים לפי הלוח",
+      "value": 100,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "timeline",
+    "title": "היומן של נועם",
+    "items": [
+      {
+        "name": "ביקור ראשון",
+        "note": "גיל שבועיים",
+        "done": true
+      },
+      {
+        "name": "חיסון ומדידה",
+        "note": "גיל חודשיים",
+        "done": true
+      },
+      {
+        "name": "בדיקת התפתחות",
+        "note": "גיל 4 חודשים",
+        "done": true
+      },
+      {
+        "name": "טעימות ראשונות",
+        "note": "גיל 6 חודשים",
+        "done": false
+      },
+      {
+        "name": "ביקור הבא",
+        "note": "גיל 9 חודשים",
+        "done": false
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 1
+}

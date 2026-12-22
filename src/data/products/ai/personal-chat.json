@@ -1,0 +1,110 @@
+{
+  "id": "personal-chat",
+  "categoryId": "ai",
+  "title": "צ׳אט אישי",
+  "subtitle": "יודע מה מחכה לך",
+  "description": "לא רק עונה על שאלות: הצ׳אט מציג תורים, מרשמים ותוצאות שמחכים, ומציע מה לעשות.",
+  "icon": "neta",
+  "iconAnimation": "loop",
+  "template": "ai",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "screens",
+      "label": "במסך",
+      "icon": "smartphone",
+      "view": "phone",
+      "subtitle": "לחיצה אחת, והמשימה סגורה",
+      "text": "עוברים בקלות בין בני המשפחה, וכל אחד רואה את שלו.",
+      "config": {
+        "screen": "shots",
+        "shots": [
+          {
+            "src": "assets/screenshots/personal-chat-1.webp",
+            "alt": "הצ׳אט מציג כמה תורים, מרשמים ובדיקות מחכים"
+          },
+          {
+            "src": "assets/screenshots/personal-chat-2.webp",
+            "alt": "בחירה במרשמים פותחת פעולות"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "הצ׳אט של כללית היום",
+      "text": "הבסיס שעליו נבנה הצ׳אט האישי.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "calendar-check",
+      "label": "תורים"
+    },
+    {
+      "icon": "pill",
+      "label": "מרשמים"
+    },
+    {
+      "icon": "family",
+      "label": "כל המשפחה"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "לקוחות משתמשים בדיגיטל",
+      "value": 2,
+      "suffix": " מיליון",
+      "isPlaceholder": false,
+      "prefix": "כ־"
+    },
+    {
+      "label": "שאילתות לצ׳אט בחודש",
+      "value": 500000,
+      "suffix": "",
+      "isPlaceholder": false,
+      "prefix": "מעל "
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "shape": "brain",
+    "sources": [
+      {
+        "icon": "calendar",
+        "label": "תורים"
+      },
+      {
+        "icon": "pill",
+        "label": "מרשמים"
+      },
+      {
+        "icon": "flask",
+        "label": "תוצאות בדיקות"
+      },
+      {
+        "icon": "file",
+        "label": "טופסי 17"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "proposal_personalchat_Itawards.pptx",
+  "sourceSlides": [
+    4,
+    7,
+    8
+  ],
+  "order": 1
+}

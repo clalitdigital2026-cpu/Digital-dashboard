@@ -1,0 +1,117 @@
+{
+  "id": "chat-booking",
+  "categoryId": "ai",
+  "title": "זימון תור בצ׳אט",
+  "subtitle": "כותבים מתי נוח, והתור נקבע",
+  "description": "רופא משפחה או ילדים: הצ׳אט מציע את שלושת התורים הקרובים. בפיתוח, השקה מתוכננת למרץ 2027.",
+  "icon": "calendar",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "אפשרויות",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "הכול בתוך השיחה",
+      "config": {
+        "variant": "orbit",
+        "steps": [
+          {
+            "icon": "calendar",
+            "title": "זימון",
+            "text": "שלושה תורים קרובים לבחירה"
+          },
+          {
+            "icon": "info",
+            "title": "צפייה",
+            "text": "מועד, רופא והנחיות הגעה"
+          },
+          {
+            "icon": "pen",
+            "title": "עדכון",
+            "text": "התור הישן נשמר עד שנמצא חדש"
+          },
+          {
+            "icon": "phone",
+            "title": "טלפוני",
+            "text": "מחליפים ביקור לשיחה"
+          },
+          {
+            "icon": "check",
+            "title": "ביטול",
+            "text": "רק אחרי אישור כפול"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "הביקוש כבר קיים",
+      "text": "זימון תורים לרופא משפחה בערוצים הדיגיטליים.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "calendar-check",
+      "label": "זימון"
+    },
+    {
+      "icon": "pen",
+      "label": "עדכון"
+    },
+    {
+      "icon": "phone",
+      "label": "תור טלפוני"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "תורים לרופא משפחה בדיגיטל בשנה",
+      "value": 4.9,
+      "suffix": " מיליון",
+      "isPlaceholder": false,
+      "prefix": "מעל "
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/book-chat-1.webp",
+        "alt": "זימון תור חדש בשיחה"
+      },
+      {
+        "src": "assets/screenshots/book-chat-2.webp",
+        "alt": "פרטי התור שנקבע"
+      },
+      {
+        "src": "assets/screenshots/book-chat-3.webp",
+        "alt": "בחירה מתוך שלושה תורים"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "proposal_Zimuntorchat_Itawards.pptx",
+  "sourceSlides": [
+    5,
+    7,
+    8,
+    9,
+    10
+  ],
+  "order": 4
+}

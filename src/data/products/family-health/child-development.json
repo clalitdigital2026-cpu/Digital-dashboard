@@ -1,0 +1,133 @@
+{
+  "id": "child-development",
+  "categoryId": "family-health",
+  "title": "התפתחות הילד",
+  "subtitle": "רואים כל התקדמות",
+  "description": "מעקב אחר אבני דרך, תרגול ביתי ושיתוף צוות המטפלים, בשפה שהורים מבינים.",
+  "icon": "growth",
+  "iconAnimation": "child-grows",
+  "template": "data",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info",
+      "config": {
+        "variant": "bars"
+      }
+    },
+    {
+      "id": "path",
+      "label": "המסלול",
+      "icon": "route",
+      "view": "process",
+      "subtitle": "מהשאלה הראשונה ועד הליווי",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "chat",
+            "title": "שאלה",
+            "text": "ההורים ממלאים שאלון קצר"
+          },
+          {
+            "icon": "doctor",
+            "title": "הערכה",
+            "text": "פגישה עם איש מקצוע"
+          },
+          {
+            "icon": "list",
+            "title": "תוכנית",
+            "text": "יעדים קטנים וברורים"
+          },
+          {
+            "icon": "trend",
+            "title": "מעקב",
+            "text": "התקדמות שרואים לאורך זמן"
+          }
+        ]
+      }
+    },
+    {
+      "id": "home",
+      "label": "תרגול בבית",
+      "icon": "house",
+      "view": "phone",
+      "subtitle": "משימה קטנה ליום",
+      "text": "סמנו תרגיל שסיימתם.",
+      "config": {
+        "screen": "select",
+        "title": "התרגול של היום",
+        "items": [
+          {
+            "name": "משחק חיקוי",
+            "note": "5 דקות"
+          },
+          {
+            "name": "סיפור עם שאלות",
+            "note": "10 דקות"
+          },
+          {
+            "name": "בניית מגדל",
+            "note": "5 דקות"
+          }
+        ],
+        "cta": "סיימנו להיום",
+        "done": "כל הכבוד",
+        "doneText": "התרגול נשמר ביומן"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "baby",
+      "label": "אבני דרך"
+    },
+    {
+      "icon": "click",
+      "label": "תרגול ביתי"
+    },
+    {
+      "icon": "family",
+      "label": "צוות משותף"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "תקשורת",
+      "value": 78,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "מוטוריקה עדינה",
+      "value": 64,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "מוטוריקה גסה",
+      "value": 88,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "משחק",
+      "value": 71,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "variant": "bars"
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 4
+}

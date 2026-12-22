@@ -1,0 +1,140 @@
+{
+  "id": "clinic-message",
+  "categoryId": "personal-record",
+  "title": "פנייה למרפאה",
+  "subtitle": "שאלה קצרה, בלי להמתין על הקו",
+  "description": "כותבים לצוות המרפאה, מצרפים מסמך ומקבלים את התשובה בתוך התיק האישי.",
+  "icon": "clinic-chat",
+  "iconAnimation": "typing-dots",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "הדרך של הפנייה",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "chat",
+            "title": "כותבים",
+            "text": "בוחרים נושא ומנסחים פנייה"
+          },
+          {
+            "icon": "network",
+            "title": "מנתבים",
+            "text": "הפנייה מגיעה לאיש הצוות המתאים"
+          },
+          {
+            "icon": "doctor",
+            "title": "עונים",
+            "text": "הצוות משיב מתוך התיק"
+          },
+          {
+            "icon": "bell",
+            "title": "מתעדכנים",
+            "text": "התראה נשלחת כשיש תשובה"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "מענה מהיר יותר",
+      "text": "כמה מהפניות נענות באותו יום. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "ring"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "chat",
+      "label": "כתיבה חופשית"
+    },
+    {
+      "icon": "file",
+      "label": "צירוף מסמך"
+    },
+    {
+      "icon": "bell",
+      "label": "התראה על מענה"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "פניות שנענות באותו יום",
+      "value": 82,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "פניות עם מסמך מצורף",
+      "value": 37,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "פניות שנסגרות בתשובה אחת",
+      "value": 64,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "chat",
+    "theme": "clalit",
+    "name": "מרפאת הדרים",
+    "script": [
+      {
+        "from": "bot",
+        "text": "שלום, כאן צוות המרפאה. במה אפשר לעזור?"
+      },
+      {
+        "from": "user",
+        "options": [
+          "אני צריך אישור מחלה",
+          "שאלה לאחות"
+        ]
+      },
+      {
+        "from": "bot",
+        "text": "קיבלנו. לאיזה תאריכים האישור נדרש?"
+      },
+      {
+        "from": "user",
+        "options": [
+          "אתמול והיום",
+          "רק היום"
+        ]
+      },
+      {
+        "from": "bot",
+        "text": "הבקשה הועברה לרופא. נעדכן כאן כשהאישור יהיה מוכן."
+      },
+      {
+        "from": "bot",
+        "text": "אישור מחלה.pdf",
+        "kind": "doc"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 4
+}

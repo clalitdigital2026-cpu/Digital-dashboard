@@ -1,0 +1,149 @@
+{
+  "id": "test-results",
+  "categoryId": "personal-record",
+  "title": "תוצאות בדיקות",
+  "subtitle": "התוצאות אצלכם, במבט אחד",
+  "description": "כל בדיקה מוצגת על סקאלה ברורה, לצד התוצאות הקודמות וההסבר מה היא בודקת.",
+  "icon": "tubes",
+  "iconAnimation": "liquid-and-bubbles",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "subtitle": "געו בתוצאה כדי לפתוח אותה",
+      "text": "כל שורה נפתחת להסבר ולמיקום התוצאה ביחס לטווח."
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "מגמה, לא רק מספר",
+      "text": "אותה בדיקה לאורך שנה, בקו אחד. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "trend"
+      }
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מהמעבדה אל המסך",
+      "config": {
+        "variant": "arc",
+        "steps": [
+          {
+            "icon": "flask",
+            "title": "דגימה",
+            "text": "הבדיקה נלקחת במרפאה או במעבדה"
+          },
+          {
+            "icon": "activity",
+            "title": "פענוח",
+            "text": "המעבדה מזינה את התוצאות"
+          },
+          {
+            "icon": "shield",
+            "title": "אימות",
+            "text": "התוצאה עוברת בקרה"
+          },
+          {
+            "icon": "smartphone",
+            "title": "הצגה",
+            "text": "התוצאה מופיעה בתיק עם הסבר"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "flask",
+      "label": "תוצאות חדשות"
+    },
+    {
+      "icon": "trend",
+      "label": "מגמה לאורך זמן"
+    },
+    {
+      "icon": "info",
+      "label": "הסבר פשוט"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "בדיקות שנצפו בתיק",
+      "value": 74,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true,
+      "series": [
+        42,
+        48,
+        45,
+        56,
+        61,
+        66,
+        74
+      ]
+    },
+    {
+      "label": "זמן עד הצגת תוצאה",
+      "value": 9,
+      "suffix": " שעות",
+      "max": 24,
+      "isPlaceholder": true
+    },
+    {
+      "label": "פתיחת הסבר",
+      "value": 58,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "results",
+    "title": "תוצאות בדיקות",
+    "items": [
+      {
+        "name": "ספירת דם",
+        "note": "בטווח",
+        "value": 0.52
+      },
+      {
+        "name": "סוכר בצום",
+        "note": "בטווח",
+        "value": 0.44
+      },
+      {
+        "name": "כולסטרול",
+        "note": "בגבול הטווח",
+        "value": 0.78
+      },
+      {
+        "name": "ויטמין D",
+        "note": "בטווח",
+        "value": 0.36
+      },
+      {
+        "name": "ברזל",
+        "note": "בטווח",
+        "value": 0.6
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 2
+}

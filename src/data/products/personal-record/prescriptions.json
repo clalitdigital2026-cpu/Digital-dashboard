@@ -1,0 +1,133 @@
+{
+  "id": "prescriptions",
+  "categoryId": "personal-record",
+  "title": "חידוש מרשמים",
+  "subtitle": "המרשם הבא כבר מוכן",
+  "description": "מסמנים את התרופות הקבועות, שולחים בקשה אחת ועוקבים אחריה עד שהמרשם מוכן.",
+  "icon": "pills",
+  "iconAnimation": "capsule-opens",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדגמה",
+      "icon": "tap",
+      "subtitle": "נסו לחדש מרשם",
+      "text": "סמנו תרופה אחת או יותר, ואז שלחו את הבקשה."
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מעגל שחוזר מדי חודש",
+      "config": {
+        "variant": "orbit",
+        "steps": [
+          {
+            "icon": "list",
+            "title": "סימון",
+            "text": "בוחרים מרשימת התרופות הקבועות"
+          },
+          {
+            "icon": "doctor",
+            "title": "אישור רופא",
+            "text": "הבקשה מגיעה לרופא המטפל"
+          },
+          {
+            "icon": "pill",
+            "title": "הכנה",
+            "text": "בית המרקחת מקבל את המרשם"
+          },
+          {
+            "icon": "delivery",
+            "title": "קבלה",
+            "text": "איסוף עצמי או משלוח הביתה"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "פחות צעדים",
+      "text": "השוואה בין התהליך הקודם לתהליך הדיגיטלי. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "compare"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "pill",
+      "label": "בחירת תרופות"
+    },
+    {
+      "icon": "send",
+      "label": "בקשה אחת"
+    },
+    {
+      "icon": "delivery",
+      "label": "איסוף או משלוח"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "צעדים עד לחידוש",
+      "value": 3,
+      "suffix": "",
+      "max": 10,
+      "isPlaceholder": true,
+      "before": 8
+    },
+    {
+      "label": "דקות טיפול בבקשה",
+      "value": 4,
+      "suffix": "",
+      "max": 30,
+      "isPlaceholder": true,
+      "before": 22
+    },
+    {
+      "label": "שיחות למוקד",
+      "value": 12,
+      "suffix": "",
+      "max": 40,
+      "isPlaceholder": true,
+      "before": 31
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "select",
+    "title": "חידוש מרשמים",
+    "items": [
+      {
+        "name": "תרופה קבועה א׳",
+        "note": "נותרו 6 ימים"
+      },
+      {
+        "name": "תרופה קבועה ב׳",
+        "note": "נותרו 9 ימים"
+      },
+      {
+        "name": "תוסף תזונה",
+        "note": "נותרו 21 ימים"
+      }
+    ],
+    "cta": "שליחת בקשה לחידוש",
+    "done": "הבקשה נשלחה",
+    "doneText": "נעדכן כשהמרשם יהיה מוכן"
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 3
+}

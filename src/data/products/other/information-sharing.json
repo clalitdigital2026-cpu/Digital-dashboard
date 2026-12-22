@@ -1,0 +1,68 @@
+{
+  "id": "information-sharing",
+  "categoryId": "other",
+  "title": "שיתוף מידע רפואי",
+  "subtitle": "אתם מחליטים מי רואה",
+  "description": "כל האישורים שנתתם במקום אחד: למי, על מה, ואפשרות לסיים כל אחד בנפרד.",
+  "icon": "consent",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "desktop",
+      "label": "המחשה",
+      "icon": "app",
+      "view": "media",
+      "subtitle": "שליטה בין בתי חולים",
+      "config": {
+        "items": [
+          {
+            "type": "image",
+            "src": "assets/screenshots/sharing-illustration.webp",
+            "caption": "איור: הסכמות לשיתוף מידע בין בתי חולים"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "list",
+      "label": "כל האישורים"
+    },
+    {
+      "icon": "shield",
+      "label": "שליטה מלאה"
+    },
+    {
+      "icon": "lock",
+      "label": "סיום בלחיצה"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/sharing-done.webp",
+        "alt": "הבקשה לסיום השיתוף נשלחה"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "אישורים מיוחדים ואישורים לשיתוף מידע2026.pdf",
+  "sourceSlides": [
+    2,
+    4,
+    11,
+    12
+  ],
+  "order": 1
+}

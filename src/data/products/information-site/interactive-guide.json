@@ -1,0 +1,143 @@
+{
+  "id": "interactive-guide",
+  "categoryId": "information-site",
+  "title": "מדריך בריאות אינטראקטיבי",
+  "subtitle": "ללמוד על הבריאות, צעד אחר צעד",
+  "description": "מדריכים קצרים שמתקדמים בקצב שלכם ומתאימים את התוכן לתשובות שנתתם.",
+  "icon": "guide",
+  "iconAnimation": "pages-turn",
+  "template": "process",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "try",
+      "label": "נסו בעצמכם",
+      "icon": "tap",
+      "view": "phone",
+      "subtitle": "שלוש שאלות, מדריך אחד",
+      "text": "עונים על שלוש שאלות והמדריך מסתדר לפי התשובות.",
+      "config": {
+        "screen": "quiz",
+        "title": "המדריך שלי",
+        "questions": [
+          {
+            "q": "במה תרצו להתמקד?",
+            "options": [
+              "תזונה",
+              "פעילות",
+              "שינה"
+            ]
+          },
+          {
+            "q": "כמה זמן יש לכם ביום?",
+            "options": [
+              "5 דקות",
+              "15 דקות",
+              "חצי שעה"
+            ]
+          },
+          {
+            "q": "איך נוח לכם ללמוד?",
+            "options": [
+              "קריאה",
+              "סרטון",
+              "משימה יומית"
+            ]
+          }
+        ],
+        "results": [
+          "מדריך של שבועיים",
+          "תזכורת יומית קצרה",
+          "סיכום בסוף כל שבוע"
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "נתונים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "לומדים עד הסוף",
+      "text": "כמה מהגולשים מסיימים מדריך שהתחילו. כל המספרים כאן הם נתוני דמה, להמחשת התצוגה בלבד.",
+      "config": {
+        "variant": "ring"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "book",
+      "label": "תוכן קצר"
+    },
+    {
+      "icon": "click",
+      "label": "תרגול פעיל"
+    },
+    {
+      "icon": "badge",
+      "label": "מותאם לכם"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "מסיימים את המדריך",
+      "value": 68,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "חוזרים למדריך נוסף",
+      "value": 41,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    },
+    {
+      "label": "משתפים בן משפחה",
+      "value": 23,
+      "suffix": "%",
+      "max": 100,
+      "isPlaceholder": true
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "variant": "orbit",
+    "steps": [
+      {
+        "icon": "idea",
+        "title": "בוחרים נושא",
+        "text": "תזונה, שינה, תנועה או בריאות הלב"
+      },
+      {
+        "icon": "book",
+        "title": "לומדים",
+        "text": "פרקים קצרים עם איורים"
+      },
+      {
+        "icon": "click",
+        "title": "מתרגלים",
+        "text": "משימה קטנה בסוף כל פרק"
+      },
+      {
+        "icon": "trend",
+        "title": "מתקדמים",
+        "text": "רואים כמה הספקתם ומה הלאה"
+      },
+      {
+        "icon": "badge",
+        "title": "מסכמים",
+        "text": "דף אישי שאפשר לשמור"
+      }
+    ]
+  },
+  "isPlaceholder": true,
+  "sourceSlides": [],
+  "order": 3
+}

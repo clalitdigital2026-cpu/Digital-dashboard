@@ -1,0 +1,79 @@
+{
+  "id": "health-workshops",
+  "categoryId": "family-health",
+  "title": "סדנאות לקידום בריאות",
+  "subtitle": "מוצאים סדנה, נרשמים ומשתתפים",
+  "description": "סדנאות בריאות מהבית, במפגש וירטואלי מאובטח. גם כשאי אפשר להיפגש פנים אל פנים.",
+  "icon": "workshops",
+  "iconAnimation": "loop",
+  "template": "process",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "desktop",
+      "label": "במסך",
+      "icon": "app",
+      "view": "media",
+      "subtitle": "אתר הסדנאות",
+      "config": {
+        "items": [
+          {
+            "type": "image",
+            "src": "assets/screenshots/workshops.webp",
+            "caption": "חיפוש סדנה והרשמה, במסך אחד"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "search",
+      "label": "חיפוש"
+    },
+    {
+      "icon": "pen",
+      "label": "הרשמה"
+    },
+    {
+      "icon": "video",
+      "label": "מפגש וירטואלי"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "variant": "wave",
+    "steps": [
+      {
+        "icon": "search",
+        "title": "חיפוש",
+        "text": "מוצאים סדנה לפי נושא"
+      },
+      {
+        "icon": "pen",
+        "title": "הרשמה",
+        "text": "נרשמים באתר"
+      },
+      {
+        "icon": "video",
+        "title": "מפגש",
+        "text": "משתתפים בווידאו מאובטח"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "סדנאות.pptx",
+  "sourceSlides": [
+    4,
+    5,
+    9,
+    14
+  ],
+  "order": 2
+}

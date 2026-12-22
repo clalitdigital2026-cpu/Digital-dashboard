@@ -1,0 +1,108 @@
+{
+  "id": "hospital-documents",
+  "categoryId": "personal-record",
+  "title": "מסמכים מבתי חולים",
+  "subtitle": "כל המסמכים, מכל בתי החולים",
+  "description": "טפסי הסכמה, אישורים ומסמכי אשפוז במקום אחד, בלי לפנות לבית החולים.",
+  "icon": "receive-doc",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "desktop",
+      "label": "במחשב",
+      "icon": "app",
+      "view": "media",
+      "subtitle": "גם באתר כללית",
+      "config": {
+        "items": [
+          {
+            "type": "image",
+            "src": "assets/screenshots/hospital-docs-desktop.webp",
+            "caption": "חיפוש, סינון והורדה של מסמכים רפואיים"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "הפוטנציאל",
+      "text": "כך נראית ההשפעה הצפויה של השירות.",
+      "config": {
+        "variant": "figures",
+        "note": "תרחיש תכנון ראשוני, לא נתוני שימוש"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "search",
+      "label": "חיפוש וסינון"
+    },
+    {
+      "icon": "file",
+      "label": "הורדה"
+    },
+    {
+      "icon": "send",
+      "label": "שיתוף"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "מסמכים בשנה",
+      "value": 1.5,
+      "suffix": " מיליון",
+      "isPlaceholder": false
+    },
+    {
+      "label": "מטופלים פוטנציאליים",
+      "value": 1,
+      "suffix": " מיליון",
+      "isPlaceholder": false
+    },
+    {
+      "label": "צפיות דיגיטליות",
+      "value": 500000,
+      "suffix": "",
+      "isPlaceholder": false
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/hospital-docs-1.webp",
+        "alt": "סינון מסמכים לפי תאריך, בית חולים וסוג"
+      },
+      {
+        "src": "assets/screenshots/hospital-docs-2.webp",
+        "alt": "רשימת המסמכים מכל בתי החולים"
+      },
+      {
+        "src": "assets/screenshots/hospital-docs-3.webp",
+        "alt": "צפייה במסמך, הורדה ושיתוף"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "הצגת מסמכים מבתי חולים_כללית_IT Awards.pptx",
+  "sourceSlides": [
+    4,
+    5,
+    8,
+    9,
+    10
+  ],
+  "order": 2
+}
