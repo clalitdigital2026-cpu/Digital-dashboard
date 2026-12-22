@@ -1,0 +1,98 @@
+{
+  "id": "landing-zone",
+  "categoryId": "other",
+  "title": "Landing Zone",
+  "subtitle": "מערכות השירות עברו לענן בישראל",
+  "description": "בלילה אחד עברו אפליקציית כללית וכ־20 מערכות שירות מענן באירופה לענן בישראל.",
+  "icon": "landing",
+  "iconAnimation": "loop",
+  "template": "media",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סרטון",
+      "icon": "video"
+    },
+    {
+      "id": "night",
+      "label": "הלילה",
+      "icon": "clock",
+      "view": "process",
+      "subtitle": "לילה אחד, כמעט בלי השבתה",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "database",
+            "title": "העתקה",
+            "text": "פטה־בייטים של נתונים, תשע עד עשר שעות"
+          },
+          {
+            "icon": "globe",
+            "title": "23:00",
+            "text": "מתנתקים מהענן באירופה, בלי דרך חזרה מהירה"
+          },
+          {
+            "icon": "pin",
+            "title": "05:00",
+            "text": "המערכות כבר פועלות מהענן בישראל"
+          },
+          {
+            "icon": "shield",
+            "title": "בבוקר",
+            "text": "הבדיקות הסתיימו, בלי מתקפות סייבר"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "המידע נשאר בישראל",
+      "text": "מידע מזוהה נשמר בארץ ובשליטת כללית. מקור: כלכליסט.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [],
+  "metrics": [
+    {
+      "label": "מערכות שירות עברו, ואיתן אפליקציית כללית",
+      "value": 20,
+      "prefix": "כ־",
+      "suffix": "",
+      "isPlaceholder": false
+    },
+    {
+      "label": "משך המעבר, מ־23:00 עד 05:00",
+      "value": 6,
+      "suffix": " שעות",
+      "isPlaceholder": false
+    },
+    {
+      "label": "מתושבי המדינה מקבלים שירות מהפלטפורמה",
+      "value": 50,
+      "prefix": "כ־",
+      "suffix": "%",
+      "isPlaceholder": false
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "items": [
+      {
+        "type": "video",
+        "src": "assets/videos/landing-zone.mp4",
+        "poster": "assets/screenshots/landing-zone.webp",
+        "caption": "בלילה אחד, מענן באירופה לענן בישראל. לחיצה מפעילה את הסרטון"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "סרטון Mission: Landing Zone; כלכליסט, https://www.calcalist.co.il/local_news/article/rjioar0jme",
+  "order": 2
+}
