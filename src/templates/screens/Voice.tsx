@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ThumbsDown, ThumbsUp } from 'lucide-react';
 import { prefersReducedMotion } from '../../hooks/useMotion';
-import { BotLogo, BotShell, Face, type Person } from './bot-shell';
+import { BotLogo, BotShell, Dots, Notice, PEOPLE, People, Thumbs } from './bot-shell';
 import type { ScreenProps } from './index';
 
 interface Request {
@@ -11,15 +10,6 @@ interface Request {
   actions: string[];
 }
 type Phase = 'idle' | 'ask' | 'listen' | 'review' | 'think' | 'answer';
-
-/** Invented people, drawn instead of the photographs in the original screens. */
-const PEOPLE: Person[] = [
-  { id: 'dana', name: 'דנה', shirt: '#6bb8e8', hair: '#7d4a2d', long: true },
-  { id: 'uri', name: 'אורי', shirt: '#f0c95c', hair: '#2e3d5c', long: false },
-  { id: 'maya', name: 'מאיה', shirt: '#f291cf', hair: '#4b2f25', long: true },
-  { id: 'noam', name: 'נועם', shirt: '#62cfa8', hair: '#a8652f', long: false },
-  { id: 'gal', name: 'גל', shirt: '#9b8cf0', hair: '#59351f', long: false },
-];
 
 /** How long the screen waits before it goes on by itself, in seconds. */
 const WAIT = { idle: 3.6, ask: 2.4, review: 2, think: 1.4, answer: 7 };
@@ -183,22 +173,13 @@ export function Voice({ config }: ScreenProps<{ requests?: Request[] }>) {
       )}
       {(phase === 'idle' || phase === 'ask') && (
         <>
-          <div className="cb-people">
-            {PEOPLE.map((p) => (
-              <button
-                key={p.id}
-                className={p === person ? 'is-on' : ''}
-                aria-pressed={p === person}
-                onClick={() => {
-                  setTouched(true);
-                  setPerson(p);
-                }}
-              >
-                <Face person={p} />
-                {p.name}
-              </button>
-            ))}
-          </div>
+          <People
+            value={person}
+            onPick={(p) => {
+              setTouched(true);
+              setPerson(p);
+            }}
+          />
           <p>
             אני העוזר המהיר של כללית ואני מבוסס AI.
             <br />
@@ -206,10 +187,7 @@ export function Voice({ config }: ScreenProps<{ requests?: Request[] }>) {
             <br />
             אני עדיין חדש ומתאמן המון, אבל משתפר כל הזמן.
           </p>
-          <p>
-            <b>לתשומת ליבך:</b> אני לא מיועד למענה בנושאים אישיים ורפואיים ולכן חשוב לא לכתוב לי פרטים מזהים (כמו תעודת זהות).
-          </p>
-          <p className="cb-link">אלו הם תנאי השימוש שלי.</p>
+          <Notice />
           <p className="cb-how">אז איך אוכל לעזור ל{person.name}?</p>
         </>
       )}
@@ -217,11 +195,7 @@ export function Voice({ config }: ScreenProps<{ requests?: Request[] }>) {
         <>
           <p className="cb-bubble">{now.say}</p>
           {phase === 'think' ? (
-            <div className="cb-dots" aria-label="מחפש תשובה">
-              <i />
-              <i />
-              <i />
-            </div>
+            <Dots />
           ) : (
             <div className="cb-reply">
               <p>{now.answer}</p>
@@ -239,21 +213,13 @@ export function Voice({ config }: ScreenProps<{ requests?: Request[] }>) {
                   </button>
                 ))}
               </div>
-              <div className="cb-thumbs">
-                {[ThumbsUp, ThumbsDown].map((Icon, i) => (
-                  <button
-                    key={i}
-                    className={thanks === i ? 'is-on' : ''}
-                    aria-label={i ? 'התשובה לא עזרה' : 'התשובה עזרה'}
-                    onClick={() => {
-                      setTouched(true);
-                      setThanks(i);
-                    }}
-                  >
-                    <Icon size={17} strokeWidth={1.5} />
-                  </button>
-                ))}
-              </div>
+              <Thumbs
+                value={thanks}
+                onPick={(i) => {
+                  setTouched(true);
+                  setThanks(i);
+                }}
+              />
             </div>
           )}
         </>

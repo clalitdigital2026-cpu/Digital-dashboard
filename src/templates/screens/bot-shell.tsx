@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from 'react';
-import { ChevronRight, Menu, X } from 'lucide-react';
+import { ChevronRight, Menu, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 
 /**
  * The bot as it looks in the Clalit app, redrawn from the product's own screens: the sheet, the field at the
@@ -13,6 +13,15 @@ export interface Person {
   hair: string;
   long: boolean;
 }
+
+/** Invented people, drawn instead of the photographs in the original screens. */
+export const PEOPLE: Person[] = [
+  { id: 'dana', name: 'דנה', shirt: '#6bb8e8', hair: '#7d4a2d', long: true },
+  { id: 'uri', name: 'אורי', shirt: '#f0c95c', hair: '#2e3d5c', long: false },
+  { id: 'maya', name: 'מאיה', shirt: '#f291cf', hair: '#4b2f25', long: true },
+  { id: 'noam', name: 'נועם', shirt: '#62cfa8', hair: '#a8652f', long: false },
+  { id: 'gal', name: 'גל', shirt: '#9b8cf0', hair: '#59351f', long: false },
+];
 
 export const Face = ({ person }: { person: Person }) => (
   <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -62,6 +71,44 @@ const Globe = () => (
   </svg>
 );
 
+export const People = ({ value, onPick }: { value: Person; onPick: (p: Person) => void }) => (
+  <div className="cb-people">
+    {PEOPLE.map((p) => (
+      <button key={p.id} className={p === value ? 'is-on' : ''} aria-pressed={p === value} onClick={() => onPick(p)}>
+        <Face person={p} />
+        {p.name}
+      </button>
+    ))}
+  </div>
+);
+
+export const Notice = () => (
+  <>
+    <p>
+      <b>לתשומת ליבך:</b> אני לא מיועד למענה בנושאים אישיים ורפואיים ולכן חשוב לא לכתוב לי פרטים מזהים (כמו תעודת זהות).
+    </p>
+    <p className="cb-link">אלו הם תנאי השימוש שלי.</p>
+  </>
+);
+
+export const Dots = () => (
+  <div className="cb-dots" aria-label="מחפש תשובה">
+    <i />
+    <i />
+    <i />
+  </div>
+);
+
+export const Thumbs = ({ value, onPick }: { value: number; onPick: (i: number) => void }) => (
+  <div className="cb-thumbs">
+    {[ThumbsUp, ThumbsDown].map((Icon, i) => (
+      <button key={i} className={value === i ? 'is-on' : ''} aria-label={i ? 'התשובה לא עזרה' : 'התשובה עזרה'} onClick={() => onPick(i)}>
+        <Icon size={17} strokeWidth={1.5} />
+      </button>
+    ))}
+  </div>
+);
+
 interface ShellProps {
   owner: Person;
   children: ReactNode;
@@ -72,11 +119,14 @@ interface ShellProps {
   clock?: string;
   overlay?: ReactNode;
   onClose: () => void;
-  onMic: () => void;
+  /** Without it the field has no microphone, as in the typed bot. */
+  onMic?: () => void;
+  /** The visitor tapped the empty field. */
+  onField?: () => void;
   onSend: () => void;
 }
 
-export function BotShell({ owner, children, list, text, recording = false, clock, overlay, onClose, onMic, onSend }: ShellProps) {
+export function BotShell({ owner, children, list, text, recording = false, clock, overlay, onClose, onMic, onField, onSend }: ShellProps) {
   return (
     <div className="cb">
       <div className="cb-behind" aria-hidden="true">
@@ -106,12 +156,14 @@ export function BotShell({ owner, children, list, text, recording = false, clock
         )}
         <div className="cb-foot">
           <div className="cb-field">
-            <p className={recording ? 'is-live' : ''}>
+            <p className={recording ? 'is-live' : ''} onClick={onField}>
               <span>{text}</span>
             </p>
-            <button className={recording ? 'cb-stop' : 'cb-mic'} onClick={onMic} aria-label={recording ? 'סיום ההקלטה' : 'הקלטה'}>
-              {recording ? <i /> : <MicIcon />}
-            </button>
+            {onMic && (
+              <button className={recording ? 'cb-stop' : 'cb-mic'} onClick={onMic} aria-label={recording ? 'סיום ההקלטה' : 'הקלטה'}>
+                {recording ? <i /> : <MicIcon />}
+              </button>
+            )}
             <button className="cb-send" onClick={onSend} disabled={recording} aria-label="שליחה">
               <SearchIcon />
             </button>

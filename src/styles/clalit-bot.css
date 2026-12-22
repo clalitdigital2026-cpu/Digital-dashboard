@@ -73,3 +73,20 @@
 .cb-permit div { display: flex; gap: 19px; margin: 25px 39px 0; }
 .cb-permit div button { flex: 1; height: 41px; border-radius: 21px; border: 1.3px solid #17a1ba; color: #061c3f; }
 .cb-permit .is-main { color: #fff !important; background: #17a1ba; }
+/* The typed bot: buttons that count what waits, and the actions they open. */
+.cb-hint { color: #a3abba; }
+.cb-pills sup { position: absolute; top: -9px; left: -3px; width: 18px; height: 18px; border-radius: 50%; text-align: center; font-size: 12px; line-height: 18px; color: #fff; background: #17a1ba; }
+.cb-pills.has-counts { margin: 0 -5px; gap: 16px 13px; padding-top: 8px; animation: rise-in 0.35s; }
+.cb-pills.has-counts button { padding: 0 26px; }
+.cb-next { margin: 36px -5px 0; padding-bottom: 14px; animation: rise-in 0.35s; }
+.cb-reply .cb-next { margin: 26px 0 0; padding: 0; }
+.cb-next p { margin-bottom: 10px !important; }
+.cb-actions { display: flex; flex-wrap: wrap; gap: 12px 13px; }
+.cb-actions button { position: relative; height: 35px; padding: 0 16px; border-radius: 18px; color: #fff; background: #17a1ba; box-shadow: 0 5px 12px rgba(60, 80, 130, 0.16); white-space: nowrap; }
+.cb-actions button::after { content: ''; position: absolute; inset: -6px; }
+/* On this screen the text starts closer to the edge than in the voice one. */
+.cb-list:has(.has-counts) { padding-right: 23px; }
+.cb-list:has(.has-counts) h3 { margin: 0 -4px 0 -10px; }
+.cb-list:has(.has-counts) > p { padding-left: 12px; }
+.cb-list:has(.has-counts) .cb-people { margin-right: -32px; }
+.cb-list:has(.has-counts) :is(.cb-pills, .cb-next) { margin-right: 0; }
