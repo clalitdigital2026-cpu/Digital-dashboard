@@ -73,6 +73,8 @@ export interface Settings {
   attractSeconds: number;
   attractRotateSeconds: number;
   quality: 'auto' | 'high' | 'low';
+  /** Sample products stay in their files and only show when this is on. */
+  showPlaceholders: boolean;
 }
 
 /** x, y, r of the circle and the point its stream passes through, on a 1920x1080 frame. */

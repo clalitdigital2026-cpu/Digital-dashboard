@@ -3,6 +3,7 @@ import type { Product } from '../../data/types';
 import { Booking } from './Booking';
 import { Chat } from './Chat';
 import { Access, Call, Consent, CustomMedia } from './Special';
+import { Shots } from './Shots';
 import { Alerts, Document, Family, Quiz, Results, Select, Timeline } from './Lists';
 
 export interface ScreenProps<C = Record<string, unknown>> {
@@ -27,6 +28,7 @@ const screens: Record<string, ComponentType<ScreenProps<any>>> = {
   consent: Consent,
   access: Access,
   media: CustomMedia,
+  shots: Shots,
 };
 
 export function PhoneScreen(props: ScreenProps) {

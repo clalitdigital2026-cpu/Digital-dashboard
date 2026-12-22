@@ -134,7 +134,7 @@ export function MediaView({ product, config }: TemplateProps) {
         {item.type === 'video' && item.src ? (
           <Video item={item} />
         ) : item.type === 'image' && item.src ? (
-          <img src={asset(item.src)} alt={item.caption ?? product.title} draggable={false} />
+          <img className="is-shot" src={asset(item.src)} alt={item.caption ?? product.title} draggable={false} />
         ) : (
           <Reel product={product} />
         )}

@@ -941,3 +941,55 @@
   width: 170px;
   height: 170px;
 }
+
+/* ---------------------------------------------------------------- real screenshots */
+.shots {
+  position: relative;
+  height: 100%;
+  padding-top: 72px;
+  background: #fff;
+}
+.shots-view {
+  height: 100%;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  cursor: pointer;
+  animation: shot-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.shots-view::-webkit-scrollbar {
+  display: none;
+}
+.shots-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@keyframes shot-in { from { opacity: 0; transform: translateX(-34px); } }
+.shots-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 0 10px;
+  border-radius: 99px;
+  background: rgba(8, 24, 74, 0.82);
+}
+.shots-dots button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.shots-dots button::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: width 0.3s, background 0.3s;
+}
+.shots-dots .is-on::before {
+  width: 26px;
+  background: #ff4fc6;
+}

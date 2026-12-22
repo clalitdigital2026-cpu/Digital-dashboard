@@ -128,6 +128,7 @@ const box = (w: number, h: number, d: number, x = 0, y = 0, z = 0) => new THREE.
 
 export class CityScene {
   private stage: Stage3D;
+  private framed = false;
   private mover = { az: Math.PI / 4, el: 0.6, dist: 200, tx: 6, ty: 0, tz: -10, shift: 0, lift: 0 };
   private aim = { x: 0, y: 0 };
   private look = { x: 0, y: 0 };
@@ -659,7 +660,11 @@ export class CityScene {
 
   /** The scene sits left of centre while text is on the right, and in the middle for the demo. */
   setComposition(split: boolean): void {
-    gsap.to(this.mover, { dist: split ? 246 : 190, shift: split ? 0.155 : 0.008, lift: split ? -0.015 : -0.036, duration: this.calm ? 0.01 : 1.2, ease: 'power3.inOut', onUpdate: () => this.applyShift() });
+    // The first framing is immediate, so the buildings never slide out from under the text.
+    const seconds = this.calm || !this.framed ? 0 : 1.2;
+    this.framed = true;
+    gsap.to(this.mover, { dist: split ? 262 : 190, shift: split ? 0.12 : 0.008, lift: split ? -0.015 : -0.036, duration: seconds, ease: 'power3.inOut', onUpdate: () => this.applyShift() });
+    this.applyShift();
   }
 
   private applyShift(): void {

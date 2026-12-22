@@ -1,0 +1,84 @@
+{
+  "id": "multilingual-chat",
+  "categoryId": "ai",
+  "title": "צ׳אט ב־5 שפות",
+  "subtitle": "שואלים בשפה שלכם",
+  "description": "עברית, ערבית, רוסית, צרפתית ואנגלית, באתר ובאפליקציה.",
+  "icon": "languages",
+  "iconAnimation": "loop",
+  "template": "ai",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "screens",
+      "label": "במסך",
+      "icon": "smartphone",
+      "view": "phone",
+      "subtitle": "אותה שאלה, בכל שפה",
+      "text": "הצ׳אט מאתר סיכום ביקור ומבין את ההקשר, בעברית ובאנגלית.",
+      "config": {
+        "screen": "shots",
+        "shots": [
+          {
+            "src": "assets/screenshots/languages-he.webp",
+            "alt": "שיחה בעברית"
+          },
+          {
+            "src": "assets/screenshots/languages-en.webp",
+            "alt": "שיחה באנגלית"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "languages",
+      "label": "5 שפות"
+    },
+    {
+      "icon": "smartphone",
+      "label": "אתר ואפליקציה"
+    },
+    {
+      "icon": "file",
+      "label": "סיכומי ביקור"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "shape": "sphere",
+    "sources": [
+      {
+        "icon": "languages",
+        "label": "العربية"
+      },
+      {
+        "icon": "languages",
+        "label": "Русский"
+      },
+      {
+        "icon": "languages",
+        "label": "Français"
+      },
+      {
+        "icon": "languages",
+        "label": "English"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "proposal_languagechatbot_Itawawrds.pptx",
+  "sourceSlides": [
+    4,
+    8,
+    9
+  ],
+  "order": 2
+}

@@ -1,0 +1,143 @@
+{
+  "id": "online-pharmacy",
+  "categoryId": "whatsapp",
+  "title": "בית מרקחת אונליין",
+  "subtitle": "גם אחרי ההזמנה, כללית כאן",
+  "description": "שאלה על ההזמנה? פותחים וואטסאפ ומקבלים סטטוס, שינוי או ייעוץ.",
+  "icon": "pills",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "אפשרויות",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "מה אפשר לעשות בוואטסאפ",
+      "config": {
+        "variant": "orbit",
+        "steps": [
+          {
+            "icon": "search",
+            "title": "סטטוס",
+            "text": "מבררים איפה ההזמנה"
+          },
+          {
+            "icon": "pin",
+            "title": "כתובת",
+            "text": "מעדכנים את כתובת המשלוח"
+          },
+          {
+            "icon": "pen",
+            "title": "תכולה",
+            "text": "משנים את ההזמנה או מבטלים"
+          },
+          {
+            "icon": "delivery",
+            "title": "קבלה",
+            "text": "שירות אחרי שהמשלוח הגיע"
+          },
+          {
+            "icon": "pill",
+            "title": "רוקח",
+            "text": "מתייעצים עם רוקח או רוקחת"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desktop",
+      "label": "במחשב",
+      "icon": "app",
+      "view": "media",
+      "subtitle": "המעקב באתר",
+      "config": {
+        "items": [
+          {
+            "type": "image",
+            "src": "assets/screenshots/pharmacy-orders.webp",
+            "caption": "כל ההזמנות והסטטוס שלהן במסך אחד"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "שימוש בחודש",
+      "text": "כניסות לבית המרקחת אונליין.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "delivery",
+      "label": "מעקב משלוח"
+    },
+    {
+      "icon": "pen",
+      "label": "שינוי הזמנה"
+    },
+    {
+      "icon": "pill",
+      "label": "ייעוץ רוקח"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "כניסות בחודש",
+      "value": 60000,
+      "suffix": "",
+      "isPlaceholder": false,
+      "prefix": "כ־"
+    },
+    {
+      "label": "כניסות לסטטוס הזמנות",
+      "value": 3200,
+      "suffix": "",
+      "isPlaceholder": false,
+      "prefix": "כ־"
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "chat",
+    "theme": "whatsapp",
+    "name": "בית מרקחת אונליין",
+    "script": [
+      {
+        "from": "bot",
+        "text": "איך אפשר לעזור?"
+      },
+      {
+        "from": "user",
+        "options": [
+          "בירור סטטוס הזמנה"
+        ]
+      },
+      {
+        "from": "bot",
+        "text": "אני בודקת את סטטוס ההזמנה. אעדכן אותך בשעתיים הקרובות, במסגרת שעות הפעילות."
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "בוט שירות לאחר הזמנה בחנות של כללית באונליין1.2.pptx",
+  "sourceSlides": [
+    5,
+    7,
+    8,
+    14
+  ],
+  "order": 1
+}

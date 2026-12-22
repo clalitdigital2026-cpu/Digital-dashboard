@@ -7,7 +7,11 @@ const files = import.meta.glob<Product>('./products/*/*.json', { eager: true, im
 
 export const categories: Category[] = [...categoriesJson].sort((a, b) => a.order - b.order);
 
-export const products: Product[] = Object.values(files).sort((a, b) => a.order - b.order);
+export const defaultSettings = settingsJson as Settings;
+
+export const products: Product[] = Object.values(files)
+  .filter((p) => defaultSettings.showPlaceholders || !p.isPlaceholder)
+  .sort((a, b) => a.order - b.order);
 
 const byCategory = new Map(
   categories.map((c) => [c.id, products.filter((p) => p.categoryId === c.id)]),
@@ -33,7 +37,6 @@ export function layoutFor(category: Category): Slot[] {
 export const MAX_PER_CATEGORY = byCount.length - 1;
 
 const STORAGE_KEY = 'digitech27.settings';
-export const defaultSettings = settingsJson as Settings;
 
 export function loadSettings(): Settings {
   let saved: Partial<Settings> = {};

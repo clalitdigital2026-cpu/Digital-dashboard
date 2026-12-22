@@ -410,6 +410,9 @@
 .media-frame video {
   object-fit: contain;
 }
+.media-frame .is-shot {
+  background: #fff;
+}
 .media-missing {
   position: absolute;
   inset: 0;
@@ -528,8 +531,8 @@ button:hover > .play {
   mask-image: radial-gradient(47% 50% at 50% 57%, #000 56%, transparent 100%);
 }
 .city.is-split canvas {
-  -webkit-mask-image: radial-gradient(31% 45% at 35% 53%, #000 46%, transparent 94%);
-  mask-image: radial-gradient(31% 45% at 35% 53%, #000 46%, transparent 94%);
+  -webkit-mask-image: radial-gradient(35% 45% at 36% 53%, #000 58%, transparent 94%);
+  mask-image: radial-gradient(35% 45% at 36% 53%, #000 58%, transparent 94%);
 }
 .city canvas:active {
   cursor: grabbing;
@@ -828,4 +831,50 @@ button:hover > .play {
   margin-top: 16px;
   font-size: 21px;
   color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- verified figures */
+.data-figures {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.data-figures li {
+  position: relative;
+  padding-right: 40px;
+  font-size: 30px;
+  line-height: 1.25;
+  color: #dbe6fb;
+}
+.data-figures li::before {
+  content: '';
+  position: absolute;
+  inset: 8px 0 8px auto;
+  width: 8px;
+  border-radius: 8px;
+  background: linear-gradient(#ff9ae5, #ff28b8);
+  box-shadow: 0 0 22px rgba(255, 40, 184, 0.75);
+}
+.data-figures b {
+  display: block;
+  color: #fff;
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.data-figures li:first-child b {
+  font-size: 122px;
+}
+.data-figures b small {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.data-note {
+  font-size: 23px;
+  color: #cfdbf5;
+  text-align: center;
 }

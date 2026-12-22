@@ -365,6 +365,56 @@ export const productIcons: Record<string, ReactNode> = {
       <circle className="m k-sonar" cx="78" cy="50" r="6" />
     </>
   ),
+  offline: (
+    <>
+      <path className="w" d="M20 74a16 16 0 0 1 2-32 25 25 0 0 1 48-4 18 18 0 0 1 10 34" />
+      <path className="w" opacity=".5" d="M16 18l66 66" />
+      <rect className="nf" x="34" y="50" width="34" height="42" rx="8" />
+      <rect className="w" x="36" y="50" width="30" height="40" rx="7" />
+      {heart(51, 69, 0.9)}
+    </>
+  ),
+  languages: (
+    <>
+      <path className="w" d="M14 14h40a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H32L20 61V50h-6a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" />
+      <path className="w" d="M24 41l10-21 10 21M28 34h12" />
+      <path className="m k-pop" d="M52 44h34a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-4v11L70 80H52a8 8 0 0 1-8-8V52a8 8 0 0 1 8-8Z" />
+      {typing(69, 62, 11, 3.6, 'nf')}
+    </>
+  ),
+  refund: (
+    <>
+      <path className="w" d="M20 8h44v66l-7.3-6-7.3 6-7.4-6-7.3 6-7.4-6-7.3 6Z" />
+      <path className="ms k-draw" pathLength={1} d="M30 24h24" />
+      <path className="ms k-draw" style={v({ i: 2 })} pathLength={1} d="M30 37h16" />
+      <circle className="m k-pop" cx="70" cy="70" r="21" />
+      <path className="ns" d="M62 78V63h6a5 5 0 0 1 5 5v5M78 62v15h-6a5 5 0 0 1-5-5v-5" />
+    </>
+  ),
+  workshops: (
+    <>
+      <rect className="w" x="10" y="14" width="80" height="52" rx="9" />
+      <circle className="m k-beat" cx="50" cy="33" r="8" />
+      <path className="ms" d="M35 54c2-13 28-13 30 0" />
+      {[22, 50, 78].map((x, i) => (
+        <g key={x} className="k-glow" style={v({ i: i * 2 })}>
+          <circle className="w" cx={x} cy="78" r="5.5" />
+          <path className="w" d={`M${x - 10} 95c1-10 19-10 20 0`} />
+        </g>
+      ))}
+    </>
+  ),
+  equipment: (
+    <>
+      <circle className="w" cx="40" cy="66" r="24" />
+      <circle className="m k-beat" cx="40" cy="66" r="6" />
+      <g className="k-spin" style={{ transformOrigin: '40px 66px', transformBox: 'view-box' }}>
+        <path className="ms" d="M40 46v11M40 75v11M20 66h11M49 66h11" />
+      </g>
+      <path className="w" d="M28 10h8l6 32h30l8 34h9M40 28h24" />
+      <circle className="w" cx="78" cy="85" r="7" />
+    </>
+  ),
 };
 
 export function ProductIcon({ name, delay = 0, className = '' }: { name: string; delay?: number; className?: string }) {

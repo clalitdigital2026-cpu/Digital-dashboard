@@ -4,7 +4,7 @@ import type { Metric } from '../data/types';
 import { prefersReducedMotion } from '../hooks/useMotion';
 import type { TemplateProps } from './index';
 
-type Variant = 'ring' | 'bars' | 'compare' | 'trend';
+type Variant = 'figures' | 'ring' | 'bars' | 'compare' | 'trend';
 
 /** Counts up once when it appears. */
 function CountUp({ value }: { value: number }) {
@@ -13,7 +13,7 @@ function CountUp({ value }: { value: number }) {
   useLayoutEffect(() => {
     const o = { v: 0 };
     const show = () => {
-      if (ref.current) ref.current.textContent = o.v.toFixed(digits);
+      if (ref.current) ref.current.textContent = o.v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
     };
     show();
     const t = gsap.to(o, { v: value, duration: prefersReducedMotion() ? 0.01 : 1.5, ease: 'power3.out', delay: 0.25, onUpdate: show });
@@ -53,6 +53,22 @@ function Side({ metrics }: { metrics: Metric[] }) {
         </div>
       ))}
     </div>
+  );
+}
+
+/** Plain large numbers, for facts that have no scale to be drawn against. */
+function Figures({ metrics }: { metrics: Metric[] }) {
+  return (
+    <ul className="data-figures">
+      {metrics.slice(0, 3).map((m) => (
+        <li key={m.label}>
+          <b>
+            <Value m={m} />
+          </b>
+          {m.label}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -202,7 +218,7 @@ function Trend({ metrics }: { metrics: Metric[] }) {
   );
 }
 
-const variants = { ring: Ring, bars: Bars, compare: Compare, trend: Trend };
+const variants = { figures: Figures, ring: Ring, bars: Bars, compare: Compare, trend: Trend };
 
 /** Template D. Any metric that is not final carries the sample-data badge. */
 export function DataView({ product, config }: TemplateProps) {
@@ -213,6 +229,7 @@ export function DataView({ product, config }: TemplateProps) {
     <div className={`data data--${variant}`}>
       <div className="data-light" />
       <View metrics={product.metrics} />
+      {typeof config.note === 'string' && <p className="data-note">{config.note}</p>}
       {product.metrics.some((m) => m.isPlaceholder) && <span className="sample-badge">נתוני דמה</span>}
     </div>
   );

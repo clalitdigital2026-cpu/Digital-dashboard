@@ -1,6 +1,27 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+
+const MIME: Record<string, string> = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
+
+const dataUri = (path: string): string => {
+  const file = join(import.meta.dirname, 'public', path);
+  return existsSync(file) ? `data:${MIME[extname(path)]};base64,${readFileSync(file).toString('base64')}` : path;
+};
+
+/** Puts the logo and the screenshots inside the kiosk page, so that one file is really all it takes. */
+const inlinePictures = (): Plugin => ({
+  name: 'inline-pictures',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!/\/src\/.+\.(json|tsx)$/.test(id)) return;
+    return code.replace(/(["'])(assets\/[\w/-]+\.(?:webp|png|jpe?g))\1/g, (_, quote: string, path: string) => quote + dataUri(path) + quote);
+  },
+  transformIndexHtml: (html) =>
+    html.replace(/\s*<link rel="preload" as="image"[^>]*>/, '').replace(/\.\/(assets\/logos\/[\w-]+\.webp)/g, (_, path: string) => dataUri(path)),
+});
 
 // `vite build`               -> dist/   static site, relative paths (works on GitHub Pages)
 // `vite build --mode kiosk`  -> kiosk/  one index.html that opens with a double click, no server
@@ -8,7 +29,7 @@ export default defineConfig(({ mode }) => {
   const kiosk = mode === 'kiosk';
   return {
     base: './',
-    plugins: [react(), ...(kiosk ? [viteSingleFile()] : [])],
+    plugins: [react(), ...(kiosk ? [inlinePictures(), viteSingleFile()] : [])],
     build: {
       outDir: kiosk ? 'kiosk' : 'dist',
       emptyOutDir: true,

@@ -1,0 +1,86 @@
+{
+  "id": "committee-request",
+  "categoryId": "other",
+  "title": "בקשה להפסקת היריון",
+  "subtitle": "ברגישות ובדיסקרטיות",
+  "description": "פנייה מקוונת לוועדה, בלי להגיע לבית החולים בשלב הראשון. המידע נשמר בסודיות.",
+  "icon": "summary",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "בקצב שלך, מכל מכשיר",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "lock",
+            "title": "כניסה",
+            "text": "הזדהות מאובטחת בכללית אונליין"
+          },
+          {
+            "icon": "info",
+            "title": "הכנה",
+            "text": "הנחיות ברורות על המסמכים"
+          },
+          {
+            "icon": "file",
+            "title": "בקשה",
+            "text": "ממלאים פרטים ומצרפים קבצים"
+          },
+          {
+            "icon": "care",
+            "title": "ליווי",
+            "text": "רק צוות הוועדה נחשף למידע"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "lock",
+      "label": "סודיות"
+    },
+    {
+      "icon": "care",
+      "label": "ליווי רגיש"
+    },
+    {
+      "icon": "languages",
+      "label": "עברית וערבית"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/committee-request.webp",
+        "alt": "מידע והנחיות לפני הגשת הבקשה"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "בקשה להפסקת הריון.pdf",
+  "sourceSlides": [
+    2,
+    3,
+    4,
+    7,
+    8,
+    9
+  ],
+  "order": 2
+}

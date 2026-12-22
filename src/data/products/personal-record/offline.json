@@ -1,0 +1,136 @@
+{
+  "id": "offline",
+  "categoryId": "personal-record",
+  "title": "כללית אוף-ליין",
+  "subtitle": "התיק הרפואי איתכם, גם בלי רשת",
+  "description": "מסך אחד מרכז את כל מה שאפשר לעשות בלי חיבור: בחירום, בתקלה או בחו״ל.",
+  "icon": "offline",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "screens",
+      "label": "במסך",
+      "icon": "smartphone",
+      "view": "phone",
+      "subtitle": "גם כשאין חיבור לכללית",
+      "text": "וואטסאפ, שירותים קרובים ופעולות נוספות נשארים זמינים.",
+      "config": {
+        "screen": "shots",
+        "shots": [
+          {
+            "src": "assets/screenshots/offline-start.webp",
+            "alt": "מסך הכניסה והשירותים הזמינים"
+          },
+          {
+            "src": "assets/screenshots/offline-2.webp",
+            "alt": "מעבר לשירות בוואטסאפ"
+          },
+          {
+            "src": "assets/screenshots/offline-3.webp",
+            "alt": "איתור שירותי כללית לפי מיקום"
+          }
+        ]
+      }
+    },
+    {
+      "id": "how",
+      "label": "הרשמה",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "שומרים פעם אחת מראש",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "fingerprint",
+            "title": "זיהוי",
+            "text": "כניסה עם זיהוי ביומטרי"
+          },
+          {
+            "icon": "check",
+            "title": "אישור",
+            "text": "מאשרים את תנאי השירות"
+          },
+          {
+            "icon": "lock",
+            "title": "שמירה",
+            "text": "התיק נשמר מוצפן במכשיר"
+          },
+          {
+            "icon": "family",
+            "title": "צפייה",
+            "text": "תיק נפרד לכל בן משפחה"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "נולד בחירום, משמש בשגרה",
+      "text": "השירות פותח ועלה לאוויר בזמן המלחמה.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "lock",
+      "label": "שמירה מוצפנת"
+    },
+    {
+      "icon": "family",
+      "label": "לכל המשפחה"
+    },
+    {
+      "icon": "globe",
+      "label": "גם בחו״ל"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "משתמשים באפליקציית כללית",
+      "value": 1,
+      "suffix": " מיליון",
+      "isPlaceholder": false,
+      "prefix": "מעל "
+    },
+    {
+      "label": "שמירות של התיק הרפואי",
+      "value": 200000,
+      "suffix": "",
+      "isPlaceholder": false,
+      "prefix": "מעל "
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/offline-1.webp",
+        "alt": "מסך הפעולות הזמינות ללא אינטרנט"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "כללית אוף-ליין.pptx",
+  "sourceSlides": [
+    5,
+    8,
+    11,
+    12,
+    13
+  ],
+  "order": 3
+}

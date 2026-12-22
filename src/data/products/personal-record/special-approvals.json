@@ -1,0 +1,114 @@
+{
+  "id": "special-approvals",
+  "categoryId": "personal-record",
+  "title": "אישורים מיוחדים",
+  "subtitle": "מבקשים, עוקבים ומחדשים",
+  "description": "אישורים לתרופות ולשירותים, עם סטטוס ברור והסבר להחלטה, לכל בני המשפחה.",
+  "icon": "rights",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "הכול מהאתר או מהאפליקציה",
+      "config": {
+        "variant": "arc",
+        "steps": [
+          {
+            "icon": "send",
+            "title": "בקשה",
+            "text": "לתרופה, לשירות או לטופס 17"
+          },
+          {
+            "icon": "clock",
+            "title": "מעקב",
+            "text": "רואים את הסטטוס בכל רגע"
+          },
+          {
+            "icon": "chat",
+            "title": "התכתבות",
+            "text": "משלימים מידע מול הגורם המטפל"
+          },
+          {
+            "icon": "bell",
+            "title": "החלטה",
+            "text": "מקבלים התראה והסבר"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "היקף הבקשות בשנה",
+      "text": "בקשות לאישורים בכל הערוצים.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "clock",
+      "label": "סטטוס"
+    },
+    {
+      "icon": "chat",
+      "label": "התכתבות"
+    },
+    {
+      "icon": "bell",
+      "label": "התראות"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "בקשות לאישורי שירותים",
+      "value": 3,
+      "suffix": " מיליון",
+      "isPlaceholder": false,
+      "prefix": "מעל "
+    },
+    {
+      "label": "בקשות לאישורי תרופות",
+      "value": 1,
+      "suffix": " מיליון",
+      "isPlaceholder": false,
+      "prefix": "כ־"
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/approvals-1.webp",
+        "alt": "חיפוש אישורי תרופות"
+      },
+      {
+        "src": "assets/screenshots/approvals-2.webp",
+        "alt": "מרשמים, חידוש ובקשת אישור"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "אישורים מיוחדים ואישורים לשיתוף מידע2026.pdf",
+  "sourceSlides": [
+    4,
+    8,
+    9,
+    10
+  ],
+  "order": 4
+}

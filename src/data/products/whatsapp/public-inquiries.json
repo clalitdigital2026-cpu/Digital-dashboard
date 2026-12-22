@@ -1,0 +1,130 @@
+{
+  "id": "public-inquiries",
+  "categoryId": "whatsapp",
+  "title": "פניות ציבור",
+  "subtitle": "שולחים פנייה ועוקבים",
+  "description": "פנייה מהאתר, מהאפליקציה או מהוואטסאפ, עם מעקב וסטטוס עד לתשובה.",
+  "icon": "clinic-chat",
+  "iconAnimation": "loop",
+  "template": "phone",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "desktop",
+      "label": "במחשב",
+      "icon": "app",
+      "view": "media",
+      "subtitle": "עוזרים עוד לפני הפנייה",
+      "config": {
+        "items": [
+          {
+            "type": "image",
+            "src": "assets/screenshots/inquiries-help.webp",
+            "caption": "הפניה לשירות המתאים, לפני שממלאים טופס"
+          }
+        ]
+      }
+    },
+    {
+      "id": "how",
+      "label": "איך זה עובד?",
+      "icon": "flow",
+      "view": "process",
+      "subtitle": "תהליך אחד מכל הערוצים",
+      "config": {
+        "variant": "wave",
+        "steps": [
+          {
+            "icon": "send",
+            "title": "פנייה",
+            "text": "מהערוץ שנוח ללקוח"
+          },
+          {
+            "icon": "brain",
+            "title": "תובנות",
+            "text": "AI מסכם ומציע לנציג"
+          },
+          {
+            "icon": "user",
+            "title": "מענה",
+            "text": "הנציג בודק ומשיב"
+          },
+          {
+            "icon": "clock",
+            "title": "מעקב",
+            "text": "הלקוח רואה סטטוס והיסטוריה"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "הלקוחות כבר שם",
+      "text": "ערוץ הפנייה באונליין, ינואר עד אוקטובר 2026.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "chats",
+      "label": "כל הערוצים"
+    },
+    {
+      "icon": "clock",
+      "label": "סטטוס"
+    },
+    {
+      "icon": "sparkles",
+      "label": "AI לנציג"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "כניסות לשירות",
+      "value": 32794,
+      "suffix": "",
+      "isPlaceholder": false
+    },
+    {
+      "label": "צפיות בהיסטוריית פניות, ממוצע חודשי",
+      "value": 2500,
+      "suffix": "",
+      "isPlaceholder": false
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "screen": "shots",
+    "shots": [
+      {
+        "src": "assets/screenshots/inquiries-chat.webp",
+        "alt": "פתיחת פנייה דרך הצ׳אט"
+      },
+      {
+        "src": "assets/screenshots/inquiries-form.webp",
+        "alt": "טופס הפנייה"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "פניית ציבור דיגיטלית המשלבת LLM.pptx",
+  "sourceSlides": [
+    4,
+    5,
+    6,
+    10,
+    11,
+    12
+  ],
+  "order": 2
+}

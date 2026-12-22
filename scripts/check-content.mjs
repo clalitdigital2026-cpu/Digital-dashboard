@@ -10,6 +10,8 @@ const fail = (where, what) => problems.push(`${where}: ${what}`);
 
 const categories = read('src/data/categories.json');
 const layouts = read('src/data/layouts.json');
+const { showPlaceholders } = read('src/data/settings.json');
+const shown = (p) => showPlaceholders || !p.isPlaceholder;
 const keysOf = (file, pattern) => new Set([...readFileSync(join(root, file), 'utf8').matchAll(pattern)].map((m) => m[1]));
 const productIcons = keysOf('src/icons/products.tsx', /^ {2}'?([\w-]+)'?: \($/gm);
 const categoryIcons = keysOf('src/icons/categories.tsx', /^ {2}'?([\w-]+)'?: \($/gm);
@@ -25,12 +27,13 @@ for (const category of categories) {
   if (!categoryIcons.has(category.icon)) fail(category.id, `unknown category icon "${category.icon}"`);
   const dir = `src/data/products/${category.id}`;
   const files = existsSync(join(root, dir)) ? readdirSync(join(root, dir)).filter((f) => f.endsWith('.json')) : [];
-  perCategory[category.id] = files.length;
+  perCategory[category.id] = 0;
   for (const file of files) {
     const where = `${category.id}/${file}`;
     const p = read(`${dir}/${file}`);
     if (ids.has(p.id)) fail(where, `duplicate id "${p.id}"`);
     ids.add(p.id);
+    if (shown(p)) perCategory[category.id]++;
     if (p.categoryId !== category.id) fail(where, `categoryId is "${p.categoryId}"`);
     for (const key of ['id', 'title', 'subtitle', 'description', 'icon', 'template', 'sections', 'highlights', 'metrics', 'images', 'videos', 'sceneConfig', 'order'])
       if (p[key] === undefined || p[key] === '') fail(where, `"${key}" is missing`);
@@ -48,6 +51,7 @@ for (const category of categories) {
       const view = s.view ?? p.template;
       const config = { ...(s.view && s.view !== p.template ? {} : p.sceneConfig), ...s.config };
       if (!templates.has(view)) fail(where, `station "${s.id}" uses unknown view "${view}"`);
+      if (view === 'phone' && config.screen === 'shots' && !(config.shots?.length && config.shots.every((x) => x.src && x.alt))) fail(where, `station "${s.id}" needs shots, each with "src" and "alt"`);
       if (view === 'phone' && !screens.has(config.screen)) fail(where, `station "${s.id}" has unknown phone screen "${config.screen}"`);
       if (view === 'process' && !config.steps?.length) fail(where, `station "${s.id}" has no steps`);
       if (view === 'city' && !config.places?.length) fail(where, `station "${s.id}" has no places`);
@@ -59,7 +63,8 @@ for (const category of categories) {
     }
     for (const m of p.metrics) if (typeof m.isPlaceholder !== 'boolean') fail(where, `metric "${m.label}" does not say whether it is sample data`);
     if (!p.isPlaceholder && !p.sourcePresentation) fail(where, 'real content must name its sourcePresentation');
-    for (const src of [...p.images, ...p.videos]) if (!/^https?:/.test(src) && !existsSync(join(root, 'public', src))) fail(where, `file not found: public/${src}`);
+    const media = [p.sceneConfig, ...p.sections.map((s) => s.config ?? {})].flatMap((c) => [...(c.shots ?? []), ...(c.items ?? [])].map((x) => x.src).concat(c.src)).filter(Boolean);
+    for (const src of [...p.images, ...p.videos, ...media]) if (!/^https?:/.test(src) && !existsSync(join(root, 'public', src))) fail(where, `file not found: public/${src}`);
   }
 }
 const largest = Math.max(...Object.values(layouts).map((l) => l.length));
@@ -101,9 +106,11 @@ const label = (s) => {
 const real = Object.fromEntries(
   categories.map((c) => {
     const dir = join(root, 'src/data/products', c.id);
-    const names = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))).sort((a, b) => a.order - b.order);
-    const own = layouts[c.layout];
-    return [`${c.id} (${c.layout})`, own?.length === names.length ? own.map((s, i) => ({ ...s, name: names[i].title })) : []];
+    const names = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))).filter(shown).sort((a, b) => a.order - b.order);
+    // Same choice as layoutFor() in src/data/index.ts
+    const byCount = ['', 'one', 'two', 'three', 'four', 'five-a', 'six', 'seven'][names.length];
+    const layout = layouts[c.layout]?.length === names.length ? c.layout : byCount;
+    return [`${c.id} (${layout})`, (layouts[layout] ?? []).slice(0, names.length).map((s, i) => ({ ...s, name: names[i].title }))];
   }),
 );
 const gapToBox = ([x, y], b) => Math.hypot(Math.max(b.l - x, 0, x - b.r), Math.max(b.t - y, 0, y - b.b));
@@ -129,4 +136,4 @@ if (problems.length) {
   console.error(`${problems.length} content problems:\n` + problems.map((p) => `  - ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`Content OK: ${ids.size} products in ${categories.length} categories, ${Object.keys(layouts).length} compositions.`);
+console.log(`Content OK: ${Object.values(perCategory).reduce((a, b) => a + b, 0)} products shown of ${ids.size}, in ${categories.length} categories, ${Object.keys(layouts).length} compositions.`);
