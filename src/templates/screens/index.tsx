@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { Product } from '../../data/types';
+import { Assistant } from './Assistant';
 import { Booking } from './Booking';
 import { Chat } from './Chat';
 import { Access, Call, Consent, CustomMedia } from './Special';
@@ -15,6 +16,7 @@ export interface ScreenProps<C = Record<string, unknown>> {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const screens: Record<string, ComponentType<ScreenProps<any>>> = {
+  assistant: Assistant,
   booking: Booking,
   chat: Chat,
   results: Results,

@@ -16,15 +16,41 @@
     {
       "id": "desktop",
       "label": "המחשה",
-      "icon": "app",
-      "view": "media",
-      "subtitle": "שליטה בין בתי חולים",
+      "icon": "network",
+      "view": "scene",
+      "subtitle": "נוגעים בבית חולים, והשיתוף נפסק",
       "config": {
-        "items": [
+        "scene": "sharing",
+        "hospitals": [
           {
-            "type": "image",
-            "src": "assets/screenshots/sharing-illustration.webp",
-            "caption": "איור: הסכמות לשיתוף מידע בין בתי חולים"
+            "name": "סורוקה",
+            "field": "רפואה דחופה",
+            "icon": "siren"
+          },
+          {
+            "name": "הדסה",
+            "field": "הדמיה ורנטגן",
+            "icon": "scan"
+          },
+          {
+            "name": "בילינסון",
+            "field": "רפואת נשים",
+            "icon": "women"
+          },
+          {
+            "name": "איכילוב",
+            "field": "קרדיולוגיה",
+            "icon": "pulse"
+          },
+          {
+            "name": "שיבא",
+            "field": "אונקולוגיה",
+            "icon": "ribbon"
+          },
+          {
+            "name": "רמב״ם",
+            "field": "אורתופדיה",
+            "icon": "bone"
           }
         ]
       }
@@ -51,8 +77,8 @@
     "screen": "shots",
     "shots": [
       {
-        "src": "assets/screenshots/sharing-done.webp",
-        "alt": "הבקשה לסיום השיתוף נשלחה"
+        "src": "assets/screenshots/sharing-list.webp",
+        "alt": "רשימת האישורים לשיתוף מידע: תאריך, נותן השירות, התחום וכפתור לסיום השיתוף"
       }
     ]
   },

@@ -1,9 +1,9 @@
 {
   "id": "personal-chat",
   "categoryId": "ai",
-  "title": "צ׳אט אישי",
+  "title": "בוט AI",
   "subtitle": "יודע מה מחכה לך",
-  "description": "לא רק עונה על שאלות: הצ׳אט מציג תורים, מרשמים ותוצאות שמחכים, ומציע מה לעשות.",
+  "description": "לא רק עונה על שאלות: הבוט מציג תורים, מרשמים ותוצאות שמחכים, ומציע מה לעשות.",
   "icon": "neta",
   "iconAnimation": "loop",
   "template": "ai",
@@ -12,6 +12,31 @@
       "id": "overview",
       "label": "סקירה",
       "icon": "info"
+    },
+    {
+      "id": "demo",
+      "label": "הדמיה",
+      "icon": "click",
+      "view": "phone",
+      "subtitle": "נסו בעצמכם",
+      "text": "בוחרים בן משפחה, מבקשים בלחיצה או בדיבור, והבוט עושה את השאר.",
+      "highlights": [
+        {
+          "icon": "family",
+          "label": "בוחרים למי"
+        },
+        {
+          "icon": "mic",
+          "label": "מבקשים"
+        },
+        {
+          "icon": "check",
+          "label": "והבקשה יוצאת"
+        }
+      ],
+      "config": {
+        "screen": "assistant"
+      }
     },
     {
       "id": "screens",
@@ -25,7 +50,7 @@
         "shots": [
           {
             "src": "assets/screenshots/personal-chat-1.webp",
-            "alt": "הצ׳אט מציג כמה תורים, מרשמים ובדיקות מחכים"
+            "alt": "הבוט מציג כמה תורים, מרשמים ובדיקות מחכים"
           },
           {
             "src": "assets/screenshots/personal-chat-2.webp",
@@ -39,8 +64,8 @@
       "label": "במספרים",
       "icon": "chart",
       "view": "data",
-      "subtitle": "הצ׳אט של כללית היום",
-      "text": "הבסיס שעליו נבנה הצ׳אט האישי.",
+      "subtitle": "הבוט של כללית היום",
+      "text": "הבסיס שעליו נבנה הבוט.",
       "config": {
         "variant": "figures"
       }
@@ -69,7 +94,7 @@
       "prefix": "כ־"
     },
     {
-      "label": "שאילתות לצ׳אט בחודש",
+      "label": "שאילתות לבוט בחודש",
       "value": 500000,
       "suffix": "",
       "isPlaceholder": false,
