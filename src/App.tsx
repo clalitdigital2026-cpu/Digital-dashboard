@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { RotateCw } from 'lucide-react';
 import { categories, findProduct, loadSettings, productsOf, saveSettings } from './data';
 import type { Settings } from './data/types';
 import { Backdrop } from './components/Backdrop';
@@ -37,6 +38,8 @@ const writeHash = (path: string, push?: Entry) => {
 
 export default function App() {
   const stage = useStage();
+  /** A phone on its side is much wider than the frame, so its circles are larger and further apart. */
+  const wide = lite && stage.width > 2150;
   const initial = useMemo(readHash, []);
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -188,8 +191,10 @@ export default function App() {
         style={{ width: stage.width, height: stage.height, transform: Math.abs(stage.scale - 1) < 0.004 ? undefined : `scale(${stage.scale})` }}
       >
         <Gallery
+          key={wide ? 'wide' : 'frame'}
           ref={gallery}
-          initialIndex={initial.index}
+          spread={wide ? Math.min(1.3, (stage.width - 120) / 1920) : 1}
+          initialIndex={categoryIndex}
           hidden={!!product}
           attract={attract && !product}
           onIndex={setCategoryIndex}
@@ -211,6 +216,10 @@ export default function App() {
         <div className="frame portal-frame" aria-hidden="true">
           <div className="portal" ref={portal} />
         </div>
+        <p className="turn-hint">
+          <RotateCw strokeWidth={1.6} />
+          לתצוגה גדולה, סובבו את הטלפון
+        </p>
         {settingsOpen && (
           <SettingsPanel
             settings={settings}

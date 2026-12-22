@@ -111,6 +111,32 @@ export const productIcons: Record<string, ReactNode> = {
       </g>
     </>
   ),
+  'site-clalit': (
+    <>
+      <rect className="w" x="8" y="16" width="84" height="66" rx="10" />
+      <path className="w" d="M8 33h84" />
+      {[18, 27, 36].map((x, i) => (
+        <circle key={x} className="m k-glow" style={v({ i: i * 2 })} cx={x} cy="24.5" r="2.8" />
+      ))}
+      <rect className="w" x="20" y="43" width="60" height="16" rx="8" />
+      <path className="ms k-draw" pathLength={1} d="M70 51H34" />
+      {[30, 50, 70].map((x, i) => (
+        <circle key={x} className="m k-beat" style={v({ i: i * 2 })} cx={x} cy="70" r="5" />
+      ))}
+    </>
+  ),
+  'site-mushlam': (
+    <>
+      <g className="k-shift" style={v({ x: '-4px', x2: '3px' })}>
+        <rect className="w" x="8" y="14" width="66" height="44" rx="8" />
+        <path className="w" d="M8 28h66" />
+      </g>
+      <rect className="nf" x="24" y="38" width="70" height="48" rx="9" />
+      <rect className="w" x="26" y="40" width="66" height="44" rx="8" />
+      <path className="ms k-draw" pathLength={1} d="M36 72h26" />
+      {heart(76, 58, 1.05)}
+    </>
+  ),
   guide: (
     <>
       <path className="w" d="M50 30C40 20 26 18 10 20v56c16-2 30 0 40 10 10-10 24-12 40-10V20c-16-2-30 0-40 10Z" />

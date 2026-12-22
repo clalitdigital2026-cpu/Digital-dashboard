@@ -317,3 +317,47 @@ html.lite {
 .lite .shots-view {
   overflow: hidden;
 }
+
+/* A phone on its side. The frame loses its empty edges (frameHeight in hooks/device.ts) and the text grows. */
+.phone-wide .logo { width: 380px; top: 6px; }
+.phone-wide .logo--small { width: 310px; }
+.phone-wide .home-title { top: 22px; }
+.phone-wide .home-title h1 { font-size: 78px; }
+.phone-wide .division { visibility: hidden; }
+.phone-wide .home-footer { bottom: 0; }
+.phone-wide .category-name { font-size: 70px; }
+.phone-wide .bubble-name { font-size: 43px; max-width: 400px; }
+.phone-wide .page-link { font-size: 42px; }
+.phone-wide .page-back { top: 20px; }
+.phone-wide .page-footer { bottom: 12px; }
+.phone-wide .station-label { font-size: 44px; max-width: 280px; }
+.phone-wide .copy--split { right: -170px; top: 128px; width: 980px; }
+.phone-wide .copy--split h2 { font-size: 62px; }
+.phone-wide .copy--split .copy-text { font-size: 47px; line-height: 1.42; }
+.phone-wide .copy-category { font-size: 46px; }
+.phone-wide .highlights li { font-size: 38px; }
+.phone-wide .copy--wide h2 { font-size: 52px; }
+.phone-wide .copy--wide .copy-text { font-size: 36px; }
+.phone-wide .process-node b { font-size: 42px; }
+.phone-wide .process-panel p { font-size: 42px; }
+.phone-wide .process-panel { left: 700px; width: 1200px; top: 884px; }
+.phone-wide .media-under p { font-size: 38px; }
+.phone-wide .sc-note { font-size: 36px; width: 1100px; }
+
+/* A phone held upright shows the same frame, small. One line says what helps. */
+.turn-hint { display: none; }
+.phone-tall .turn-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 23%;
+  z-index: 7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  font-size: 84px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.turn-hint svg { width: 130px; height: 130px; color: var(--pink-light); }

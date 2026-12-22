@@ -1,6 +1,6 @@
 /** Everything the gallery shows comes from JSON files that follow these types. */
 
-export type TemplateId = 'phone' | 'city' | 'process' | 'data' | 'ai' | 'media';
+export type TemplateId = 'phone' | 'city' | 'process' | 'data' | 'ai' | 'media' | 'scene';
 
 export interface Category {
   id: string;

@@ -24,7 +24,7 @@ export const findProduct = (id: string | undefined): Product | undefined =>
   products.find((p) => p.id === id);
 
 const layouts = layoutsJson as unknown as Record<string, Slot[]>;
-const byCount = ['', 'one', 'two', 'three', 'four', 'five-a', 'six', 'seven'];
+const byCount = ['', 'one', 'two', 'three', 'four', 'five-a', 'six', 'seven', 'eight'];
 
 /** The category's own composition when it fits the number of products, otherwise the one for that count. */
 export function layoutFor(category: Category): Slot[] {

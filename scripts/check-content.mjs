@@ -17,7 +17,8 @@ const productIcons = keysOf('src/icons/products.tsx', /^ {2}'?([\w-]+)'?: \($/gm
 const categoryIcons = keysOf('src/icons/categories.tsx', /^ {2}'?([\w-]+)'?: \($/gm);
 const lineSource = readFileSync(join(root, 'src/icons/line.tsx'), 'utf8').split('lineIcons')[1].split('};')[0];
 const lineIcons = new Set([...lineSource.matchAll(/'?([\w-]+)'?: [A-Z]/g)].map((m) => m[1]));
-const templates = new Set(['phone', 'city', 'process', 'data', 'ai', 'media']);
+const templates = new Set(['phone', 'city', 'process', 'data', 'ai', 'media', 'scene']);
+const scenes = keysOf('src/templates/scenes/index.tsx', /^ {2}(\w+): [A-Z]\w+,$/gm);
 const screens = keysOf('src/templates/screens/index.tsx', /^ {2}(\w+): [A-Z]\w+,$/gm);
 
 /* ---- products ---- */
@@ -53,6 +54,9 @@ for (const category of categories) {
       if (!templates.has(view)) fail(where, `station "${s.id}" uses unknown view "${view}"`);
       if (view === 'phone' && config.screen === 'shots' && !(config.shots?.length && config.shots.every((x) => x.src && x.alt))) fail(where, `station "${s.id}" needs shots, each with "src" and "alt"`);
       if (view === 'phone' && !screens.has(config.screen)) fail(where, `station "${s.id}" has unknown phone screen "${config.screen}"`);
+      if (view === 'scene' && !scenes.has(config.scene)) fail(where, `station "${s.id}" uses unknown scene "${config.scene}"`);
+      for (const { icon } of [...(config.targets ?? []), ...(config.pillars ?? []), ...(config.skills ?? []), ...(config.chips ?? [])]) if (!lineIcons.has(icon)) fail(where, `unknown line icon "${icon}"`);
+      for (const src of [config.desktop, config.mobile]) if (src && !existsSync(join(root, 'public', src))) fail(where, `missing file "${src}"`);
       if (view === 'process' && !config.steps?.length) fail(where, `station "${s.id}" has no steps`);
       if (view === 'city' && !config.places?.length) fail(where, `station "${s.id}" has no places`);
       if (view === 'data') {
@@ -108,7 +112,7 @@ const real = Object.fromEntries(
     const dir = join(root, 'src/data/products', c.id);
     const names = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))).filter(shown).sort((a, b) => a.order - b.order);
     // Same choice as layoutFor() in src/data/index.ts
-    const byCount = ['', 'one', 'two', 'three', 'four', 'five-a', 'six', 'seven'][names.length];
+    const byCount = ['', 'one', 'two', 'three', 'four', 'five-a', 'six', 'seven', 'eight'][names.length];
     const layout = layouts[c.layout]?.length === names.length ? c.layout : layouts[`${byCount}-${c.id}`] ? `${byCount}-${c.id}` : byCount;
     return [`${c.id} (${layout})`, (layouts[layout] ?? []).slice(0, names.length).map((s, i) => ({ ...s, name: names[i].title }))];
   }),

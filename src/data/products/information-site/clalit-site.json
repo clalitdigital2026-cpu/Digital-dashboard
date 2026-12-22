@@ -1,0 +1,153 @@
+{
+  "id": "clalit-site",
+  "categoryId": "information-site",
+  "title": "אתר כללית חדש",
+  "subtitle": "מהמידע ישר אל השירות",
+  "description": "מידע רפואי, זכאויות ונותני שירות במקום אחד, עם חיפוש AI במרכז.",
+  "icon": "site-clalit",
+  "iconAnimation": "loop",
+  "template": "scene",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    },
+    {
+      "id": "search",
+      "label": "חיפוש AI",
+      "icon": "search",
+      "subtitle": "שואלים בשפה חופשית",
+      "config": {
+        "scene": "router",
+        "hub": "search",
+        "tone": "cyan",
+        "note": "החיפוש מבין את הכוונה ומחזיר את התוצאה המתאימה. השאלות להמחשה",
+        "targets": [
+          {
+            "icon": "book",
+            "label": "מאמרים"
+          },
+          {
+            "icon": "badge",
+            "label": "זכאויות"
+          },
+          {
+            "icon": "doctor",
+            "label": "רופאים ומרפאות"
+          },
+          {
+            "icon": "pill",
+            "label": "תרופות"
+          }
+        ],
+        "messages": [
+          {
+            "text": "מגיע לי החזר על משקפיים?",
+            "to": 1
+          },
+          {
+            "text": "רופאת עור קרוב לבית",
+            "to": 2
+          },
+          {
+            "text": "מה זה תבחין משולש?",
+            "to": 0
+          },
+          {
+            "text": "איך לוקחים אנטיביוטיקה?",
+            "to": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "screens",
+      "label": "במסך",
+      "icon": "app",
+      "view": "media",
+      "subtitle": "חיפוש מרפאות ונותני שירות",
+      "config": {
+        "items": [
+          {
+            "type": "image",
+            "src": "assets/screenshots/site-search-clinics.webp",
+            "caption": "תוצאות חיפוש, ולצידן מה מגיע לי"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "label": "במספרים",
+      "icon": "chart",
+      "view": "data",
+      "subtitle": "אתר שנבנה מחדש",
+      "text": "התוכן עבר לתבניות חדשות ואחידות.",
+      "config": {
+        "variant": "figures"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "book",
+      "label": "מידע"
+    },
+    {
+      "icon": "badge",
+      "label": "זכאויות"
+    },
+    {
+      "icon": "doctor",
+      "label": "נותני שירות"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "דפי תוכן עברו לאתר החדש",
+      "value": 6500,
+      "prefix": "מעל ",
+      "suffix": "",
+      "isPlaceholder": false
+    },
+    {
+      "label": "רכיבים חדשים",
+      "value": 100,
+      "prefix": "כ־",
+      "suffix": "",
+      "isPlaceholder": false
+    }
+  ],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "scene": "devices",
+    "tone": "clalit",
+    "desktop": "assets/screenshots/site-clalit.webp",
+    "mobile": "assets/screenshots/site-clalit-phone.webp",
+    "chips": [
+      {
+        "icon": "book",
+        "label": "מידע"
+      },
+      {
+        "icon": "badge",
+        "label": "זכאויות"
+      },
+      {
+        "icon": "doctor",
+        "label": "נותני שירות"
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "ClalitOne_Business_Clients.pptx, ClalitOne_IT_AWARDS_2026.pptx",
+  "sourceSlides": [
+    3,
+    4,
+    5,
+    7
+  ],
+  "order": 1
+}

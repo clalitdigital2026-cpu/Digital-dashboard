@@ -1,6 +1,6 @@
 {
   "id": "public-inquiries",
-  "categoryId": "whatsapp",
+  "categoryId": "personal-record",
   "title": "פניות ציבור",
   "subtitle": "שולחים פנייה ועוקבים",
   "description": "פנייה מהאתר, מהאפליקציה או מהוואטסאפ, עם מעקב וסטטוס עד לתשובה.",
@@ -126,5 +126,5 @@
     11,
     12
   ],
-  "order": 2
+  "order": 6
 }

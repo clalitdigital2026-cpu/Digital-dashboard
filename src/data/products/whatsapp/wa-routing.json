@@ -1,0 +1,84 @@
+{
+  "id": "wa-routing",
+  "categoryId": "whatsapp",
+  "title": "ניתוב חכם",
+  "subtitle": "הפנייה מגיעה ישר ליעד",
+  "description": "ה־AI מזהה את כוונת הפונה ומעביר למקום הנכון.",
+  "icon": "neurons",
+  "iconAnimation": "loop",
+  "template": "scene",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "סקירה",
+      "icon": "info"
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "brain",
+      "label": "זיהוי כוונה"
+    },
+    {
+      "icon": "route",
+      "label": "ניתוב"
+    },
+    {
+      "icon": "clock",
+      "label": "24/7"
+    }
+  ],
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "sceneConfig": {
+    "scene": "router",
+    "hub": "brain",
+    "tone": "mint",
+    "note": "פלטפורמה אחת לכל ערוצי הוואטסאפ. השיחות להמחשה",
+    "targets": [
+      {
+        "icon": "phone",
+        "label": "מוקד 2700*"
+      },
+      {
+        "icon": "clinic",
+        "label": "מרפאות חוץ"
+      },
+      {
+        "icon": "house",
+        "label": "המרפאה"
+      },
+      {
+        "icon": "care",
+        "label": "פניות הציבור"
+      }
+    ],
+    "messages": [
+      {
+        "text": "צריכה תור למרפאת עיניים בבית החולים",
+        "to": 1
+      },
+      {
+        "text": "איך מחדשים מרשם קבוע?",
+        "to": 0
+      },
+      {
+        "text": "רוצה להגיד תודה לצוות",
+        "to": 3
+      },
+      {
+        "text": "מתי המזכירות פתוחה היום?",
+        "to": 2
+      }
+    ]
+  },
+  "isPlaceholder": false,
+  "sourcePresentation": "ITAwards 2026 AI 1.pptx",
+  "sourceSlides": [
+    5,
+    7,
+    12
+  ],
+  "order": 2
+}

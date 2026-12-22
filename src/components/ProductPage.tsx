@@ -42,11 +42,11 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
   const config = { ...(section.view && section.view !== product.template ? {} : product.sceneConfig), ...section.config };
   const Template = templates[view];
   // The same visual stays mounted between stations, so a phone or a city never blinks.
-  const visualKey = `${product.id}:${view}:${String(config.screen ?? config.variant ?? '')}`;
+  const visualKey = `${product.id}:${view}:${String(config.screen ?? config.scene ?? config.variant ?? '')}`;
   const nextSection = product.sections[target];
   const nextView = nextSection.view ?? product.template;
   const nextConfig = { ...(nextSection.view && nextSection.view !== product.template ? {} : product.sceneConfig), ...nextSection.config };
-  const nextKey = `${product.id}:${nextView}:${String(nextConfig.screen ?? nextConfig.variant ?? '')}`;
+  const nextKey = `${product.id}:${nextView}:${String(nextConfig.screen ?? nextConfig.scene ?? nextConfig.variant ?? '')}`;
 
   const heading = useRef<HTMLHeadingElement>(null);
   /* Long titles shrink to one line instead of running into the picture. */

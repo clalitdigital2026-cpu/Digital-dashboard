@@ -1,6 +1,6 @@
 {
   "id": "refunds",
-  "categoryId": "information-site",
+  "categoryId": "personal-record",
   "title": "החזרים וזיכויים",
   "subtitle": "פשוט. כסף שחוזר אליך",
   "description": "מצלמים קבלה, בוחרים אמצעי תשלום ושולחים. המערכת קוראת את הנתונים מהקובץ.",
@@ -108,5 +108,5 @@
     12,
     13
   ],
-  "order": 1
+  "order": 7
 }
