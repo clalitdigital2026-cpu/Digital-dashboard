@@ -47,6 +47,8 @@ export interface ProductSection {
   note?: string;
   /** The words on a button that starts a guided demonstration in the phone. */
   demo?: string;
+  /** A line that sends the visitor to the buttons in the picture. */
+  call?: string;
   /** Overrides product.sceneConfig for this station. */
   config?: Record<string, unknown>;
 }

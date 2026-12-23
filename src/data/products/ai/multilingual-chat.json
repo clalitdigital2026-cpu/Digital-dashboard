@@ -11,7 +11,8 @@
     {
       "id": "overview",
       "label": "סקירה",
-      "icon": "info"
+      "icon": "info",
+      "call": "לחצו על שפה ונסו את הצ׳אט"
     },
     {
       "id": "demo",
@@ -83,10 +84,7 @@
         "value": "fr"
       }
     ],
-    "call": {
-      "title": "לחצו על שפה",
-      "text": "ונסו את הצ׳אט"
-    }
+    "around": true
   },
   "isPlaceholder": false,
   "sourcePresentation": "proposal_languagechatbot_Itawawrds.pptx",

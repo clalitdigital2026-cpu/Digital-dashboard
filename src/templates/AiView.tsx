@@ -56,8 +56,8 @@ export default function AiView({ config, layout, quality, onStation }: TemplateP
   const shape = (config.shape as AiShape) ?? 'brain';
   const sources = ((config.sources as Source[]) ?? []).slice(0, 5);
   const queries = (config.queries as Query[]) ?? [];
-  /** Words in the middle of a smaller cloud, when the labels around it are buttons. */
-  const call = config.call as { title: string; text: string } | undefined;
+  /** A smaller cloud, when the labels around it are buttons. */
+  const around = config.around === true;
   const demo = layout === 'wide' && queries.length > 0;
 
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -85,9 +85,9 @@ export default function AiView({ config, layout, quality, onStation }: TemplateP
   }, [shape, quality]);
 
   useEffect(() => {
-    if (call) scene.current?.setComposition(-0.107, 0.012, 7.1, 0.74);
+    if (around) scene.current?.setComposition(-0.107, 0.012, 7.1, 0.74);
     else scene.current?.setComposition(demo ? -0.096 : -0.112, demo ? 0.045 : 0, demo ? 7.3 : 7.1);
-  }, [demo, call]);
+  }, [demo, around]);
 
   useEffect(() => {
     if (!demo) scene.current?.mood('idle');
@@ -107,14 +107,7 @@ export default function AiView({ config, layout, quality, onStation }: TemplateP
       <div className="ai-light" />
       <canvas ref={canvas} />
       {failed && <p className="city-failed">הדפדפן הזה אינו תומך בתצוגה תלת־ממדית. פתחו את המערכת בכרום מעודכן.</p>}
-      {call && (
-        <p className="ai-call">
-          <LineIcon name="click" size={58} stroke={1.8} />
-          <b>{call.title}</b>
-          {call.text}
-        </p>
-      )}
-      <ul className={`sources${call ? ' is-around' : ''}`}>
+      <ul className={`sources${around ? ' is-around' : ''}`}>
         {sources.map((s, i) => (
           <li key={s.label} className={s.letter ? 'is-letter' : ''} style={{ animationDelay: `${0.5 + i * 0.18}s` }}>
             {s.letter ? <i aria-hidden="true">{s.letter}</i> : <LineIcon name={s.icon} size={36} />}
