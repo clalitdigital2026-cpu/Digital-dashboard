@@ -9,11 +9,6 @@
   "template": "media",
   "sections": [
     {
-      "id": "overview",
-      "label": "סרטון",
-      "icon": "video"
-    },
-    {
       "id": "night",
       "label": "הלילה",
       "icon": "clock",
@@ -45,6 +40,11 @@
           }
         ]
       }
+    },
+    {
+      "id": "overview",
+      "label": "סרטון",
+      "icon": "video"
     },
     {
       "id": "data",
