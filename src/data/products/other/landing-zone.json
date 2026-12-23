@@ -17,10 +17,11 @@
       "id": "night",
       "label": "הלילה",
       "icon": "clock",
-      "view": "process",
+      "view": "scene",
       "subtitle": "לילה אחד, כמעט בלי השבתה",
       "config": {
-        "variant": "wave",
+        "scene": "night",
+        "air": "אפליקציית כללית וכ־20 מערכות בדרך לישראל",
         "steps": [
           {
             "icon": "database",
