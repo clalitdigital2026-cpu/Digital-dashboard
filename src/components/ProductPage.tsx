@@ -12,6 +12,7 @@ import { Logo } from './Brand';
 import { DemoButton, DemoLight } from './Demo';
 import { Rail } from './Rail';
 import { Safe } from './Safe';
+import { ShotButtons } from './ShotButtons';
 
 interface Props {
   product: Product;
@@ -106,6 +107,7 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
   const position = list.indexOf(product);
   const subtitle = section.subtitle ?? product.subtitle;
   const text = section.text ?? (section.subtitle || layout === 'wide' ? '' : product.description);
+  const shots = (config.screen === 'shots' && (config.shots as { src: string; icon?: string; button?: string }[])) || [];
   const highlights = section.highlights ?? (shown === 0 ? product.highlights : []);
 
   return (
@@ -178,6 +180,7 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
               <ArrowLeft size={44} strokeWidth={2.4} />
             </p>
           )}
+          {shots.length > 1 && shots.every((s) => s.button) && <ShotButtons shots={shots} />}
           {section.demo && <DemoButton label={section.demo} />}
           {section.note && (
             <p className="copy-note" data-in>

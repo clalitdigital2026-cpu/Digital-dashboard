@@ -329,3 +329,18 @@
 .copy-call svg:last-child { animation: call-go 1.6s ease-in-out infinite; }
 @keyframes call-go { 0%, 100% { transform: none; } 50% { transform: translateX(-16px); } }
 .phone-wide .copy-call { margin-top: 52px; font-size: 50px; }
+/* Real buttons beside the phone: they stand up, and the chosen one stays pressed. */
+.shot-buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; margin-top: 46px; }
+.shot-buttons p { font-size: 32px; font-weight: 600; color: #ffd3f3; }
+.shot-buttons button { position: relative; pointer-events: auto; display: flex; align-items: center; gap: 22px; width: 480px; height: 88px; padding-inline: 14px 36px; border-radius: 28px; border: 2.4px solid #ff8fdf; font-size: 37px; font-weight: 700; color: #fff; background: linear-gradient(#5a2a9a, #35146b); box-shadow: 0 10px 0 #1c0a45, 0 20px 30px rgba(3, 4, 30, 0.5); transition: transform 0.18s, box-shadow 0.18s, background 0.3s; }
+.shot-buttons i { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: rgba(255, 255, 255, 0.14); }
+.shot-buttons button:active, .shot-buttons .is-on { transform: translateY(8px); box-shadow: 0 2px 0 #7d0a5e, 0 0 32px 4px rgba(255, 40, 184, 0.5); }
+.shot-buttons .is-on { border-color: #ffd0f2; background: linear-gradient(#ff4fc8, #d5149a); }
+.shot-buttons .is-on i { color: #d4108f; background: #fff; }
+.shot-buttons button::before { content: ''; position: absolute; inset: -4px; border-radius: 32px; border: 2.4px solid #ff79dc; opacity: 0; }
+.shot-buttons.is-new .is-on + button::before { animation: shot-call 2.8s ease-out infinite; }
+@keyframes shot-call { 0% { transform: scale(1); opacity: 0.9; } 60%, 100% { transform: scale(1.06, 1.3); opacity: 0; } }
+.phone-wide .shot-buttons { gap: 22px; margin-top: 30px; }
+.phone-wide .shot-buttons p { font-size: 40px; }
+.phone-wide .shot-buttons button { width: 560px; height: 98px; font-size: 46px; }
+.phone-wide .shot-buttons i { width: 70px; height: 70px; }

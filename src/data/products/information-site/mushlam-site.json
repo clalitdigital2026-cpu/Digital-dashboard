@@ -57,15 +57,21 @@
         "shots": [
           {
             "src": "assets/screenshots/entitled-lobby.webp",
-            "alt": "מה מגיע לי, חיפוש לפי תחומים"
+            "alt": "מה מגיע לי, חיפוש לפי תחומים",
+            "icon": "search",
+            "button": "מה מגיע לי"
           },
           {
             "src": "assets/screenshots/calc-savings.webp",
-            "alt": "מחשבון החיסכון של כללית מושלם"
+            "alt": "מחשבון החיסכון של כללית מושלם",
+            "icon": "chart",
+            "button": "מחשבון חיסכון"
           },
           {
             "src": "assets/screenshots/calc-pregnancy.webp",
-            "alt": "מחשבון שבועות היריון"
+            "alt": "מחשבון שבועות היריון",
+            "icon": "baby",
+            "button": "מחשבון היריון"
           }
         ]
       }
