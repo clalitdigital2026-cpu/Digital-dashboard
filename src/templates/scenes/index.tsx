@@ -4,6 +4,7 @@ import type { TemplateProps } from '../index';
 import { Assist } from './Assist';
 import { Devices } from './Devices';
 import { Growth } from './Growth';
+import { Night } from './Night';
 import { Principles } from './Principles';
 import { Router } from './Router';
 import { Sharing } from './Sharing';
@@ -22,6 +23,7 @@ const scenes: Record<string, ComponentType<SceneProps>> = {
   devices: Devices,
   principles: Principles,
   sharing: Sharing,
+  night: Night,
 };
 
 /** Template G. Moving pictures drawn for one product, or for one kind of story. */
