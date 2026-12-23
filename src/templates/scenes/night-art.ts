@@ -38,6 +38,36 @@ export const glow = (color: string): HTMLCanvasElement =>
     c.fillRect(0, 0, 128, 128);
   });
 
+/** One soft fold of the northern lights: bright at the hem, fading upwards. */
+export const curtain = (hem: string, top: string): HTMLCanvasElement =>
+  layer(64, 256, (c) => {
+    const g = c.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, `rgba(${top},0)`);
+    g.addColorStop(0.45, `rgba(${top},.45)`);
+    g.addColorStop(0.86, `rgba(${hem},.9)`);
+    g.addColorStop(1, `rgba(${hem},0)`);
+    c.fillStyle = g;
+    c.fillRect(0, 0, 64, 256);
+    const side = c.createLinearGradient(0, 0, 64, 0);
+    side.addColorStop(0, 'rgba(0,0,0,0)');
+    side.addColorStop(0.5, '#000');
+    side.addColorStop(1, 'rgba(0,0,0,0)');
+    c.globalCompositeOperation = 'destination-in';
+    c.fillStyle = side;
+    c.fillRect(0, 0, 64, 256);
+  });
+
+/** A lightning bolt between two points. A new `seed` is a new bolt. */
+export function bolt(c: Ctx, a: { x: number; y: number }, b: { x: number; y: number }, seed: number, rough: number): void {
+  c.beginPath();
+  c.moveTo(a.x, a.y);
+  for (let i = 1; i < 14; i++) {
+    const k = i / 14;
+    c.lineTo(a.x + (b.x - a.x) * k + (rnd(seed + i) - 0.5) * rough * 0.5, a.y + (b.y - a.y) * k + (rnd(seed + i + 50) - 0.5) * rough);
+  }
+  c.lineTo(b.x, b.y);
+}
+
 const cloudPath = (c: Ctx): void => {
   c.beginPath();
   c.moveTo(-112, 62);
