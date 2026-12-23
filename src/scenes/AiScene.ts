@@ -277,7 +277,10 @@ export class AiScene {
   }
 
   /** Horizontal and vertical offset of the shape from the middle of the frame, as a share of it. */
-  setComposition(x: number, y: number, distance: number): void {
+  /** `zoom` makes the whole cloud smaller without moving it into the depth where it fades. */
+  setComposition(x: number, y: number, distance: number, zoom = 1): void {
+    const { camera } = this.stage;
+    gsap.to(camera, { zoom, duration: this.calm ? 0.01 : 1.1, ease: 'power3.inOut', onUpdate: () => camera.updateProjectionMatrix() });
     gsap.to(this.stage.camera.position, { z: distance, duration: this.calm ? 0.01 : 1.1, ease: 'power3.inOut' });
     gsap.to(this.view, { shift: -x, lift: -y, duration: this.calm ? 0.01 : 1.1, ease: 'power3.inOut', onUpdate: () => this.applyShift() });
   }
@@ -318,7 +321,7 @@ export class AiScene {
   };
 
   dispose(): void {
-    gsap.killTweensOf([this.uniforms.uForm, this.uniforms.uEnergy, this.feedRate, this.view, this.group.scale, this.stage.camera.position]);
+    gsap.killTweensOf([this.uniforms.uForm, this.uniforms.uEnergy, this.feedRate, this.view, this.group.scale, this.stage.camera, this.stage.camera.position]);
     this.stage.dispose();
   }
 }
