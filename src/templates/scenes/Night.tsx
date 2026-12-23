@@ -36,7 +36,7 @@ export function Night({ config }: SceneProps) {
   const steps = config.steps as Step[];
   const canvas = useRef<HTMLCanvasElement>(null);
   const root = useRef<HTMLDivElement>(null);
-  const clock = useRef<HTMLElement>(null);
+  const clock = useRef<HTMLButtonElement>(null);
   const night = useRef({ T: 0 });
   const [at, setAt] = useState(0);
   const [auto, setAuto] = useState(true);
@@ -105,7 +105,8 @@ export function Night({ config }: SceneProps) {
       root.current?.style.setProperty('--dark', dark.toFixed(3));
       root.current?.style.setProperty('--dawn', dawn.toFixed(3));
       if (clock.current) {
-        const label = T < 0.55 ? steps[0].title : T < 1.01 ? steps[1].title : T < 1.99 ? clockAt(T) : T < 2.5 ? steps[2].title : steps[3].title;
+        // The hours run inside the button of the landing itself.
+        const label = T > 1.01 && T < 1.99 ? clockAt(T) : steps[2].title;
         if (clock.current.textContent !== label) clock.current.textContent = label;
       }
 
@@ -148,7 +149,7 @@ export function Night({ config }: SceneProps) {
       const mx = 1700 - m * 1185;
       const my = 330 - Math.sin(Math.PI * clamp(0.12 + m * 0.84)) * 200 + smooth(T, 2, 2.9) * 420;
       // It fades while it passes behind the title.
-      const moon = (1 - dawn) * (0.22 + 0.78 * smooth(Math.abs(mx - 1010), 300, 540));
+      const moon = (1 - dawn) * (0.22 + 0.78 * smooth(Math.abs(mx - 1172), 260, 440));
       stamp(white, mx, my, 330, moon * 0.5);
       c.globalAlpha = moon;
       c.fillStyle = '#eef2ff';
@@ -261,7 +262,7 @@ export function Night({ config }: SceneProps) {
       for (let i = 0; i < FLEET; i++) {
         const k = progress(i, T);
         if (k <= 0) continue;
-        const lift = i ? rnd(i + 200) * 330 - 290 : 20;
+        const lift = i ? rnd(i + 200) * 430 - 340 : 70;
         const ease = k * k * (3 - 2 * k);
         if (k < 1) {
           for (let n = TAIL; n >= 0; n--) {
@@ -287,7 +288,7 @@ export function Night({ config }: SceneProps) {
       if (dome > 0) {
         c.save();
         c.beginPath();
-        c.ellipse(ISRAEL.x, SEA, 280, 296 * dome, 0, Math.PI, 0);
+        c.ellipse(ISRAEL.x, SEA, 282, 372 * dome, 0, Math.PI, 0);
         c.globalAlpha = 0.95;
         c.strokeStyle = `rgba(${MINT},.9)`;
         c.lineWidth = 4;
@@ -299,7 +300,7 @@ export function Night({ config }: SceneProps) {
         c.globalAlpha = 0.3;
         c.lineWidth = 1.6;
         const sweep = ((t * 0.22) % 1) * 1000 - 200;
-        for (let y = 0; y < 8; y++)
+        for (let y = 0; y < 9; y++)
           for (let x = 0; x < 12; x++) {
             const hx = ISRAEL.x - 310 + x * 62 + (y % 2) * 31;
             const hy = SEA - 20 - y * 53;
@@ -358,7 +359,6 @@ export function Night({ config }: SceneProps) {
       <i className="nt-sky is-dawn" />
       <canvas ref={canvas} aria-hidden="true" />
       <div className="nt-words" aria-live="polite">
-        <b ref={clock}>{steps[0].title}</b>
         <p key={flying ? 'air' : at}>{flying ? String(config.air) : steps[at].text}</p>
       </div>
       <span className="nt-place" style={{ left: ISRAEL.x }}>
@@ -369,7 +369,7 @@ export function Night({ config }: SceneProps) {
       </span>
       <div className="nt-hours">
         {steps.map((s, i) => (
-          <button key={s.title} className={`${i === at ? 'is-on' : ''}${i < at ? ' is-past' : ''}`} aria-current={i === at} onClick={() => go(i)}>
+          <button key={s.title} ref={i === 2 ? clock : undefined} className={`${i === at ? 'is-on' : ''}${i < at ? ' is-past' : ''}`} aria-current={i === at} onClick={() => go(i)}>
             {s.title}
           </button>
         ))}

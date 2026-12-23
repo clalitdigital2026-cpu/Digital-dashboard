@@ -2,8 +2,8 @@
 
 export const SEA = 704;
 /** Time flows right to left, like the text, and so does the journey. */
-export const EUROPE = { x: 1655, y: 508 };
-export const ISRAEL = { x: 690, y: 508 };
+export const EUROPE = { x: 1650, y: 484 };
+export const ISRAEL = { x: 690, y: 484 };
 
 export const clamp = (v: number, a = 0, b = 1): number => Math.min(b, Math.max(a, v));
 export const smooth = (v: number, a: number, b: number): number => {
@@ -62,6 +62,7 @@ export function cloud(c: Ctx, at: { x: number; y: number }, rgb: string, on: num
   c.save();
   c.globalAlpha = 1;
   c.translate(at.x, at.y + Math.sin(t * 0.8 + at.x) * 5);
+  c.scale(1.2, 1.2);
   cloudPath(c);
   c.fillStyle = `rgba(8,14,58,${0.82 * body})`;
   c.fill();
@@ -168,9 +169,9 @@ export const galaxy = (w: number): HTMLCanvasElement =>
 
 /** The line between the two clouds. `lift` raises it, for lights that fly higher than the cable. */
 export const route = (k: number, lift = 0): { x: number; y: number } => {
-  const a = { x: EUROPE.x - 130, y: EUROPE.y + 8 };
-  const b = { x: ISRAEL.x + 130, y: ISRAEL.y + 8 };
-  const top = 440 - lift;
+  const a = { x: EUROPE.x - 158, y: EUROPE.y + 10 };
+  const b = { x: ISRAEL.x + 158, y: ISRAEL.y + 10 };
+  const top = 290 - lift;
   const u = 1 - k;
   return { x: u * u * a.x + 2 * u * k * ((a.x + b.x) / 2) + k * k * b.x, y: u * u * a.y + 2 * u * k * top + k * k * b.y };
 };
