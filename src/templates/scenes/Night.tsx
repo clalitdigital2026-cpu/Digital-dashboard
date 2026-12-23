@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { RotateCcw } from 'lucide-react';
 import { lite } from '../../hooks/device';
 import { prefersReducedMotion } from '../../hooks/useMotion';
-import { clamp, cloud, EUROPE, galaxy, glow, ISRAEL, layer, rnd, route, SEA, skyline, smooth, windowsOf } from './night-art';
+import { bolt, clamp, cloud, curtain, EUROPE, galaxy, glow, ISRAEL, layer, LIGHTS, rnd, route, SEA, skyline, smooth, windowsOf } from './night-art';
 import type { SceneProps } from './index';
 
 interface Step {
@@ -21,7 +21,7 @@ const TAIL = lite ? 9 : 20;
 const STARS = lite ? 130 : 300;
 /** Seconds from one moment of the night to the next, and how long to stay there. */
 const TRAVEL = [1.2, 1.9, 6.6, 3.8];
-const STAY = [4.6, 3.4, 4.2];
+const STAY = [4.6, 5.6, 4.2];
 
 const clockAt = (T: number): string => {
   const m = (23 * 60 + Math.round(((T - 1) * 360) / 5) * 5) % 1440;
@@ -88,6 +88,11 @@ export function Night({ config }: SceneProps) {
     const mint = glow(MINT);
     const gold = glow('255,190,110');
     const white = glow('215,225,255');
+    const folds = [curtain('90,255,190', '90,120,255'), curtain('255,90,210', '130,80,255')];
+    // Soft light needs no detail: the northern lights are painted at a quarter of the size.
+    const aurora = layer(Math.ceil(W / 4), 136, () => undefined);
+    const a2 = aurora.getContext('2d')!;
+    a2.globalCompositeOperation = 'lighter';
     const stars = Array.from({ length: STARS }, (_, i) => ({ x: rnd(i) * W, y: rnd(i + 500) ** 1.25 * (SEA - 40), r: 0.7 + rnd(i + 900) ** 3 * 2.4, s: rnd(i + 70) }));
     const stamp = (g: HTMLCanvasElement, x: number, y: number, r: number, a: number) => {
       if (a <= 0.01) return;
@@ -95,11 +100,33 @@ export function Night({ config }: SceneProps) {
       c.drawImage(g, x - r, y - r, r * 2, r * 2);
     };
 
+    const meteor = (n: number, k: number, x0: number, y0: number, a: number) => {
+      const x = x0 - rnd(n) * 700 - k * 420;
+      const y = y0 + rnd(n + 4) * 160 + k * 150;
+      const g = c.createLinearGradient(x, y, x + 190, y - 68);
+      g.addColorStop(0, '#fff');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      c.globalAlpha = Math.sin(k * Math.PI) * a;
+      c.strokeStyle = g;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(x + 190, y - 68);
+      c.stroke();
+    };
+
     let t = 0;
+    /** Seconds since the line was cut. */
+    let s = 0;
+    let last = 0;
     const draw = () => {
       const { T } = night.current;
       const cut = smooth(T, 0.55, 0.72);
       const dark = smooth(T, 0.55, 0.95) * (1 - smooth(T, 1.7, 2));
+      s = T < 0.56 || T > 1.6 ? 0 : prefersReducedMotion() ? 99 : s + t - last;
+      last = t;
+      // Eleven at night: everything is dark, and the systems wait for the way home to open.
+      const hush = smooth(T, 0.62, 0.95) * (1 - smooth(T, 1.08, 1.5));
       const landed = Array.from({ length: FLEET }, (_, i) => progress(i, T)).filter((p) => p >= 1).length / FLEET;
       const dawn = smooth(T, 2.1, 3);
       root.current?.style.setProperty('--dark', dark.toFixed(3));
@@ -128,20 +155,43 @@ export function Night({ config }: SceneProps) {
       c.setTransform(1, 0, 0, 1, ox, 0);
       const fall = (t * 0.16) % 1;
       if (fall < 0.12 && dawn < 0.3) {
-        const n = Math.floor(t * 0.16);
-        const k = fall / 0.12;
-        const x = 1500 - rnd(n) * 700 - k * 420;
-        const y = 90 + rnd(n + 4) * 160 + k * 150;
-        const g = c.createLinearGradient(x, y, x + 190, y - 68);
-        g.addColorStop(0, '#fff');
-        g.addColorStop(1, 'rgba(255,255,255,0)');
-        c.globalAlpha = Math.sin(k * Math.PI);
-        c.strokeStyle = g;
-        c.lineWidth = 3;
-        c.beginPath();
-        c.moveTo(x, y);
-        c.lineTo(x + 190, y - 68);
-        c.stroke();
+        meteor(Math.floor(t * 0.16), fall / 0.12, 1500, 90, 1);
+      }
+      if (hush > 0.01) {
+        // With the lights out, the sky wakes up.
+        c.globalCompositeOperation = 'lighter';
+        const gap = lite ? 34 : 20;
+        a2.clearRect(0, 0, aurora.width, 136);
+        for (let b = 0; b < 2; b++)
+          for (let x = -ox - 60; x < W - ox + 60; x += gap) {
+            const hem = 385 + b * 45 + Math.sin(x * 0.0042 + t * 0.35 + b * 2.1) * 62 + Math.sin(x * 0.011 - t * 0.5) * 22;
+            const tall = 270 + Math.sin(x * 0.007 + t * 0.6 + b) * 80;
+            const a = 0.5 + 0.5 * Math.sin(x * 0.0085 - t * 0.8 + b * 2.6) * Math.sin(x * 0.023 + t * 0.55);
+            a2.globalAlpha = a * (gap / 20) * 0.2;
+            a2.drawImage(folds[b], (x + ox - 46) / 4, (hem - tall) / 4, 23, tall / 4);
+          }
+        c.globalAlpha = hush;
+        c.drawImage(aurora, -ox, 0, W, 544);
+        for (let i = 0; i < 4; i++) {
+          const k = t * 0.42 + i * 0.27;
+          if (k % 1 < 0.45) meteor(Math.floor(k) * 7 + i * 31, (k % 1) / 0.45, 1950 - i * 170, 150, hush * 0.9);
+        }
+        // The coast looks for its systems.
+        for (const [x, y, turn] of [[668, 552, 0], [842, 570, 2.2]]) {
+          const a = -0.72 + Math.sin(t * 0.7 + turn) * 0.42;
+          const beam = c.createRadialGradient(x, y, 10, x, y, 640);
+          beam.addColorStop(0, 'rgba(150,235,255,.5)');
+          beam.addColorStop(1, 'rgba(110,200,255,0)');
+          c.fillStyle = beam;
+          c.globalAlpha = hush * 0.62;
+          c.beginPath();
+          c.moveTo(x, y);
+          c.lineTo(x + Math.cos(a - 0.055) * 900, y + Math.sin(a - 0.055) * 900);
+          c.lineTo(x + Math.cos(a + 0.055) * 900, y + Math.sin(a + 0.055) * 900);
+          c.fill();
+          stamp(cyan, x, y, 34, hush);
+        }
+        c.globalCompositeOperation = 'source-over';
       }
 
       // The moon crosses the sky with the hours, and the sun follows it.
@@ -149,7 +199,7 @@ export function Night({ config }: SceneProps) {
       const mx = 1700 - m * 1185;
       const my = 330 - Math.sin(Math.PI * clamp(0.12 + m * 0.84)) * 200 + smooth(T, 2, 2.9) * 420;
       // It fades while it passes behind the title.
-      const moon = (1 - dawn) * (0.22 + 0.78 * smooth(Math.abs(mx - 1172), 260, 440));
+      const moon = (1 - dawn) * (0.05 + 0.95 * smooth(Math.abs(mx - 1172), 260, 440));
       stamp(white, mx, my, 330, moon * 0.5);
       c.globalAlpha = moon;
       c.fillStyle = '#eef2ff';
@@ -200,9 +250,14 @@ export function Night({ config }: SceneProps) {
       c.globalCompositeOperation = 'source-over';
       c.globalAlpha = 1;
       c.drawImage(town, -ox, 0);
-      const flick = T > 0.5 && T < 0.8 ? rnd(Math.floor(t * 22)) : 1;
-      c.globalAlpha = (1 - cut) * 0.9 * flick;
-      c.drawImage(lightsEurope, -ox, 0);
+      // The old town goes dark one block after another.
+      const block = (W - ox - 1430) / 8;
+      for (let i = 0; i < 8; i++) {
+        const off = smooth(T, 0.54 + i * 0.035, 0.6 + i * 0.035);
+        if (off >= 1) continue;
+        c.globalAlpha = (1 - off) * 0.9 * (off > 0 ? rnd(Math.floor(t * 22) + i) : 1);
+        c.drawImage(lightsEurope, 1430 + ox + i * block, 0, block, SEA, 1430 + i * block, 0, block, SEA);
+      }
       c.globalAlpha = (0.34 + 0.66 * landed) * (1 - dawn * 0.75);
       c.drawImage(lightsIsrael, -ox, 0);
       c.globalAlpha = 1;
@@ -213,8 +268,9 @@ export function Night({ config }: SceneProps) {
 
       c.globalCompositeOperation = 'lighter';
       // The cable, until it is cut: then each half falls back to its own side.
-      const reach = 0.5 * (1 - smooth(T, 0.6, 0.9));
-      if (reach > 0.01) {
+      const stub = 1 - smooth(T, 1.1, 1.4);
+      const reach = 0.5 - 0.39 * smooth(T, 0.6, 0.9);
+      if (stub > 0.01) {
         for (const [a, b] of [[0, reach], [1 - reach, 1]]) {
           c.beginPath();
           for (let i = 0; i <= 24; i++) {
@@ -223,11 +279,11 @@ export function Night({ config }: SceneProps) {
             if (i) c.lineTo(p.x, p.y + sag);
             else c.moveTo(p.x, p.y + sag);
           }
-          c.globalAlpha = 0.22;
+          c.globalAlpha = 0.22 * stub;
           c.strokeStyle = `rgb(${CYAN})`;
           c.lineWidth = 13;
           c.stroke();
-          c.globalAlpha = 0.75;
+          c.globalAlpha = 0.75 * stub;
           c.lineWidth = 2.6;
           c.stroke();
         }
@@ -237,10 +293,55 @@ export function Night({ config }: SceneProps) {
         const p = route(k, (rnd(i + 80) - 0.5) * 70);
         stamp(i % 5 ? cyan : pink, p.x, p.y + (rnd(i + 120) - 0.5) * 26 * Math.sin(k * Math.PI), 7 + rnd(i + 160) * 11, Math.sin(k * Math.PI) * 1.4 * (1 - cut));
       }
-      const spark = clamp((T - 0.56) / 0.36);
+      if (s > 0 && stub > 0.01) {
+        // Both torn ends keep spitting sparks into the sea.
+        for (const [e, side] of [[reach, -1], [1 - reach, 1]]) {
+          const p = route(e);
+          const live = stub * smooth(s, 0.1, 0.5);
+          stamp(white, p.x, p.y, 40 + rnd(Math.floor(t * 24) + side) * 46, live * 0.9);
+          for (let i = 0; i < (lite ? 12 : 26); i++) {
+            const k = (t * (0.7 + rnd(i + 300) * 0.5) + rnd(i + 330)) % 1;
+            stamp(i % 4 ? cyan : gold, p.x + side * (rnd(i + 360) * 150 - 40) * k, p.y - 70 * k * rnd(i + 390) + 250 * k * k, 11 * (1 - k) + 3, live * (1 - k) * 1.3);
+          }
+        }
+        // The lights of the empty cloud pour down.
+        if (s < 3.2)
+          LIGHTS.forEach((l, i) => {
+            if (lite && i % 2) return;
+            const k = clamp((s - 0.1 - l.seed * 1.2) / 1.6);
+            if (k <= 0 || k >= 1) return;
+            stamp(i % 4 ? cyan : pink, EUROPE.x + l.x * 1.2 + Math.sin(k * 5 + i) * 16, EUROPE.y + l.y * 1.2 + k * k * 260, 9, (1 - k) * 1.2);
+          });
+      }
+      const spark = clamp(s / 1.5);
       if (spark > 0 && spark < 1) {
         const p = route(0.5);
-        stamp(white, p.x, p.y, 420 * (1 - spark * 0.5), (1 - spark) ** 2);
+        stamp(white, p.x, p.y, 620 * (1 - spark * 0.5), (1 - spark) ** 2);
+        for (const late of [0, 0.14, 0.3]) {
+          const k = clamp((spark - late) / 0.7);
+          if (k <= 0 || k >= 1) continue;
+          c.globalAlpha = (1 - k) ** 1.6 * 0.9;
+          c.strokeStyle = `rgb(${late === 0.14 ? PINK : CYAN})`;
+          c.lineWidth = 9 * (1 - k) + 1;
+          c.beginPath();
+          c.ellipse(p.x, p.y, 760 * (1 - (1 - k) ** 2), 400 * (1 - (1 - k) ** 2), 0, 0, 7);
+          c.stroke();
+        }
+        // The last current jumps back to both clouds.
+        if (spark < 0.6)
+          for (let i = 0; i < 4; i++) {
+            const n = Math.floor(t * 10) * 13 + i * 97;
+            if (rnd(n) < 0.25) continue;
+            bolt(c, p, route(i % 2), n, 120);
+            c.globalAlpha = (1 - spark / 0.6) * 0.3;
+            c.strokeStyle = `rgb(${CYAN})`;
+            c.lineWidth = 12;
+            c.stroke();
+            c.globalAlpha = 1 - spark / 0.6;
+            c.strokeStyle = '#fff';
+            c.lineWidth = 2.6;
+            c.stroke();
+          }
         for (let i = 0; i < 46; i++) {
           const a = rnd(i) * 6.28;
           const d = (60 + rnd(i + 9) * 330) * (1 - (1 - spark) ** 2);
@@ -261,13 +362,32 @@ export function Night({ config }: SceneProps) {
         }
       for (let i = 0; i < FLEET; i++) {
         const k = progress(i, T);
-        if (k <= 0) continue;
+        // Until its turn comes, each one circles the dark cloud.
+        const out = smooth(s, 0.5 + rnd(i + 420) * 0.5, 2);
+        const go = smooth(k, 0, 0.22);
+        const ring = (back: number) => {
+          const a = t * 1.15 + (i / FLEET) * 6.283 - back;
+          return { x: EUROPE.x + Math.cos(a) * 208 * out, y: EUROPE.y + 6 + (Math.sin(a) * 62 - Math.cos(a) * 26) * out, near: 0.72 + 0.28 * Math.sin(a) };
+        };
+        if (k <= 0) {
+          if (out > 0)
+            for (let n = lite ? 4 : 9; n >= 0; n--) {
+              const p = ring(n * (lite ? 0.055 : 0.028));
+              stamp(i ? (i % 3 ? cyan : mint) : pink, p.x, p.y, (i ? 20 : 40) * p.near * (1 - n / 13), out * p.near * (n ? 0.4 : 1) * (1 - n / 10));
+            }
+          continue;
+        }
         const lift = i ? rnd(i + 200) * 430 - 340 : 70;
         const ease = k * k * (3 - 2 * k);
         if (k < 1) {
           for (let n = TAIL; n >= 0; n--) {
             const p = route(clamp(ease - (n * 0.2) / TAIL), lift);
-            stamp(i ? (i % 3 ? cyan : mint) : pink, p.x, p.y, (i ? 22 : 46) * (1 - n / (TAIL + 3)), (n ? 0.5 : 1) * (1 - n / (TAIL + 1)) ** 1.5 * Math.min(1, k * 8));
+            if (go < 1 && out > 0) {
+              const from = ring(n * 0.02);
+              p.x += (from.x - p.x) * (1 - go);
+              p.y += (from.y - p.y) * (1 - go);
+            }
+            stamp(i ? (i % 3 ? cyan : mint) : pink, p.x, p.y, (i ? 22 : 46) * (1 - n / (TAIL + 3)), (n ? 0.5 : 1) * (1 - n / (TAIL + 1)) ** 1.5 * (out > 0 ? 1 : Math.min(1, k * 8)));
           }
         } else {
           // A ring where it touched down.
