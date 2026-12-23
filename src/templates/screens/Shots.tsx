@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { asset } from '../../data';
+import { setShot, useShot } from '../../hooks/shot';
 import { prefersReducedMotion } from '../../hooks/useMotion';
 import type { ScreenProps } from './index';
 
@@ -12,6 +13,7 @@ interface Shot {
 /**
  * Real product screenshots inside the phone. A picture taller than the screen scrolls by itself, and a tap moves on.
  * { "screen": "shots", "shots": [{ "src": "assets/screenshots/x.webp", "alt": "..." }] }
+ * With "button" (and "icon") on every picture, buttons beside the phone change them too.
  */
 export function Shots(props: ScreenProps<{ shots?: Shot[] }>) {
   // Another station brings another set, which starts again from its first picture.
@@ -20,12 +22,14 @@ export function Shots(props: ScreenProps<{ shots?: Shot[] }>) {
 
 function Player({ config, interactive }: ScreenProps<{ shots?: Shot[] }>) {
   const shots = config.shots ?? [];
-  const [at, setAt] = useState(0);
+  const at = Math.min(useShot(), Math.max(0, shots.length - 1));
   const [ready, setReady] = useState(-1);
   const box = useRef<HTMLDivElement>(null);
   const pan = useRef<gsap.core.Tween | null>(null);
   const many = shots.length > 1;
-  const next = () => setAt((i) => (i + 1) % shots.length);
+  const next = () => setShot((at + 1) % shots.length);
+
+  useLayoutEffect(() => setShot(0), []);
 
   useEffect(() => {
     if (ready !== at) return;
@@ -39,7 +43,7 @@ function Player({ config, interactive }: ScreenProps<{ shots?: Shot[] }>) {
       pan.current?.kill();
       window.clearTimeout(timer);
     };
-    // `next` only depends on the number of pictures.
+    // `next` only depends on `at` and the number of pictures.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, at, many, interactive]);
 
@@ -53,7 +57,7 @@ function Player({ config, interactive }: ScreenProps<{ shots?: Shot[] }>) {
       {many && (
         <div className="shots-dots">
           {shots.map((s, i) => (
-            <button key={s.src} className={i === at ? 'is-on' : ''} aria-label={s.alt} aria-current={i === at} onClick={() => setAt(i)} />
+            <button key={s.src} className={i === at ? 'is-on' : ''} aria-label={s.alt} aria-current={i === at} onClick={() => setShot(i)} />
           ))}
         </div>
       )}
