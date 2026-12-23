@@ -943,11 +943,5 @@ button:hover > .play {
 .sources.is-around li:nth-child(3) { left: 966px; right: auto; top: 806px; }
 .sources.is-around li:nth-child(4) { left: 634px; right: auto; top: 806px; }
 .sources.is-around li:nth-child(5) { left: 600px; right: auto; top: 318px; }
-.ai-call { position: absolute; left: 780px; top: 562px; translate: -50% -50%; width: 380px; padding: 40px 0; text-align: center; font-size: 34px; line-height: 1.25; color: #fff; background: radial-gradient(closest-side, rgba(18, 8, 66, 0.9), rgba(18, 8, 66, 0.72) 60%, transparent); }
-.ai-call b { display: block; font-size: 46px; font-weight: 800; }
-.ai-call svg { display: block; margin: 0 auto 6px; color: #ff8fdf; animation: call-tap 1.6s ease-in-out infinite; }
-@keyframes call-tap { 0%, 100% { transform: none; } 50% { transform: scale(0.86); } }
 .phone-wide .sources .is-letter { height: 106px; font-size: 42px; }
 .phone-wide .sources .is-letter i { width: 82px; height: 82px; font-size: 45px; }
-.phone-wide .ai-call { font-size: 40px; }
-.phone-wide .ai-call b { font-size: 52px; }

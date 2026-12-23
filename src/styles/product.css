@@ -323,3 +323,9 @@
 /* Drawn over the product's screen, never inside its design. */
 .look { position: absolute; z-index: 5; box-sizing: border-box; pointer-events: none; opacity: 0; border: 3px solid #ff3cc0; box-shadow: 0 0 20px 3px rgba(255, 40, 184, 0.6), 0 0 0 1200px rgba(12, 16, 60, 0.2); transition: opacity 0.45s, left 0.7s cubic-bezier(0.5, 0, 0.2, 1), top 0.7s cubic-bezier(0.5, 0, 0.2, 1), width 0.7s cubic-bezier(0.5, 0, 0.2, 1), height 0.7s cubic-bezier(0.5, 0, 0.2, 1), border-radius 0.7s; }
 .look.is-on { opacity: 1; }
+/* Sends the eye from the words to the buttons in the picture. */
+.copy-call { display: flex; align-items: center; gap: 18px; margin-top: 64px; font-size: 39px; font-weight: 700; color: #fff; white-space: nowrap; }
+.copy-call svg { flex: none; color: #ff8fdf; }
+.copy-call svg:last-child { animation: call-go 1.6s ease-in-out infinite; }
+@keyframes call-go { 0%, 100% { transform: none; } 50% { transform: translateX(-16px); } }
+.phone-wide .copy-call { margin-top: 52px; font-size: 50px; }

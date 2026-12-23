@@ -171,6 +171,13 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
               ))}
             </ul>
           )}
+          {section.call && (
+            <p className="copy-call" data-in>
+              <LineIcon name="click" size={46} stroke={2} />
+              {section.call}
+              <ArrowLeft size={44} strokeWidth={2.4} />
+            </p>
+          )}
           {section.demo && <DemoButton label={section.demo} />}
           {section.note && (
             <p className="copy-note" data-in>
