@@ -49,6 +49,13 @@
     "sources": [
       {
         "icon": "languages",
+        "letter": "א",
+        "label": "עברית",
+        "opens": "demo",
+        "value": "he"
+      },
+      {
+        "icon": "languages",
         "letter": "ع",
         "label": "العربية",
         "opens": "demo",
@@ -63,13 +70,6 @@
       },
       {
         "icon": "languages",
-        "letter": "Fr",
-        "label": "Français",
-        "opens": "demo",
-        "value": "fr"
-      },
-      {
-        "icon": "languages",
         "letter": "En",
         "label": "English",
         "opens": "demo",
@@ -77,12 +77,16 @@
       },
       {
         "icon": "languages",
-        "letter": "א",
-        "label": "עברית",
+        "letter": "Fr",
+        "label": "Français",
         "opens": "demo",
-        "value": "he"
+        "value": "fr"
       }
-    ]
+    ],
+    "call": {
+      "title": "לחצו על שפה",
+      "text": "ונסו את הצ׳אט"
+    }
   },
   "isPlaceholder": false,
   "sourcePresentation": "proposal_languagechatbot_Itawawrds.pptx",

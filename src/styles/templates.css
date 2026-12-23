@@ -926,15 +926,28 @@ button:hover > .play {
   color: #cfdbf5;
   text-align: center;
 }
-/* A language shows a letter of its own script, and opens the demonstration in that language. */
-.sources .is-letter { gap: 16px; height: 78px; padding-inline: 10px 28px; font-size: 31px; transition: border-color 0.3s, background 0.3s; }
-.sources .is-letter i { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; font-style: normal; font-size: 32px; line-height: 1; font-weight: 800; color: #071342; background: #6ff1ff; }
-.sources .is-letter button::after { content: ''; position: absolute; inset: -8px; }
-.sources .is-letter:hover { border-color: #ff8fdf; background: rgba(60, 14, 96, 0.92); }
-.sources li:nth-child(5) { left: 690px; top: 128px; }
-.phone-wide .sources .is-letter { height: 92px; font-size: 38px; }
-.phone-wide .sources .is-letter i { width: 72px; height: 72px; font-size: 40px; }
-.sources .is-letter { pointer-events: auto; }
-.sources .is-letter:nth-child(1), .sources .is-letter:nth-child(3) { top: 226px; }
-.sources .is-letter:nth-child(3) { left: 456px; }
-.sources .is-letter:nth-child(5) { top: 116px; }
+/* Languages around the globe: each shows a letter of its own script and opens the demonstration in that language. */
+.sources .is-letter { isolation: isolate; translate: -50% -50%; gap: 18px; height: 100px; padding-inline: 12px 36px; font-size: 40px; font-weight: 700; pointer-events: auto; border: 2.6px solid #ff8fdf; background: linear-gradient(#35106a, #1b0a48); box-shadow: 0 0 26px 2px rgba(255, 40, 184, 0.4), 0 10px 26px rgba(4, 6, 40, 0.5); }
+.sources .is-letter i { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; font-style: normal; font-size: 42px; line-height: 1; font-weight: 800; color: #071342; background: #6ff1ff; }
+.sources .is-letter button::after { content: ''; position: absolute; inset: -10px; }
+/* One button lights up at a time, clockwise, and calls for a press. */
+.sources .is-letter::before { content: ''; position: absolute; z-index: -1; inset: -2.6px; border-radius: inherit; background: radial-gradient(120% 160% at 30% 0, #ff5fcf 0%, #f01fae 48%, #b80d86 100%); box-shadow: 0 0 44px 10px rgba(255, 40, 184, 0.75); opacity: 0; animation: source-call 8s 1.8s infinite; }
+.sources .is-letter:nth-child(2)::before { animation-delay: 3.4s; }
+.sources .is-letter:nth-child(3)::before { animation-delay: 5s; }
+.sources .is-letter:nth-child(4)::before { animation-delay: 6.6s; }
+.sources .is-letter:nth-child(5)::before { animation-delay: 8.2s; }
+.sources .is-letter:is(:hover, :active, :focus-within)::before { animation: none; opacity: 1; }
+@keyframes source-call { 0% { opacity: 0; } 5%, 15% { opacity: 1; } 21%, 100% { opacity: 0; } }
+.sources.is-around li:nth-child(1) { left: 780px; right: auto; top: 172px; }
+.sources.is-around li:nth-child(2) { left: 960px; right: auto; top: 318px; }
+.sources.is-around li:nth-child(3) { left: 966px; right: auto; top: 806px; }
+.sources.is-around li:nth-child(4) { left: 634px; right: auto; top: 806px; }
+.sources.is-around li:nth-child(5) { left: 600px; right: auto; top: 318px; }
+.ai-call { position: absolute; left: 780px; top: 562px; translate: -50% -50%; width: 380px; padding: 40px 0; text-align: center; font-size: 34px; line-height: 1.25; color: #fff; background: radial-gradient(closest-side, rgba(18, 8, 66, 0.9), rgba(18, 8, 66, 0.72) 60%, transparent); }
+.ai-call b { display: block; font-size: 46px; font-weight: 800; }
+.ai-call svg { display: block; margin: 0 auto 6px; color: #ff8fdf; animation: call-tap 1.6s ease-in-out infinite; }
+@keyframes call-tap { 0%, 100% { transform: none; } 50% { transform: scale(0.86); } }
+.phone-wide .sources .is-letter { height: 106px; font-size: 42px; }
+.phone-wide .sources .is-letter i { width: 82px; height: 82px; font-size: 45px; }
+.phone-wide .ai-call { font-size: 40px; }
+.phone-wide .ai-call b { font-size: 52px; }
