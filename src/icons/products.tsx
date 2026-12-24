@@ -190,6 +190,21 @@ export const productIcons: Record<string, ReactNode> = {
       <g className="k-shift" style={v({ y: '-3px' })}>{heart(74, 76, 1.5)}</g>
     </>
   ),
+  'chat-actions': (
+    <>
+      <path className="w" d="M18 10h64a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12H48L30 92V78H18A12 12 0 0 1 6 66V22a12 12 0 0 1 12-12Z" />
+      {[[36, 32], [64, 32], [36, 57], [64, 57]].map(([x, y], i) => (
+        <rect key={i} className="m k-beat" style={v({ i: i * 3 })} x={x - 9} y={y - 8} width="18" height="16" rx="5" />
+      ))}
+    </>
+  ),
+  approvals: (
+    <>
+      <path className="w" d={DOC} />
+      <path className="w" d="M34 34h20M34 48h30M34 62h16" opacity=".8" />
+      <g className="k-shift" style={v({ y: '-3px' })}>{check(74, 74, 18)}</g>
+    </>
+  ),
   'service-bot': (
     <>
       <path className="w" d="M50 12v10" />

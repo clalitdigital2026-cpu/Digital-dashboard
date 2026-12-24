@@ -1,44 +1,81 @@
 {
   "id": "sick-note-chat",
   "categoryId": "ai",
-  "title": "אישור מחלה בצ׳אט",
-  "subtitle": "מספרים מה קרה, והבקשה נשלחת",
-  "description": "כותבים במילים שלכם, הצ׳אט פותח טופס קצר ושולח. במקרים רבים האישור מגיע תוך 15 דקות.",
-  "icon": "ai-summary",
+  "title": "אישורים בצ׳אט",
+  "subtitle": "מבקשים במילים שלכם",
+  "description": "אישור מצב בריאות, סיכום מידע רפואי, אישור מחלת ילד ואישור מחלה, הכול מתוך השיחה.",
+  "icon": "approvals",
   "iconAnimation": "loop",
   "template": "phone",
   "sections": [
     {
       "id": "overview",
       "label": "סקירה",
-      "icon": "info"
+      "icon": "info",
+      "view": "scene",
+      "config": {
+        "scene": "approvals",
+        "note": "הבקשות להמחשה",
+        "approvals": [
+          {
+            "art": "health",
+            "title": "אישור מצב בריאות",
+            "ask": "צריך אישור על מצב הבריאות שלי"
+          },
+          {
+            "art": "summary",
+            "title": "סיכום מידע רפואי",
+            "sub": "בעברית ובאנגלית",
+            "ask": "אפשר סיכום מידע רפואי באנגלית?"
+          },
+          {
+            "art": "child",
+            "title": "אישור מחלת ילד",
+            "ask": "הבת שלי חולה, צריך אישור"
+          },
+          {
+            "art": "sick",
+            "title": "אישור מחלה",
+            "ask": "אני רוצה אישור מחלה לעבודה"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo",
+      "label": "הדמיה",
+      "icon": "smartphone",
+      "view": "phone",
+      "subtitle": "כך מבקשים אישור מחלה",
+      "text": "כותבים במילים שלכם, הצ׳אט פותח טופס קצר ושולח. במקרים רבים האישור מגיע תוך 15 דקות.",
+      "highlights": [
+        {
+          "icon": "chat",
+          "label": "מילים חופשיות"
+        },
+        {
+          "icon": "pen",
+          "label": "טופס קצר"
+        },
+        {
+          "icon": "clock",
+          "label": "מענה מהיר"
+        }
+      ]
     },
     {
       "id": "data",
       "label": "במספרים",
       "icon": "chart",
       "view": "data",
-      "subtitle": "מתחילת הדרך",
+      "subtitle": "אישורי מחלה, מתחילת הדרך",
       "text": "בקשות לאישורי מחלה שהוגשו דרך הצ׳אט.",
       "config": {
         "variant": "figures"
       }
     }
   ],
-  "highlights": [
-    {
-      "icon": "chat",
-      "label": "מילים חופשיות"
-    },
-    {
-      "icon": "pen",
-      "label": "טופס קצר"
-    },
-    {
-      "icon": "clock",
-      "label": "מענה מהיר"
-    }
-  ],
+  "highlights": [],
   "metrics": [
     {
       "label": "בקשות בשלושה חודשים",
@@ -75,7 +112,8 @@
         "src": "assets/screenshots/sick-note-4.webp",
         "alt": "הבקשה נשלחה"
       }
-    ]
+    ],
+    "auto": true
   },
   "isPlaceholder": false,
   "sourcePresentation": "IT_Awards_2026_Clalit_AI_Approvals.pptx",

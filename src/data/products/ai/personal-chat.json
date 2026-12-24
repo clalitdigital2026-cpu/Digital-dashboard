@@ -1,17 +1,19 @@
 {
   "id": "personal-chat",
   "categoryId": "ai",
-  "title": "בוט AI",
-  "subtitle": "יודע מה מחכה לך",
-  "description": "לא רק עונה על שאלות: הבוט מציג תורים, מרשמים ותוצאות שמחכים, ומציע מה לעשות.",
-  "icon": "neta",
+  "title": "פעולות נפוצות בצ׳אט",
+  "subtitle": "ארבע פעולות, בשיחה אחת",
+  "description": "הצ׳אט מראה מה מחכה לך, ומציע מה לעשות.",
+  "icon": "chat-actions",
   "iconAnimation": "loop",
-  "template": "ai",
+  "template": "scene",
   "sections": [
     {
       "id": "overview",
       "label": "סקירה",
-      "icon": "info"
+      "icon": "info",
+      "layout": "split",
+      "call": "לחצו על פעולה ונסו בעצמכם"
     },
     {
       "id": "demo",
@@ -19,7 +21,7 @@
       "icon": "click",
       "view": "phone",
       "subtitle": "נסו בעצמכם",
-      "text": "בוחרים בן משפחה, והבוט מראה מה מחכה לו ומה אפשר לעשות עכשיו.",
+      "text": "בוחרים בן משפחה, והצ׳אט מראה מה מחכה לו ומה אפשר לעשות עכשיו.",
       "highlights": [
         {
           "icon": "family",
@@ -44,27 +46,14 @@
       "label": "במספרים",
       "icon": "chart",
       "view": "data",
-      "subtitle": "הבוט של כללית היום",
-      "text": "הבסיס שעליו נבנה הבוט.",
+      "subtitle": "הצ׳אט של כללית היום",
+      "text": "הבסיס שעליו נבנו הפעולות הנפוצות.",
       "config": {
         "variant": "figures"
       }
     }
   ],
-  "highlights": [
-    {
-      "icon": "calendar-check",
-      "label": "תורים"
-    },
-    {
-      "icon": "pill",
-      "label": "מרשמים"
-    },
-    {
-      "icon": "family",
-      "label": "כל המשפחה"
-    }
-  ],
+  "highlights": [],
   "metrics": [
     {
       "label": "לקוחות משתמשים בדיגיטל",
@@ -74,7 +63,7 @@
       "prefix": "כ־"
     },
     {
-      "label": "שאילתות לבוט בחודש",
+      "label": "שאילתות בצ׳אט בחודש",
       "value": 500000,
       "suffix": "",
       "isPlaceholder": false,
@@ -84,23 +73,27 @@
   "images": [],
   "videos": [],
   "sceneConfig": {
-    "shape": "brain",
-    "sources": [
+    "scene": "actions",
+    "actions": [
       {
-        "icon": "calendar",
-        "label": "תורים"
+        "art": "visits",
+        "title": "תורים",
+        "ask": "אילו תורים יש לי?"
       },
       {
-        "icon": "pill",
-        "label": "מרשמים"
+        "art": "prescriptions",
+        "title": "מרשמים",
+        "ask": "איזה מרשם מחכה לי?"
       },
       {
-        "icon": "flask",
-        "label": "תוצאות בדיקות"
+        "art": "tests",
+        "title": "תוצאות בדיקות",
+        "ask": "הגיעו תוצאות הבדיקות?"
       },
       {
-        "icon": "file",
-        "label": "טופסי 17"
+        "art": "forms",
+        "title": "טופסי 17",
+        "ask": "יש לי טופס 17?"
       }
     ]
   },
