@@ -304,6 +304,9 @@
 .demo-buttons .demo-button { min-width: 500px; margin-top: 0; }
 .demo-buttons .demo-button + .demo-button::before { animation-delay: 1.4s; }
 .demo-button:active { transform: scale(0.97); }
+.demo-button.is-violet { border-color: #cfc0ff; background: radial-gradient(120% 160% at 30% 0, #a98bff 0%, #7546f2 48%, #4c22c4 100%); box-shadow: 0 0 34px 4px rgba(125, 84, 255, 0.5); }
+.demo-button.is-violet i { color: #6233e0; }
+.demo-button.is-violet::before { border-color: #a88cff; }
 .demo-button.is-busy { border-color: rgba(255, 143, 223, 0.5); background: rgba(75, 18, 104, 0.6); box-shadow: none; }
 .demo-button.is-busy i { color: #fff; background: rgba(255, 90, 203, 0.4); }
 .demo-button.is-busy::before { animation: none; }

@@ -63,12 +63,12 @@ const after = (l: Language) => LANGUAGES[(LANGUAGES.indexOf(l) + 1) % LANGUAGES.
 /** The languages written into the Hebrew bot, one in each demonstration of the automatic recognition. */
 const WRITTEN = ['ru', 'ar', 'fr', 'en'].map((id) => LANGUAGES.find((l) => l.id === id)!);
 
-/** `rest` shows a conversation that already took place, `answer` one that has just ended. In `detect` the bot changes its own language. */
-type Phase = 'rest' | 'menu' | 'type' | 'review' | 'think' | 'detect' | 'answer';
+/** `rest` shows a conversation that already took place, `answer` one that has just ended. */
+type Phase = 'rest' | 'menu' | 'type' | 'review' | 'think' | 'answer';
 
 const AFTER_TOUCH = 14;
 /** How long each phase lasts in a guided demonstration, in seconds. */
-const WAIT = { rest: 1, menu: 2.2, review: 1.6, think: 1.6, detect: 2.6, answer: 5 };
+const WAIT = { rest: 1, menu: 2.2, review: 1.6, think: 1.6, answer: 5 };
 /** With nobody around, the demonstration starts by itself. */
 const ALONE = 12;
 
@@ -78,7 +78,6 @@ const LOOK: Partial<Record<Phase, { at: string; room: number; round?: number }>>
   type: { at: '.cb-field', room: 5 },
   review: { at: '.cb-send', room: 7 },
   think: { at: '.cb-say', room: 6, round: 22 },
-  detect: { at: '.cb-lang', room: 6 },
   answer: { at: '.cb-told', room: 6, round: 24 },
 };
 
@@ -94,7 +93,7 @@ export function Languages() {
     return LANGUAGES.find((l) => l.id === id);
   });
   const [lang, setLang] = useState(asked === HEBREW ? LANGUAGES[0] : HEBREW);
-  /** The language of the conversation. The bot around it may still be in another one. */
+  /** The language of the conversation. When it was recognized, the bot around it stays in its own. */
   const [said, setSaid] = useState(lang);
   const written = useRef(0);
   const [next, setNext] = useState(asked ?? LANGUAGES[0]);
@@ -140,7 +139,7 @@ export function Languages() {
   useEffect(() => {
     if (phase === 'type' || (phase === 'rest' && demo === 'fly')) return;
     const own = !guided || (touched && phase === 'review');
-    const wait = phase === 'think' || phase === 'detect' ? WAIT[phase] : !own ? WAIT[phase] : phase === 'rest' && !touched ? ALONE : AFTER_TOUCH;
+    const wait = phase === 'think' ? WAIT.think : !own ? WAIT[phase] : phase === 'rest' && !touched ? ALONE : AFTER_TOUCH;
     const t = window.setTimeout(() => {
       if (phase === 'rest') {
         if (!guided) startDemo(detects ? 'choose' : 'detect');
@@ -150,10 +149,7 @@ export function Languages() {
         if (guided) write(next);
         else setPhase(before.current);
       } else if (phase === 'review') setPhase('think');
-      else if (phase === 'think' && said !== lang) {
-        setLang(said);
-        setPhase('detect');
-      } else if (phase === 'think' || phase === 'detect') setPhase('answer');
+      else if (phase === 'think') setPhase('answer');
       else if (guided) setDemo('done');
       else {
         setTouched(false);
@@ -162,7 +158,7 @@ export function Languages() {
       }
     }, wait * 1000);
     return () => window.clearTimeout(t);
-  }, [phase, demo, guided, detects, touched, next, thanks, said, lang]);
+  }, [phase, demo, guided, detects, touched, next, thanks]);
 
   useEffect(() => {
     if (phase !== 'type') return;
@@ -202,7 +198,7 @@ export function Languages() {
           terms: lang.terms,
           open: phase === 'menu',
           onOpen: () => {
-            if (phase === 'think' || phase === 'detect') return;
+            if (phase === 'think') return;
             lead();
             before.current = phase === 'answer' ? 'answer' : 'rest';
             setPhase('menu');
@@ -251,7 +247,7 @@ export function Languages() {
         {!writing && (
           <div className="cb-talk" lang={said.id} dir={said.dir}>
             <p className="cb-say">{said.say}</p>
-            {phase === 'think' || phase === 'detect' ? (
+            {phase === 'think' ? (
               <Dots />
             ) : (
               <div className="cb-told">

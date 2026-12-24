@@ -12,7 +12,7 @@ export function DemoButton({ label, kind }: { label: string; kind?: string }) {
   const busy = mine && (demo === 'fly' || demo === 'run');
   const again = mine && demo === 'done';
   return (
-    <button className={`demo-button${busy ? ' is-busy' : ''}`} disabled={busy} onClick={() => startDemo(kind)} data-in={kind === undefined || undefined}>
+    <button className={`demo-button${kind === 'detect' ? ' is-violet' : ''}${busy ? ' is-busy' : ''}`} disabled={busy} onClick={() => startDemo(kind)} data-in={kind === undefined || undefined}>
       <i>{again ? <RotateCcw size={30} strokeWidth={2.6} /> : <Play size={30} fill="currentColor" strokeWidth={0} />}</i>
       {busy ? 'מסתכלים בטלפון' : again && kind === undefined ? 'עוד הדגמה' : label}
     </button>
