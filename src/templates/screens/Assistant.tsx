@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { takeAsked } from '../../hooks/demo';
 import { prefersReducedMotion } from '../../hooks/useMotion';
 import { BotShell, Dots, Notice, PEOPLE, People, Thumbs, type Person } from './bot-shell';
 
@@ -23,8 +24,8 @@ const TOPICS: Topic[] = [
     label: 'תורים',
     ask: (n) => `אילו תורים יש ל${n}?`,
     actions: [
-      { label: 'צפייה בתורים', answer: (n) => `אלה התורים הקרובים של ${n}:`, rows: ['רופא משפחה', 'רופא עיניים', 'בדיקת דם'] },
-      { label: 'זימון תור חדש', answer: () => 'לאיזה רופא לזמן את התור?', rows: ['רופא משפחה', 'רופא מקצועי'] },
+      { label: 'צפייה בתורים', answer: (n) => `אלה התורים הקרובים של ${n}:`, rows: ['רופא משפחה', 'בדיקת דם'] },
+      { label: 'זימון תור חדש', answer: () => 'אלה התורים הקרובים, בהתאם להעדפות שלך:', rows: ['מחר, 16:40', 'יום ראשון, 08:20'] },
     ],
   },
   {
@@ -69,7 +70,12 @@ const AFTER_TOUCH = 16;
 /** The personal bot of the Clalit app, acted out. Nothing leaves the screen, and leaving the station starts it over. */
 export function Assistant() {
   const [person, setPerson] = useState(NOAM);
-  const [topic, setTopic] = useState<Topic | null>(null);
+  // An action that was pressed on the overview is already open here.
+  const [asked] = useState(() => {
+    const id = takeAsked();
+    return TOPICS.find((t) => t.id === id) ?? null;
+  });
+  const [topic, setTopic] = useState<Topic | null>(asked);
   const [action, setAction] = useState<Action | null>(null);
   const [said, setSaid] = useState('');
   const [phase, setPhase] = useState<Phase>('home');
@@ -78,7 +84,7 @@ export function Assistant() {
   const [thanks, setThanks] = useState(-1);
   const [touched, setTouched] = useState(false);
   /** Which button the screen presses by itself next. */
-  const [turn, setTurn] = useState(1);
+  const [turn, setTurn] = useState(asked ? TOPICS.indexOf(asked) : 1);
   const list = useRef<HTMLDivElement>(null);
   const typing = useRef(0);
 
