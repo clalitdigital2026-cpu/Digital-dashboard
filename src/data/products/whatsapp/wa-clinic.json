@@ -1,0 +1,139 @@
+{
+  "categoryId": "whatsapp",
+  "iconAnimation": "loop",
+  "template": "scene",
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "isPlaceholder": false,
+  "sourceSlides": [],
+  "id": "wa-clinic",
+  "title": "וואטסאפ מרפאתי",
+  "subtitle": "המרפאה שלי, במרחק הודעה",
+  "description": "תורים, מרשמים, אישורים ומידע על המרפאה, בשיחה אחת בוואטסאפ.",
+  "icon": "wa-clinic",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "במרפאה",
+      "icon": "clinic"
+    },
+    {
+      "id": "chat",
+      "label": "השיחה",
+      "icon": "chat",
+      "view": "phone",
+      "subtitle": "מתחילים בתעודת זהות",
+      "text": "מזדהים, בוחרים שירות ויוצאים לדרך. אפשר לנסות.",
+      "note": "הדמיה להמחשה. הפרטים והמועדים בדויים.",
+      "highlights": [
+        {
+          "icon": "calendar",
+          "label": "תורים"
+        },
+        {
+          "icon": "pill",
+          "label": "מרשמים"
+        },
+        {
+          "icon": "file-check",
+          "label": "אישורים"
+        }
+      ],
+      "config": {
+        "screen": "chat",
+        "theme": "whatsapp",
+        "name": "המרפאה שלי",
+        "script": [
+          {
+            "from": "bot",
+            "text": "שלום, כאן המרפאה שלך. מה מספר תעודת הזהות?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "הקלדת תעודת זהות"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "תודה. במה אפשר לעזור?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "תור לרפואת משפחה",
+              "תור לרפואת ילדים",
+              "תור לבדיקת דם"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "שלחנו קוד חד־פעמי. אפשר להקליד אותו כאן."
+          },
+          {
+            "from": "user",
+            "options": [
+              "482 915"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "אלה המועדים הקרובים. מה מתאים?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "מחר, 09:20",
+              "יום ראשון, 08:00"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "התור נקבע",
+            "kind": "card"
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [],
+  "sceneConfig": {
+    "scene": "clinic",
+    "sign": "המרפאה שלי",
+    "name": "המרפאה שלי",
+    "note": "השיחות להמחשה. לתורים ולבקשות נדרשת הרשמה לכללית און־ליין",
+    "requests": [
+      {
+        "icon": "flask",
+        "title": "בדיקת דם",
+        "ask": "אפשר תור לבדיקת דם?",
+        "answer": "התור נקבע. נתראה במרפאה!",
+        "room": "nurse"
+      },
+      {
+        "icon": "pill",
+        "title": "חידוש מרשם",
+        "ask": "צריך לחדש מרשם קבוע",
+        "answer": "הבקשה הגיעה לרופאה",
+        "room": "doctor"
+      },
+      {
+        "icon": "file-check",
+        "title": "טופס 17",
+        "ask": "אני צריכה טופס 17",
+        "answer": "הבקשה התקבלה במרפאה",
+        "room": "office"
+      },
+      {
+        "icon": "clock",
+        "title": "שעות פעילות",
+        "ask": "עד מתי פתוח היום?",
+        "answer": "היום פתוח עד 19:00",
+        "room": "door"
+      }
+    ]
+  },
+  "sourcePresentation": "https://www.clalit.co.il/he/info/services/Pages/whatsApp_Bot.aspx",
+  "order": 2
+}

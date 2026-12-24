@@ -1,0 +1,148 @@
+{
+  "categoryId": "whatsapp",
+  "iconAnimation": "loop",
+  "template": "scene",
+  "metrics": [],
+  "images": [],
+  "videos": [],
+  "isPlaceholder": false,
+  "sourceSlides": [],
+  "id": "wa-mind",
+  "title": "וואטסאפ בריאות הנפש",
+  "subtitle": "הכוונה ראשונית, בשיחה אחת",
+  "description": "שאלון קצר בוואטסאפ, ובסופו הכוונה למידע, לכלים לעזרה עצמית, לתמיכה או לגורם מקצועי.",
+  "icon": "wa-mind",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "המחשה",
+      "icon": "sparkles"
+    },
+    {
+      "id": "chat",
+      "label": "השיחה",
+      "icon": "chat",
+      "view": "phone",
+      "subtitle": "כמה שאלות, וכיוון",
+      "text": "עונים בקצב שלכם ומקבלים הכוונה ראשונית. אפשר לנסות.",
+      "note": "הדמיה להמחשה. הבוט לא מאבחן ולא מחליף טיפול מקצועי.",
+      "config": {
+        "screen": "chat",
+        "theme": "whatsapp",
+        "name": "בריאות הנפש",
+        "script": [
+          {
+            "from": "bot",
+            "text": "שלום, אני הבוט של כללית לבריאות הנפש. למי השאלון?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "בשבילי",
+              "בשביל הילד או הילדה שלי"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "מה מורגש בתקופה האחרונה?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "קושי בשינה",
+              "מתח מתמשך",
+              "תחושת הצפה"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "ועד כמה זה משפיע על היום שלך?"
+          },
+          {
+            "from": "user",
+            "options": [
+              "קצת",
+              "במידה בינונית"
+            ]
+          },
+          {
+            "from": "bot",
+            "text": "תודה על השיתוף. הנה כיוון ראשוני:"
+          },
+          {
+            "from": "bot",
+            "text": "כלים לעזרה עצמית",
+            "kind": "doc"
+          },
+          {
+            "from": "bot",
+            "text": "אפשר גם לפנות לתמיכה או לגורם מקצועי. במצב חירום פונים מיד לעזרה דחופה."
+          }
+        ]
+      }
+    }
+  ],
+  "highlights": [],
+  "sceneConfig": {
+    "scene": "mind",
+    "words": [
+      "חרדה",
+      "הצפה",
+      "קושי בשינה",
+      "מתח"
+    ],
+    "moments": [
+      {
+        "title": "עומס",
+        "text": "כשהכול מסתבך, כותבים לבוט בוואטסאפ"
+      },
+      {
+        "title": "שאלון קצר",
+        "text": "עונים על כמה שאלות, והקשר מתחיל להשתחרר"
+      },
+      {
+        "title": "הכוונה",
+        "text": "מקבלים כיוון ראשוני, לפי התשובות"
+      },
+      {
+        "title": "גם להורים",
+        "text": "הורים ממלאים שאלון, ומקבלים הכוונה לילד"
+      }
+    ],
+    "talk": [
+      {
+        "from": "bot",
+        "text": "מה מורגש בתקופה האחרונה?"
+      },
+      {
+        "from": "user",
+        "text": "קשה לי להירדם"
+      },
+      {
+        "from": "bot",
+        "text": "ועד כמה זה משפיע על היום?"
+      }
+    ],
+    "ways": [
+      {
+        "icon": "book",
+        "title": "מידע"
+      },
+      {
+        "icon": "idea",
+        "title": "עזרה עצמית"
+      },
+      {
+        "icon": "care",
+        "title": "תמיכה נפשית"
+      },
+      {
+        "icon": "doctor",
+        "title": "גורם מקצועי"
+      }
+    ],
+    "note": "הבוט לא מאבחן ולא מחליף טיפול. במצב חירום פונים מיד לעזרה דחופה"
+  },
+  "sourcePresentation": "https://www.clalit.co.il/he/your_health/family/mental_health/Pages/mental-health-chatbot.aspx",
+  "order": 3
+}
