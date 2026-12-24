@@ -12,12 +12,11 @@ interface Place {
 /** The drawing is symmetric around this line, so only the right side is written down. */
 const MIDDLE = 1130;
 const SPOTS = [
-  { at: [1408, 362], chip: [1312, 516], from: [1158, 762], bends: [1172, 630, 1214, 516], to: [1318, 436] },
-  { at: [1655, 538], chip: [1360, 618], from: [1186, 770], bends: [1236, 654, 1340, 610], to: [1534, 588] },
-  { at: [1615, 780], chip: [1346, 736], from: [1222, 786], bends: [1290, 726, 1400, 730], to: [1496, 790] },
+  { at: [1476, 372], from: [1170, 764], bends: [1186, 600, 1244, 452], to: [1346, 420] },
+  { at: [1606, 684], from: [1222, 786], bends: [1300, 744, 1376, 716], to: [1468, 724] },
 ];
 const flip = (p: number[]) => p.map((v, i) => (i % 2 ? v : 2 * MIDDLE - v));
-const spots = [...SPOTS, ...SPOTS.map((s) => ({ at: flip(s.at), chip: flip(s.chip), from: flip(s.from), bends: flip(s.bends), to: flip(s.to) }))];
+const spots = [...SPOTS, ...SPOTS.map((s) => ({ at: flip(s.at), from: flip(s.from), bends: flip(s.bends), to: flip(s.to) }))];
 
 /** Isometric drawing: a runs right and down, b runs left and down, z goes up. */
 const iso = (a: number, b: number, z: number) => `${((a - b) * 0.866).toFixed(1)} ${((a + b) / 2 - z).toFixed(1)}`;
@@ -51,7 +50,7 @@ const Tree = ({ a, b }: { a: number; b: number }) => {
   );
 };
 
-/** One building in three shapes, so the six do not look stamped. */
+/** One building in three shapes, so they do not look stamped. */
 const Hospital = ({ kind }: { kind: number }) => {
   const [tower, right, left] = [
     [112, 66, 80],
@@ -113,7 +112,7 @@ const Person = () => (
 
 /** The patient stands in the middle and decides, hospital by hospital, who sees what. */
 export function Sharing({ config }: SceneProps) {
-  const places = (config.hospitals as Place[]).slice(0, 6);
+  const places = (config.hospitals as Place[]).slice(0, spots.length);
   const [ended, setEnded] = useState<number[]>([]);
   const [last, setLast] = useState(-1);
   const active = places.length - ended.length;
@@ -154,30 +153,29 @@ export function Sharing({ config }: SceneProps) {
       </svg>
       <Person />
       {places.map((p, i) => {
-        const { at, chip } = spots[i];
+        const { at } = spots[i];
         const isOff = ended.includes(i);
         return (
-          <div key={p.name} className={`sc-place${isOff ? ' is-off' : ''}`}>
-            <button
-              className="sc-hospital"
-              style={{ left: at[0], top: at[1] }}
-              aria-pressed={!isOff}
-              aria-label={`${p.name}, ${p.field}. ${isOff ? 'השיתוף הסתיים, לחיצה מחזירה אותו' : 'השיתוף פעיל, לחיצה מסיימת אותו'}`}
-              onClick={() => toggle(i)}
-            >
-              <Hospital kind={i % 3} />
-              <b>{p.name}</b>
-            </button>
-            <button className="sc-field" style={{ left: chip[0], top: chip[1] }} tabIndex={-1} aria-hidden="true" onClick={() => toggle(i)}>
+          <button
+            key={p.name}
+            className={`sc-hospital${isOff ? ' is-off' : ''}`}
+            style={{ left: at[0], top: at[1] }}
+            aria-pressed={!isOff}
+            aria-label={`${p.name}, ${p.field}. ${isOff ? 'השיתוף הסתיים, לחיצה מחזירה אותו' : 'השיתוף פעיל, לחיצה מסיימת אותו'}`}
+            onClick={() => toggle(i)}
+          >
+            <Hospital kind={i % 3} />
+            <b>{p.name}</b>
+            <span>
               {isOff ? <Lock size={28} /> : <LineIcon name={p.icon} size={30} />}
               {p.field}
-            </button>
-          </div>
+            </span>
+          </button>
         );
       })}
       <div className="sc-status" aria-live="polite">
         <p key={`${last}${off}`}>
-          {!place ? 'כל בית חולים רואה רק את התחום שאישרתם לו' : off ? `השיתוף עם ${place.name} הסתיים` : `${place.name}: שוב יש אישור ל${place.field}`}
+          {!place ? 'כל אחד רואה רק מה שאישרתם' : off ? `השיתוף עם ${place.name} הסתיים` : `${place.name}: שוב יש אישור ל${place.field}`}
         </p>
         <span>
           {active > 1 ? (

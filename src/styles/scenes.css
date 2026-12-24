@@ -476,53 +476,23 @@
 .sc-beam.is-off .sc-glow, .sc-beam.is-off .sc-light, .sc-beam.is-off .sc-tip { opacity: 0; }
 .sc-beam.is-off .sc-core { stroke-width: 4; stroke-dasharray: 4 16; }
 .sc-person { position: absolute; left: 1020px; top: 400px; width: 220px; height: 400px; }
-.sc-hospital { position: absolute; width: 224px; height: 246px; margin: -123px 0 0 -112px; transition: transform 0.25s; }
+.sc-hospital { position: absolute; width: 260px; height: 330px; margin: -123px 0 0 -130px; color: #fff; transition: transform 0.25s; }
 .sc-hospital:active { transform: scale(0.95); }
-.sc-hospital svg { position: absolute; left: 0; top: 0; width: 224px; height: 246px; transition: opacity 0.4s, filter 0.4s; }
-.sc-hospital b {
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  transform: translateX(-50%);
-  padding: 2px 22px 4px;
-  border-radius: 99px;
-  font-size: 30px;
-  line-height: 1.3;
-  white-space: nowrap;
-  background: #0a2a78;
-  border: 2px solid #7fe9ff;
-}
-.sc-field {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 56px;
-  padding: 0 20px;
-  border-radius: 99px;
-  font-size: 27px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: #fff;
-  border: 2.5px solid #48edac;
-  background: #0b4a63;
-  transition: 0.35s;
-}
-.sc-place:nth-child(even) .sc-field { border-color: #4cc4ff; background: #0d3f86; }
-.sc-place.is-off svg { opacity: 0.6; filter: grayscale(0.9); }
-.sc-place.is-off .sc-hospital b { color: #c3cfea; border-color: #6f84b5; background: #101f4c; }
-.sc-place.is-off .sc-field { color: #c3cfea; border: 2.5px dashed #8298c9; background: #101f4c; }
-.sc-place.is-off .sc-field svg { opacity: 1; filter: none; }
+.sc-hospital > svg { position: absolute; left: 18px; top: 0; width: 224px; height: 246px; transition: opacity 0.4s, filter 0.4s; }
+.sc-hospital b, .sc-hospital span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; transition: color 0.35s; }
+.sc-hospital b { top: 238px; font-size: 36px; line-height: 1.2; }
+.sc-hospital span { top: 284px; display: flex; align-items: center; gap: 10px; font-size: 28px; line-height: 1.3; color: #a9f3ff; }
+.sc-hospital.is-off > svg { opacity: 0.55; filter: grayscale(0.9); }
+.sc-hospital.is-off b, .sc-hospital.is-off span { color: #b4c2e4; }
 .sc-status { position: absolute; left: 830px; width: 600px; top: 862px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 24px; }
 .sc-status p { width: 640px; flex: none; margin: 0 -20px; text-align: center; font-size: 31px; font-weight: 700; white-space: nowrap; animation: sc-in 0.4s; }
 .sc-status span { font-size: 28px; color: #dbe6fb; }
 .sc-status span b { display: inline-block; min-width: 34px; font-size: 36px; line-height: 1.3; text-align: center; color: var(--mint); }
 .sc-status button { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 99px; font-size: 26px; font-weight: 600; color: #fff; border: 2px solid #ffb3ea; background: rgba(211, 19, 154, 0.55); }
 .sc-small { position: absolute; left: 1590px; width: 270px; top: 928px; text-align: center; font-size: 24px; color: #b9cdf8; }
-.lite .sc-place.is-off svg { filter: none; opacity: 0.45; }
-.phone-wide .sc-field { font-size: 31px; padding: 0 16px; }
-.phone-wide .sc-hospital b { font-size: 35px; }
+.lite .sc-hospital.is-off > svg { filter: none; opacity: 0.45; }
+.phone-wide .sc-hospital b { font-size: 40px; }
+.phone-wide .sc-hospital span { top: 288px; font-size: 32px; }
 .phone-wide .sc-status p { font-size: 35px; }
 
 /* Moving boxes are layers of their own, which phones cannot afford here. */
