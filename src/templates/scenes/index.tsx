@@ -2,8 +2,10 @@ import type { ComponentType } from 'react';
 import type { Product } from '../../data/types';
 import type { TemplateProps } from '../index';
 import { Assist } from './Assist';
+import { Clinic } from './Clinic';
 import { Devices } from './Devices';
 import { Growth } from './Growth';
+import { Mind } from './Mind';
 import { Night } from './Night';
 import { Principles } from './Principles';
 import { Router } from './Router';
@@ -24,6 +26,8 @@ const scenes: Record<string, ComponentType<SceneProps>> = {
   principles: Principles,
   sharing: Sharing,
   night: Night,
+  clinic: Clinic,
+  mind: Mind,
 };
 
 /** Template G. Moving pictures drawn for one product, or for one kind of story. */

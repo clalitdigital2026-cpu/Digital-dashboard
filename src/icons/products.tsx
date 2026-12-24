@@ -176,6 +176,20 @@ export const productIcons: Record<string, ReactNode> = {
       </g>
     </>
   ),
+  'wa-clinic': (
+    <>
+      <path className="w" d={BUBBLE} />
+      <path className="ms" d="M24 54V38L41 26 58 38V54ZM41 34v14M34 41h14" />
+      <g className="k-shift" style={v({ y: '-3px' })}>{check(76, 74, 16)}</g>
+    </>
+  ),
+  'wa-mind': (
+    <>
+      <path className="w" d={BUBBLE} />
+      <path className="ms k-draw" pathLength={1} d="M22 46C20 28 44 26 42 42 40 56 26 50 32 38 38 28 58 32 54 46 51 54 42 52 46 44 52 34 68 40 84 40" />
+      <g className="k-shift" style={v({ y: '-3px' })}>{heart(74, 76, 1.5)}</g>
+    </>
+  ),
   'service-bot': (
     <>
       <path className="w" d="M50 12v10" />
