@@ -1,33 +1,49 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { Play, RotateCcw } from 'lucide-react';
-import { setDemo, useDemo } from '../hooks/demo';
+import { setDemo, startDemo, useDemo, useDemoKind } from '../hooks/demo';
 import { prefersReducedMotion } from '../hooks/useMotion';
 
 /** Starts the demonstration in the phone. It belongs to the gallery, so it never looks like a part of the product. */
-export function DemoButton({ label }: { label: string }) {
+export function DemoButton({ label, kind }: { label: string; kind?: string }) {
   const demo = useDemo();
-  const busy = demo === 'fly' || demo === 'run';
-  const again = demo === 'done';
+  const playing = useDemoKind();
+  const mine = kind === undefined || kind === playing;
+  const busy = mine && (demo === 'fly' || demo === 'run');
+  const again = mine && demo === 'done';
   return (
-    <button className={`demo-button${busy ? ' is-busy' : ''}`} disabled={busy} onClick={() => setDemo('fly')} data-in>
+    <button className={`demo-button${busy ? ' is-busy' : ''}`} disabled={busy} onClick={() => startDemo(kind)} data-in={kind === undefined || undefined}>
       <i>{again ? <RotateCcw size={30} strokeWidth={2.6} /> : <Play size={30} fill="currentColor" strokeWidth={0} />}</i>
-      {busy ? 'מסתכלים בטלפון' : again ? 'עוד הדגמה' : label}
+      {busy ? 'מסתכלים בטלפון' : again && kind === undefined ? 'עוד הדגמה' : label}
     </button>
+  );
+}
+
+/** One button, or one for each demonstration of the same screen. */
+export function DemoButtons({ demo }: { demo: string | { id: string; label: string }[] }) {
+  if (typeof demo === 'string') return <DemoButton label={demo} />;
+  return (
+    <div className="demo-buttons" data-in>
+      {demo.map((d) => (
+        <DemoButton key={d.id} kind={d.id} label={d.label} />
+      ))}
+    </div>
   );
 }
 
 /** The light that leaves the button and lands where the visitor should look first. */
 export function DemoLight() {
   const demo = useDemo();
+  const kind = useDemoKind();
   const svg = useRef<SVGSVGElement>(null);
 
   useLayoutEffect(() => {
     if (demo !== 'fly') return;
     const el = svg.current;
     const frame = el?.parentElement;
-    const from = frame?.querySelector('.demo-button')?.getBoundingClientRect();
-    const to = frame?.querySelector('.cb-lang, .cb-mic, .cb-stop')?.getBoundingClientRect();
+    // The button that was pressed is the busy one.
+    const from = frame?.querySelector('.demo-button.is-busy')?.getBoundingClientRect();
+    const to = frame?.querySelector(kind === 'detect' ? '.cb-field' : '.cb-lang, .cb-mic, .cb-stop')?.getBoundingClientRect();
     if (!el || !frame || !from || !to || prefersReducedMotion()) {
       const t = window.setTimeout(() => setDemo('run'), 60);
       return () => window.clearTimeout(t);
@@ -66,7 +82,7 @@ export function DemoLight() {
       tl.kill();
       gsap.set(el, { opacity: 0 });
     };
-  }, [demo]);
+  }, [demo, kind]);
 
   return (
     <svg className="demo-light" ref={svg} viewBox="0 0 1920 1080" aria-hidden="true">

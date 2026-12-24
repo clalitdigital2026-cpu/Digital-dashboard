@@ -115,6 +115,8 @@ interface ShellProps {
   list?: Ref<HTMLDivElement>;
   /** What the field holds. */
   text: ReactNode;
+  /** For words in another direction than the screen around them. */
+  textDir?: 'rtl' | 'ltr';
   recording?: boolean;
   clock?: string;
   overlay?: ReactNode;
@@ -130,7 +132,7 @@ interface ShellProps {
   language?: { name: string; terms: string; open: boolean; onOpen: () => void };
 }
 
-export function BotShell({ owner, children, list, text, recording = false, clock, overlay, onClose, onMic, onField, onSend, dir, language }: ShellProps) {
+export function BotShell({ owner, children, list, text, textDir, recording = false, clock, overlay, onClose, onMic, onField, onSend, dir, language }: ShellProps) {
   return (
     <div className="cb">
       <div className="cb-behind" aria-hidden="true">
@@ -160,7 +162,7 @@ export function BotShell({ owner, children, list, text, recording = false, clock
         )}
         <div className={`cb-foot${language?.open ? ' is-under' : ''}`} dir={dir}>
           <div className="cb-field">
-            <p className={recording ? 'is-live' : ''} onClick={onField}>
+            <p className={recording ? 'is-live' : ''} dir={textDir} onClick={onField}>
               <span>{text}</span>
             </p>
             {onMic && (
