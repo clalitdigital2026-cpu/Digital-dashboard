@@ -9,7 +9,7 @@ import { LineIcon } from '../icons/line';
 import { ProductIcon } from '../icons/products';
 import { preloadTemplates, templates, wideByDefault } from '../templates';
 import { Logo } from './Brand';
-import { DemoButton, DemoLight } from './Demo';
+import { DemoButtons, DemoLight } from './Demo';
 import { Rail } from './Rail';
 import { Safe } from './Safe';
 import { ShotButtons } from './ShotButtons';
@@ -181,7 +181,7 @@ export function ProductPage({ product, category, quality, onBack, onMove, onGo }
             </p>
           )}
           {shots.length > 1 && shots.every((s) => s.button) && <ShotButtons shots={shots} />}
-          {section.demo && <DemoButton label={section.demo} />}
+          {section.demo && <DemoButtons demo={section.demo} />}
           {section.note && (
             <p className="copy-note" data-in>
               {section.note}

@@ -120,3 +120,4 @@
 @keyframes cb-up { from { transform: translateY(60px); opacity: 0; } }
 [dir='ltr'] .cb-told div { flex-direction: row-reverse; justify-content: flex-start; }
 .cb-foot[dir='ltr'] .cb-field p { margin-right: 10px; }
+.cb-foot[dir='rtl'] .cb-field p[dir='ltr'] { margin-left: 10px; }

@@ -45,8 +45,8 @@ export interface ProductSection {
   highlights?: Highlight[];
   /** One small line under the text, outside the screen that is shown. */
   note?: string;
-  /** The words on a button that starts a guided demonstration in the phone. */
-  demo?: string;
+  /** The words on a button that starts a guided demonstration in the phone, or a button for each of several. */
+  demo?: string | { id: string; label: string }[];
   /** A line that sends the visitor to the buttons in the picture. */
   call?: string;
   /** Overrides product.sceneConfig for this station. */

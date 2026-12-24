@@ -300,6 +300,9 @@
 .demo-button { position: relative; pointer-events: auto; display: inline-flex; align-items: center; gap: 20px; height: 88px; margin-top: 46px; padding-inline: 14px 44px; border-radius: 99px; border: 2.4px solid #ffb3ea; font-size: 37px; font-weight: 700; color: #fff; background: radial-gradient(120% 160% at 30% 0, #ff5fcf 0%, #f01fae 48%, #b80d86 100%); box-shadow: 0 0 34px 4px rgba(255, 40, 184, 0.5); transition: background 0.4s, box-shadow 0.4s, border-color 0.4s; }
 .demo-button i { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; color: #d4108f; background: #fff; transition: color 0.4s, background 0.4s; }
 .demo-button::before { content: ''; position: absolute; inset: -5px; border-radius: inherit; border: 2.4px solid #ff79dc; opacity: 0; animation: demo-call 2.8s ease-out infinite; }
+.demo-buttons { display: flex; flex-direction: column; align-items: stretch; width: max-content; max-width: 100%; gap: 22px; margin-top: 40px; }
+.demo-buttons .demo-button { min-width: 500px; margin-top: 0; }
+.demo-buttons .demo-button + .demo-button::before { animation-delay: 1.4s; }
 .demo-button:active { transform: scale(0.97); }
 .demo-button.is-busy { border-color: rgba(255, 143, 223, 0.5); background: rgba(75, 18, 104, 0.6); box-shadow: none; }
 .demo-button.is-busy i { color: #fff; background: rgba(255, 90, 203, 0.4); }
@@ -309,11 +312,14 @@
 .has-demo .copy-note { margin-top: 24px; }
 .phone-wide .has-demo .highlights { display: none; }
 .phone-wide .demo-button { height: 112px; margin-top: 44px; font-size: 50px; }
+.phone-wide .demo-buttons { gap: 20px; margin-top: 30px; }
+.phone-wide .demo-buttons .demo-button { min-width: 570px; height: 98px; margin-top: 0; font-size: 44px; }
+.phone-wide .demo-buttons .demo-button i { width: 70px; height: 70px; }
 .phone-wide .demo-button i { width: 80px; height: 80px; }
 /* While it plays, everything but the phone steps back. */
 .has-demo :is(.copy > *, .stations, .rail, .page-footer, .page-back) { transition: opacity 0.7s; }
 .is-demo .copy > * { opacity: 0.34 !important; }
-.is-demo .copy > .demo-button { opacity: 0.75 !important; }
+.is-demo .copy > :is(.demo-button, .demo-buttons) { opacity: 0.75 !important; }
 .is-demo :is(.stations, .rail, .page-footer, .page-back) { opacity: 0.4 !important; }
 .demo-light { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 7; overflow: visible; pointer-events: none; opacity: 0; }
 .demo-light path { fill: none; stroke: #ffd9f5; stroke-width: 4; stroke-linecap: round; }
